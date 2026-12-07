@@ -44,6 +44,9 @@
 | `4-romantic/chopin/cc-by-sa/chopin_nocturne_op9_n2.mid` | Creative Commons Attribution-ShareAlike 3.0 | 녹턴 Op.9-2 | 게임 대표곡과 동일 작품 | 202 | https://www.mutopiaproject.org/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.mid |
 | `3-classical/mozart/cc-by-sa/magicflute-15-aria-piano.mid` | Creative Commons Attribution-ShareAlike 4.0 | 오페라 〈마술피리〉 No.15 아리아 | 같은 오페라 (성악+피아노) | 216 | https://www.mutopiaproject.org/ftp/MozartWA/KV620/magicflute-15-aria-piano/magicflute-15-aria-piano.mid |
 | `2-baroque/handel/cc-by-sa/CaraSposa.mid` | Creative Commons Attribution-ShareAlike 3.0 | 오페라 〈리날도〉 아리아 | 같은 오페라의 다른 아리아 (〈울게 하소서〉는 아님) | 270 | https://www.mutopiaproject.org/ftp/HandelGF/HWV7/CaraSposa/CaraSposa.mid |
+| `2-baroque/handel/handel-hallelujah.mid` | CC0 (Internet Archive) | 오라토리오 〈메시아〉 〈할렐루야〉 | 게임 대표곡과 동일 작품 (피아노 발췌) | 235 | https://archive.org/details/handel-hallelujah |
+| `0-medieval/guido/guido-von-arezzo-ut-queant-laxis.mid` | CC0 (Internet Archive) | 성 요한 찬가 (Ut queant laxis) | 게임 대표곡과 동일 작품 | 24 | https://archive.org/details/guido-von-arezzo-ut-queant-laxis |
+| `3-classical/haydn/cc-by/haydn-die-himmel-erzahlen-die-ehre-gottes.mid` | CC BY 4.0 (Internet Archive) | 오라토리오 〈천지창조〉 중 Die Himmel erzählen | 게임 대표곡과 동일 작품 중 1곡 | 276 | https://archive.org/details/haydn-die-himmel-erzahlen-die-ehre-gottes |
 
 ## CC BY-SA 곡의 표기 (Mutopia, 상업 이용 가능 / 표기 필수 / 가공물은 동일 라이선스)
 
@@ -54,11 +57,15 @@
 - `3-classical/mozart/cc-by-sa/magicflute-15-aria-piano.mid` — Creative Commons Attribution-ShareAlike 4.0, 악보 입력: Alexander Brock, 출처: https://www.mutopiaproject.org/ftp/MozartWA/KV620/magicflute-15-aria-piano/magicflute-15-aria-piano.mid
 - `2-baroque/handel/cc-by-sa/CaraSposa.mid` — Creative Commons Attribution-ShareAlike 3.0, 악보 입력: Björn Sothmann, 출처: https://www.mutopiaproject.org/ftp/HandelGF/HWV7/CaraSposa/CaraSposa.mid
 
+## CC BY 4.0 곡의 표기 (Internet Archive, 상업 이용 가능 / 저작자 표기 필수)
+
+- `3-classical/haydn/cc-by/haydn-die-himmel-erzahlen-die-ehre-gottes.mid` — CC BY 4.0, 악보 입력·업로드: Internet Archive 업로더(항목 페이지의 크레딧 참조), 출처: https://archive.org/details/haydn-die-himmel-erzahlen-die-ehre-gottes
+
 ## 못 구한 곡 / 제외한 곳
 - 비발디·하이든·몬테베르디·팔레스트리나 대표곡, 말러(CC BY-SA 모토 발췌 제외): 쓸 만한 라이선스 안전 MIDI를 찾지 못함
 - piano-midi.de: 사이트 인증서가 자체 서명이라 접근하지 않음
 - 위키미디어 커먼즈는 요청 제한(429)으로 다운로드하지 못했습니다. 아래는 퍼블릭 도메인/CC0/CC BY-SA로 확인했으나 **미다운로드**입니다.
-  - 귀도 〈Ut queant laxis〉(PD): https://commons.wikimedia.org/wiki/File:Ut_Queant_Laxis.mid
+  - (귀도 〈Ut queant laxis〉는 Internet Archive에서 CC0 판을 받아 해결됨)
   - 헨델 〈울게 하소서〉(CC0): 'Lascia ch’io pianga.mid', Largo(CC0)
   - 모차르트 〈마술피리〉 2곡·라크리모사(PD)
   - 차이콥스키 피아노 협주곡 1번 주제(CC0)
