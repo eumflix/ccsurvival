@@ -35,18 +35,36 @@
 | `4-romantic/brahms/waltz-op39-15.mid` | Public Domain | 왈츠 Op.39-15 (대체) | 브람스 가장 유명한 소품 | 68 | https://www.mutopiaproject.org/ftp/BrahmsJ/O39/waltz-op39-15/waltz-op39-15.mid |
 | `4-romantic/brahms/LullabyBrahms-C.mid` | Public Domain | 자장가 Op.49-4 (리코더+기타) | 게임 대표곡 〈자장가〉와 동일 계열 | 36 | https://www.mutopiaproject.org/ftp/BrahmsJ/LullabyBrahms-C/LullabyBrahms-C.mid |
 | `0-medieval/gregorio/O_FILLI_ET_FILLAE.mid` | Public domain | 그레고리오 성가 | 중세 단선율 성가 (O filii et filiae) | 30 | https://commons.wikimedia.org/wiki/File:O_FILLI_ET_FILLAE.mid |
+| `3-classical/mozart/dies_irae.mid` | Public Domain | 〈레퀴엠〉 Dies Irae | 게임 대표곡과 동일 작품 | 90 | https://www.mutopiaproject.org/ftp/MozartWA/KV626/dies_irae/dies_irae.mid |
+| `3-classical/beethoven/ode.mid` | Public Domain | 교향곡 9번 〈합창〉 환희의 송가 선율 | 게임 대표곡의 주제 선율 (합창 편성) | 38 | https://www.mutopiaproject.org/ftp/BeethovenLv/ode/ode.mid |
+| `2-baroque/bach/O_Haupt_voll_Blut.mid` | Public Domain | 〈마태 수난곡〉 코랄 O Haupt voll Blut und Wunde | 게임 대표곡과 동일 작품 중 1곡 | 64 | https://www.mutopiaproject.org/ftp/BachJS/O_Haupt_voll_Blut/O_Haupt_voll_Blut.mid |
+| `2-baroque/bach/cc-by-sa/bwv-988-aria.mid` | Creative Commons Attribution-ShareAlike 3.0 | 골드베르크 변주곡 아리아 | 게임 대표곡과 동일 작품 | 96 | https://www.mutopiaproject.org/ftp/BachJS/BWV988/bwv-988-aria/bwv-988-aria.mid |
+| `2-baroque/bach/cc-by-sa/bwv-1012-1.mid` | Creative Commons Attribution-ShareAlike 3.0 | 무반주 첼로 모음곡 6번 전주곡 | 게임 대표곡과 동일 작품 | 624 | https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-1/bwv-1012-1.mid |
+| `2-baroque/bach/cc-by-sa/bwv-1012-4.mid` | Creative Commons Attribution-ShareAlike 3.0 | 무반주 첼로 모음곡 6번 사라방드 | 게임 대표곡과 동일 작품 | 192 | https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-4/bwv-1012-4.mid |
+| `4-romantic/chopin/cc-by-sa/chopin_nocturne_op9_n2.mid` | Creative Commons Attribution-ShareAlike 3.0 | 녹턴 Op.9-2 | 게임 대표곡과 동일 작품 | 202 | https://www.mutopiaproject.org/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.mid |
+| `3-classical/mozart/cc-by-sa/magicflute-15-aria-piano.mid` | Creative Commons Attribution-ShareAlike 4.0 | 오페라 〈마술피리〉 No.15 아리아 | 같은 오페라 (성악+피아노) | 216 | https://www.mutopiaproject.org/ftp/MozartWA/KV620/magicflute-15-aria-piano/magicflute-15-aria-piano.mid |
+| `2-baroque/handel/cc-by-sa/CaraSposa.mid` | Creative Commons Attribution-ShareAlike 3.0 | 오페라 〈리날도〉 아리아 | 같은 오페라의 다른 아리아 (〈울게 하소서〉는 아님) | 270 | https://www.mutopiaproject.org/ftp/HandelGF/HWV7/CaraSposa/CaraSposa.mid |
+
+## CC BY-SA 곡의 표기 (Mutopia, 상업 이용 가능 / 표기 필수 / 가공물은 동일 라이선스)
+
+- `2-baroque/bach/cc-by-sa/bwv-988-aria.mid` — Creative Commons Attribution-ShareAlike 3.0, 악보 입력: JD Erickson, 출처: https://www.mutopiaproject.org/ftp/BachJS/BWV988/bwv-988-aria/bwv-988-aria.mid
+- `2-baroque/bach/cc-by-sa/bwv-1012-1.mid` — Creative Commons Attribution-ShareAlike 3.0, 악보 입력: Hajo Dezelski, 출처: https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-1/bwv-1012-1.mid
+- `2-baroque/bach/cc-by-sa/bwv-1012-4.mid` — Creative Commons Attribution-ShareAlike 3.0, 악보 입력: Hajo Dezelski, 출처: https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-4/bwv-1012-4.mid
+- `4-romantic/chopin/cc-by-sa/chopin_nocturne_op9_n2.mid` — Creative Commons Attribution-ShareAlike 3.0, 악보 입력: Renato Biolcati Rinaldi, 출처: https://www.mutopiaproject.org/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.mid
+- `3-classical/mozart/cc-by-sa/magicflute-15-aria-piano.mid` — Creative Commons Attribution-ShareAlike 4.0, 악보 입력: Alexander Brock, 출처: https://www.mutopiaproject.org/ftp/MozartWA/KV620/magicflute-15-aria-piano/magicflute-15-aria-piano.mid
+- `2-baroque/handel/cc-by-sa/CaraSposa.mid` — Creative Commons Attribution-ShareAlike 3.0, 악보 입력: Björn Sothmann, 출처: https://www.mutopiaproject.org/ftp/HandelGF/HWV7/CaraSposa/CaraSposa.mid
 
 ## 못 구한 곡 / 제외한 곳
 - 비발디·하이든·몬테베르디·팔레스트리나 대표곡, 말러(CC BY-SA 모토 발췌 제외): 쓸 만한 라이선스 안전 MIDI를 찾지 못함
 - piano-midi.de: 사이트 인증서가 자체 서명이라 접근하지 않음
-- 위키미디어 커먼즈는 이 환경의 외부 IP에 요청 제한(429)을 걸어 다운로드하지 못했습니다. 아래 파일은 커먼즈에서 퍼블릭 도메인/CC0/CC BY-SA로 확인했으나 **미다운로드**이며, 제한이 풀린 환경에서 직접 받으면 됩니다.
+- 위키미디어 커먼즈는 요청 제한(429)으로 다운로드하지 못했습니다. 아래는 퍼블릭 도메인/CC0/CC BY-SA로 확인했으나 **미다운로드**입니다.
   - 귀도 〈Ut queant laxis〉(PD): https://commons.wikimedia.org/wiki/File:Ut_Queant_Laxis.mid
-  - 헨델 〈울게 하소서〉(CC0): https://commons.wikimedia.org/wiki/File:Lascia_ch%E2%80%99io_pianga.mid
-  - 헨델 Largo(CC0): https://commons.wikimedia.org/wiki/File:Largo_(H%C3%A4ndel).mid
-  - 모차르트 라크리모사 리스트 편곡(PD): https://commons.wikimedia.org/wiki/File:Mozart%27s_Lacrimosa_Liszt_piano_reduction.mid
-  - 모차르트 〈마술피리〉 2곡(PD): 커먼즈에서 'Mozart - Die Zauberflöte' 검색
-  - 차이콥스키 피아노 협주곡 1번 주제(CC0): 'Tschaikowski - Erstes Klavierkonzert - Haupthema.mid'
-  - 베르디 〈나부코〉 합창(CC0): 'Lied der Israeliten in der Verbannung (Verdi).mid'
-  - 바그너 발퀴레 수면 음악(PD): 'Wagner Sleep music from Walkure.mid'
-  - 브람스 자장가(CC0): 'Guten Abend, gut Nacht (Wiegenlide).mid'
-  - 리스트 헝가리 광시곡 2번·사랑의 꿈 3번(CC BY-SA 3.0 de, 표기 필수)
+  - 헨델 〈울게 하소서〉(CC0): 'Lascia ch’io pianga.mid', Largo(CC0)
+  - 모차르트 〈마술피리〉 2곡·라크리모사(PD)
+  - 차이콥스키 피아노 협주곡 1번 주제(CC0)
+  - 베르디 〈나부코〉 합창(CC0)
+  - 바그너 발퀴레 수면 음악·지크프리트 라이트모티프(PD)
+  - 브람스 자장가 'Guten Abend, gut Nacht (Wiegenlied).mid'(CC0)
+  - 리스트 헝가리 광시곡 2번·사랑의 꿈 3번(CC BY-SA 3.0 de)
+  - 조스캥 모테트 2곡(PD/CC0)
+- 라이선스 표기가 없는 MIDI(개인 사이트 등)는 권리 유보 상태라 사용 불가로 보고 제외했습니다.
