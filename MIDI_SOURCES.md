@@ -48,6 +48,20 @@
 | `0-medieval/guido/guido-von-arezzo-ut-queant-laxis.mid` | CC0 (Internet Archive) | 성 요한 찬가 (Ut queant laxis) | 게임 대표곡과 동일 작품 | 24 | https://archive.org/details/guido-von-arezzo-ut-queant-laxis |
 | `3-classical/haydn/cc-by/haydn-die-himmel-erzahlen-die-ehre-gottes.mid` | CC BY 4.0 (Internet Archive) | 오라토리오 〈천지창조〉 중 Die Himmel erzählen | 게임 대표곡과 동일 작품 중 1곡 | 276 | https://archive.org/details/haydn-die-himmel-erzahlen-die-ehre-gottes |
 
+## 직접 채보한 곡 (악보 이미지 → MusicXML → MIDI)
+
+퍼블릭 도메인 곡의 악보(IMSLP)를 읽어 새로 입력한 것이라 MIDI 자체에 별도 저작권 문제가 없습니다. 악보 이미지는 `scores/`, MusicXML은 `musicxml/`, 변환 코드는 `tools/transcribe/`에 있습니다.
+OMR 자동 인식이 아니라 이미지를 눈으로 읽고 코드로 검증한 것이라 틀린 음이 있을 수 있습니다. 귀나 MuseScore로 한 번 확인해 주세요.
+
+| 파일 | 게임 대응 곡 | 길이 | 불확실한 부분 |
+|---|---|---|---|
+| `midi/2-baroque/vivaldi/vivaldi_spring_mvt1.mid` | 〈사계〉 봄 1악장 주제 (못갖춘마디+3마디, 바이올린) | 7초 | 3마디째 마지막 B4는 이미지가 잘려 길이를 4분음표로 추정. 템포(♩=120)는 원본에 없어 가정 |
+| `midi/2-baroque/vivaldi/vivaldi_spring_mvt2.mid` | 〈사계〉 봄 2악장 Largo 주제 (6마디) | 26초 | 4마디의 B♯5, 3마디의 B♯4는 원본의 ♯ 표기를 그대로 읽음. 템포(♩=50) 가정 |
+| `midi/2-baroque/vivaldi/vivaldi_spring_mvt3.mid` | 〈사계〉 봄 3악장 Danza pastorale (2마디, 12/8) | 7초 | 트릴은 MIDI에서 32분음표 교대음으로 풀어 입력. 템포 가정 |
+| `midi/3-classical/beethoven/eroica_I_piano_bars1-7.mid` | 교향곡 3번 〈영웅〉 1악장 처음 7마디 (피아노 편곡) | 7초 | 7마디 왼손 반복 음형을 G4+B♭3으로 읽음. 아르페지오 표시와 페달은 반영하지 않음. 사용한 악보의 판본은 확인하지 못함 |
+
+원본 악보 출처: 비발디 — https://imslp.org/wiki/Violin_Concerto_in_E_major,_RV_269_(Vivaldi,_Antonio) , 베토벤 — https://imslp.org/wiki/Symphony_No.3,_Op.55_(Beethoven,_Ludwig_van) (피아노 편곡 판본)
+
 ## CC BY-SA 곡의 표기 (Mutopia, 상업 이용 가능 / 표기 필수 / 가공물은 동일 라이선스)
 
 - `2-baroque/bach/cc-by-sa/bwv-988-aria.mid` — Creative Commons Attribution-ShareAlike 3.0, 악보 입력: JD Erickson, 출처: https://www.mutopiaproject.org/ftp/BachJS/BWV988/bwv-988-aria/bwv-988-aria.mid
