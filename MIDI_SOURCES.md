@@ -58,7 +58,7 @@ OMR 자동 인식이 아니라 이미지를 눈으로 읽고 코드로 검증한
 | `midi/2-baroque/vivaldi/vivaldi_spring_mvt1.mid` | 〈사계〉 봄 1악장 주제 (못갖춘마디+3마디, 바이올린) | 7초 | 3마디째 마지막 B4는 이미지가 잘려 길이를 4분음표로 추정. 템포(♩=120)는 원본에 없어 가정 |
 | `midi/2-baroque/vivaldi/vivaldi_spring_mvt2.mid` | 〈사계〉 봄 2악장 Largo 주제 (6마디) | 26초 | 4마디의 B♯5, 3마디의 B♯4는 원본의 ♯ 표기를 그대로 읽음. 템포(♩=50) 가정 |
 | `midi/2-baroque/vivaldi/vivaldi_spring_mvt3.mid` | 〈사계〉 봄 3악장 Danza pastorale (2마디, 12/8) | 7초 | 트릴은 MIDI에서 32분음표 교대음으로 풀어 입력. 템포 가정 |
-| `midi/3-classical/beethoven/eroica_I_piano_bars1-7.mid` | 교향곡 3번 〈영웅〉 1악장 처음 7마디 (피아노 편곡) | 7초 | 7마디 왼손 반복 음형을 G4+B♭3으로 읽음. 아르페지오 표시와 페달은 반영하지 않음. 사용한 악보의 판본은 확인하지 못함 |
+| `midi/3-classical/beethoven/eroica_I_piano_bars1-8.mid` | 교향곡 3번 〈영웅〉 1악장 처음 8마디 (피아노 편곡, 더 선명한 스캔으로 다시 채보) | 8초 | 템포는 원본의 ♩.=60(♩=180). 아르페지오·페달·강약 변화는 반영하지 않음(7~8마디 크레셴도는 음량으로 근사). 9마디 이후는 교차 보표 묶음이 많아 미채보 |
 
 원본 악보 출처: 비발디 — https://imslp.org/wiki/Violin_Concerto_in_E_major,_RV_269_(Vivaldi,_Antonio) , 베토벤 — https://imslp.org/wiki/Symphony_No.3,_Op.55_(Beethoven,_Ludwig_van) (피아노 편곡 판본)
 
