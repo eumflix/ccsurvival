@@ -103,3 +103,33 @@ OMR 자동 인식이 아니라 이미지를 눈으로 읽고 코드로 검증한
 - 베르디 〈아이다〉 개선 행진곡: 피아노판(Knuth)이 CC BY-NC-SA라 사용하지 않음. 다른 판본(Rivetta 성악보, 171쪽)은 받지 않음.
 - 베르디 〈리골레토〉: 받은 판본(Boyton Smith)은 '여름 바다 위로'라는 변주 모음이라 원곡 선율이 아님.
 - 라 캄파넬라(Busoni 판), 수상 음악 서곡(Pittman), 발퀴레 전주곡(Heintz), 겨울 나그네 〈잘 자요〉(Wittmann): 스캔 해상도와 악보 밀도 때문에 안전하게 읽을 수 있는 구간이 없어 미채보. 비창·헝가리 무곡은 선율 일부만 채보. PDF 번호는 `tools/transcribe/IMSLP_PIANO_SOURCES.md` 참조.
+
+
+## IMSLP에서 파일별 라이선스를 확인하고 받은 MIDI
+
+IMSLP 작품 페이지의 파일별 `Copyright` 표기가 CC0·CC BY·CC BY-SA인 것만 받았습니다(ND·NC·표기 없음은 제외). 같은 묶음(⇒ N more)은 마지막 파일의 표기를 공유합니다. 다운로드는 IMSLP의 정상 대기 절차를 거쳤습니다.
+
+| 파일 | 라이선스 | 곡 | 업로더/편곡 | 길이 | 출처 |
+|---|---|---|---|---|---|
+| `midi/4-romantic/tchaikovsky/cc-by/nutcracker_overture.mid` | CC BY 4.0 | 호두까기 인형 서곡(미니어처) | Charles A Johnson (Clsmaestro) | 1:25 | https://imslp.org/wiki/Special:ImagefromIndex/870458 |
+| `midi/4-romantic/tchaikovsky/cc-by/nutcracker_sugarplum.mid` | CC BY 4.0 | 호두까기 인형 — 사탕요정의 춤 | Charles A Johnson (Clsmaestro) | 1:35 | https://imslp.org/wiki/Special:ImagefromIndex/870701 |
+| `midi/2-baroque/handel/cc-by-sa/water_music_air_bourree_hornpipe.mid` | CC BY-SA 4.0 | 수상 음악 — 에어·부레·혼파이프(6, 8, 9번) | R. D. Tennent | 4:11 | https://imslp.org/wiki/Special:ImagefromIndex/365101 |
+| `midi/2-baroque/handel/cc-by/water_music_air.mid` | CC BY 3.0 | 수상 음악 — 에어 | Michel Rondeau (Michrond) | 1:47 | https://imslp.org/wiki/Special:ImagefromIndex/222338 |
+| `midi/2-baroque/handel/cc-by/water_music_alla_hornpipe.mid` | CC BY 3.0 | 수상 음악 — 알라 혼파이프 | Michel Rondeau (Michrond) | 0:58 | https://imslp.org/wiki/Special:ImagefromIndex/222370 |
+| `midi/3-classical/beethoven/cc-by/symphony9_ode_to_joy.mid` | CC BY 3.0 | 교향곡 9번 〈합창〉 환희의 송가 | Michel Rondeau (Michrond) | 3:52 | https://imslp.org/wiki/Special:ImagefromIndex/213311 |
+| `midi/3-classical/beethoven/cc-by/appassionata_I.mid` | CC BY 3.0 | 피아노 소나타 23번 〈열정〉 1악장 | Brett Bachus (Batbernart) | 9:20 | https://imslp.org/wiki/Special:ImagefromIndex/265196 |
+| `midi/1-renaissance/palestrina/sicut_cervus_satb.mid` | CC0 1.0 | 팔레스트리나 〈Sicut cervus〉(4성 합창) | Dbmiller | 2:18 | https://imslp.org/wiki/Special:ImagefromIndex/513083 |
+| `midi/1-renaissance/josquin/cc-by/homo_quidam_fecit_cenam.mid` | CC BY 3.0 | 조스캥 〈Homo quidam fecit cenam〉 | Martin Grayson (Alfredston Music) | 3:10 | https://imslp.org/wiki/Special:ImagefromIndex/215632 |
+| `midi/4-romantic/wagner/cc-by-sa/lohengrin_bridal_march.mid` | CC BY-SA 4.0 | 바그너 〈로엔그린〉 결혼 행진곡 | Keanur (Les Éditions Outremontaises, 2015) | 1:30 | https://imslp.org/wiki/Special:ImagefromIndex/379254 |
+| `midi/4-romantic/liszt/cc-by/hungarian_rhapsody_2.mid` | CC BY 4.0 | 리스트 헝가리 광시곡 2번 | IiAvoe (JC Gong Avoe) | 14:24 | https://imslp.org/wiki/Special:ImagefromIndex/876895 |
+| `midi/3-classical/mozart/cc-by/requiem_fugue.mid` | CC BY 3.0 | 모차르트 레퀴엠 K.626 중 푸가(IMSLP 표기 'MFugSco') | Michel Rondeau (Michrond) | 2:31 | https://imslp.org/wiki/Special:ImagefromIndex/223623 |
+| `midi/4-romantic/tchaikovsky/cc-by-sa/romeo_juliet_brass_septet.mid` | CC BY-SA 4.0 | 차이콥스키 〈로미오와 줄리엣〉 (금관 7중주 편곡) | Peter S. Kato (2021 편곡) | 18:31 | https://imslp.org/wiki/Special:ImagefromIndex/749181 |
+| `midi/2-baroque/handel/cc-by-sa/royal_fireworks_rejouissance.mid` | CC BY-SA 4.0 | 왕궁의 불꽃놀이 — 환희 | R. D. Tennent | 3:38 | https://imslp.org/wiki/Special:ImagefromIndex/368154 |
+| `midi/2-baroque/handel/cc-by-sa/royal_fireworks_bourree.mid` | CC BY-SA 4.0 | 왕궁의 불꽃놀이 — 부레 | R. D. Tennent | 2:41 | https://imslp.org/wiki/Special:ImagefromIndex/368152 |
+| `midi/2-baroque/handel/cc-by/messiah_and_the_glory.mid` | CC BY 3.0 | 메시아 — And the Glory of the Lord | Michel Rondeau (Michrond) | 2:33 | https://imslp.org/wiki/Special:ImagefromIndex/222184 |
+| `midi/2-baroque/handel/cc-by/messiah_for_unto_us.mid` | CC BY 3.0 | 메시아 — For unto us a Child is born | Michel Rondeau (Michrond) | 3:35 | https://imslp.org/wiki/Special:ImagefromIndex/222194 |
+| `midi/2-baroque/vivaldi/cc-by/vivaldi_RV268_mvt1.mid` | CC BY 4.0 | 비발디 바이올린 협주곡 E장조 RV 268 1악장 (사계는 아님) | Dillon Upton | 4:25 | https://imslp.org/wiki/Special:ImagefromIndex/925842 |
+| `midi/2-baroque/vivaldi/cc-by/vivaldi_RV268_mvt2.mid` | CC BY 4.0 | 비발디 바이올린 협주곡 RV 268 2악장 | Dillon Upton | 2:02 | https://imslp.org/wiki/Special:ImagefromIndex/925843 |
+| `midi/2-baroque/vivaldi/cc-by/vivaldi_RV268_mvt3.mid` | CC BY 4.0 | 비발디 바이올린 협주곡 RV 268 3악장 | Dillon Upton | 4:38 | https://imslp.org/wiki/Special:ImagefromIndex/925844 |
+
+CC BY / CC BY-SA 파일은 위 업로더(저자) 표기가 필요하며, BY-SA 파일을 가공하면 같은 라이선스로 공개해야 합니다.
