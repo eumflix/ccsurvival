@@ -59,8 +59,9 @@ OMR 자동 인식이 아니라 이미지를 눈으로 읽고 코드로 검증한
 | `midi/2-baroque/vivaldi/vivaldi_spring_mvt2.mid` | 〈사계〉 봄 2악장 Largo 주제 (6마디) | 26초 | 4마디의 B♯5, 3마디의 B♯4는 원본의 ♯ 표기를 그대로 읽음. 템포(♩=50) 가정 |
 | `midi/2-baroque/vivaldi/vivaldi_spring_mvt3.mid` | 〈사계〉 봄 3악장 Danza pastorale (2마디, 12/8) | 7초 | 트릴은 MIDI에서 32분음표 교대음으로 풀어 입력. 템포 가정 |
 | `midi/3-classical/beethoven/eroica_I_piano_bars1-8.mid` | 교향곡 3번 〈영웅〉 1악장 처음 8마디 (피아노 편곡, 더 선명한 스캔으로 다시 채보) | 8초 | 템포는 원본의 ♩.=60(♩=180). 아르페지오·페달·강약 변화는 반영하지 않음(7~8마디 크레셴도는 음량으로 근사). 9마디 이후는 교차 보표 묶음이 많아 미채보 |
+| `midi/3-classical/mozart/cc-by-sa/figaro_overture_bars1-8.mid` | 〈피가로의 결혼〉 서곡 처음 8마디 (피아노 편곡 판본, Presto) | 12초 | 템포(♩=168)는 원본에 없어 가정. 오른손·왼손 선율은 같은 음형의 옥타브 병행으로 읽음(1–6마디). 8마디는 D 화음 점2분음표+A 화음. **이 판본의 편곡은 CC BY-SA 4.0이라 `cc-by-sa/` 폴더에 둠(아래 표기 참조)** |
 
-원본 악보 출처: 비발디 — https://imslp.org/wiki/Violin_Concerto_in_E_major,_RV_269_(Vivaldi,_Antonio) , 베토벤 — https://imslp.org/wiki/Symphony_No.3,_Op.55_(Beethoven,_Ludwig_van) (피아노 편곡 판본)
+원본 악보 출처: 비발디 — https://imslp.org/wiki/Violin_Concerto_in_E_major,_RV_269_(Vivaldi,_Antonio) , 베토벤 — https://imslp.org/wiki/Symphony_No.3,_Op.55_(Beethoven,_Ludwig_van) (피아노 편곡 판본), 모차르트 피가로 — https://imslp.org/wiki/Le_nozze_di_Figaro,_K.492_(Mozart,_Wolfgang_Amadeus) (IMSLP #433663)
 
 ## CC BY-SA 곡의 표기 (Mutopia, 상업 이용 가능 / 표기 필수 / 가공물은 동일 라이선스)
 
@@ -70,6 +71,7 @@ OMR 자동 인식이 아니라 이미지를 눈으로 읽고 코드로 검증한
 - `4-romantic/chopin/cc-by-sa/chopin_nocturne_op9_n2.mid` — Creative Commons Attribution-ShareAlike 3.0, 악보 입력: Renato Biolcati Rinaldi, 출처: https://www.mutopiaproject.org/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.mid
 - `3-classical/mozart/cc-by-sa/magicflute-15-aria-piano.mid` — Creative Commons Attribution-ShareAlike 4.0, 악보 입력: Alexander Brock, 출처: https://www.mutopiaproject.org/ftp/MozartWA/KV620/magicflute-15-aria-piano/magicflute-15-aria-piano.mid
 - `2-baroque/handel/cc-by-sa/CaraSposa.mid` — Creative Commons Attribution-ShareAlike 3.0, 악보 입력: Björn Sothmann, 출처: https://www.mutopiaproject.org/ftp/HandelGF/HWV7/CaraSposa/CaraSposa.mid
+- `3-classical/mozart/cc-by-sa/figaro_overture_bars1-8.mid` — Creative Commons Attribution-ShareAlike 4.0, 원 편곡: Emanuele Delucchi(타이프셋 Sofronio, 2016), 출처: https://imslp.org/wiki/Special:ImagefromIndex/433663 (악보를 읽어 새로 입력한 MIDI/MusicXML이므로 동일 라이선스로 공개)
 
 ## CC BY 4.0 곡의 표기 (Internet Archive, 상업 이용 가능 / 저작자 표기 필수)
 
