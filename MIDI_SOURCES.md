@@ -62,6 +62,8 @@ OMR 자동 인식이 아니라 이미지를 눈으로 읽고 코드로 검증한
 | `midi/3-classical/mozart/cc-by-sa/figaro_overture_bars1-8.mid` | 〈피가로의 결혼〉 서곡 처음 8마디 (피아노 편곡 판본, Presto) | 12초 | 템포(♩=168)는 원본에 없어 가정. 오른손·왼손 선율은 같은 음형의 옥타브 병행으로 읽음(1–6마디). 8마디는 D 화음 점2분음표+A 화음. **이 판본의 편곡은 CC BY-SA 4.0이라 `cc-by-sa/` 폴더에 둠(아래 표기 참조)** |
 | `midi/3-classical/haydn/surprise_andante_bars1-8.mid` | 교향곡 94번 〈놀람〉 2악장 주제 (8마디, 피아노 편곡 Horn, IMSLP #30133, PD) | 10초 | 7마디 첫 두 음(C5)과 8마디 낮은 G는 스캔이 흐려 추정. 왼손은 쉼표로 둠. 템포(♩=100) 가정 |
 | `midi/3-classical/mozart/jupiter_I_bars1-2.mid` | 교향곡 41번 〈주피터〉 1악장 첫 2마디 (피아노 편곡 Meves, IMSLP #107362, PD) | 4초 | 3연음 16분음표 G-A-B와 옥타브 C 화음만 확실. 3마디 이후 선율은 해상도 때문에 미채보. 왼손 음은 단순화 |
+| `midi/4-romantic/tchaikovsky/pathetique_I_theme2_bars0-1.mid` | 교향곡 6번 〈비창〉 1악장 제2주제(Andante) 못갖춘마디+1마디 (피아노 편곡 Niemann, IMSLP #61877, 1927 Peters / IMSLP 표기 PD) | 8초 | 선율을 옥타브 병행으로만 입력. 내성부·베이스 화음은 미채보. 3번째 8분음표의 아래 옥타브는 가정 |
+| `midi/4-romantic/brahms/hungarian_dance5_bars1-4.mid` | 〈헝가리 무곡〉 5번 처음 4마디 (브람스 독주판, IMSLP #110610, PD) | 4초 | 오른손 선율만. 4마디 2분음표(F♯4)는 스캔상 음높이가 불확실. 왼손 미채보. 템포(♩=130) 가정 |
 
 원본 악보 출처: 비발디 — https://imslp.org/wiki/Violin_Concerto_in_E_major,_RV_269_(Vivaldi,_Antonio) , 베토벤 — https://imslp.org/wiki/Symphony_No.3,_Op.55_(Beethoven,_Ludwig_van) (피아노 편곡 판본), 모차르트 피가로 — https://imslp.org/wiki/Le_nozze_di_Figaro,_K.492_(Mozart,_Wolfgang_Amadeus) (IMSLP #433663)
 
@@ -100,4 +102,4 @@ OMR 자동 인식이 아니라 이미지를 눈으로 읽고 코드로 검증한
 - 하이든 〈고별〉: 구한 피아노판(Cruz)이 CC BY-NC(비상업)라 사용하지 않음.
 - 베르디 〈아이다〉 개선 행진곡: 피아노판(Knuth)이 CC BY-NC-SA라 사용하지 않음. 다른 판본(Rivetta 성악보, 171쪽)은 받지 않음.
 - 베르디 〈리골레토〉: 받은 판본(Boyton Smith)은 '여름 바다 위로'라는 변주 모음이라 원곡 선율이 아님.
-- 라 캄파넬라(Busoni 판), 수상 음악 서곡(Pittman), 비창(Niemann), 발퀴레, 겨울 나그네, 헝가리 무곡: 스캔 해상도와 악보 밀도 때문에 안전하게 읽을 수 있는 구간이 없어 미채보. PDF 번호는 `tools/transcribe/IMSLP_PIANO_SOURCES.md` 참조.
+- 라 캄파넬라(Busoni 판), 수상 음악 서곡(Pittman), 발퀴레 전주곡(Heintz), 겨울 나그네 〈잘 자요〉(Wittmann): 스캔 해상도와 악보 밀도 때문에 안전하게 읽을 수 있는 구간이 없어 미채보. 비창·헝가리 무곡은 선율 일부만 채보. PDF 번호는 `tools/transcribe/IMSLP_PIANO_SOURCES.md` 참조.
