@@ -133,3 +133,35 @@ IMSLP 작품 페이지의 파일별 `Copyright` 표기가 CC0·CC BY·CC BY-SA�
 | `midi/2-baroque/vivaldi/cc-by/vivaldi_RV268_mvt3.mid` | CC BY 4.0 | 비발디 바이올린 협주곡 RV 268 3악장 | Dillon Upton | 4:38 | https://imslp.org/wiki/Special:ImagefromIndex/925844 |
 
 CC BY / CC BY-SA 파일은 위 업로더(저자) 표기가 필요하며, BY-SA 파일을 가공하면 같은 라이선스로 공개해야 합니다.
+
+
+## OpenScore Lieder Corpus (CC0) — 슈베르트 〈겨울 나그네〉 전곡
+
+출처: https://github.com/OpenScore/Lieder (README에 Creative Commons Zero 명시, IMSLP #60822 기반 채보). 악보(mscz)를 `tools/transcribe/mscx2mid.py`로 MIDI로 변환했습니다(반복 기호는 펼치지 않았고, 템포는 악보에 입력된 값 그대로입니다). 성악 성부는 합창 음색(프로그램 52), 피아노는 피아노 음색입니다.
+
+| 파일 | 곡 | 길이 | 음 수 | 원본 |
+|---|---|---|---|---|
+| `midi/4-romantic/schubert/winterreise/01_Gute_Nacht.mid` | Gute Nacht | 4:28 | 2176 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/01_Gute_Nacht/lc5015378.mscz |
+| `midi/4-romantic/schubert/winterreise/02_Die_Wetterfahne.mid` | Die Wetterfahne | 2:19 | 792 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/02_Die_Wetterfahne/lc5015435.mscz |
+| `midi/4-romantic/schubert/winterreise/03_Gefrorne_Thraenen.mid` | Gefror’ne Thränen | 2:25 | 920 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/03_Gefror%E2%80%99ne_Thr%C3%A4nen/lc5015499.mscz |
+| `midi/4-romantic/schubert/winterreise/04_Erstarrung.mid` | Erstarrung | 3:07 | 2232 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/04_Erstarrung/lc5015573.mscz |
+| `midi/4-romantic/schubert/winterreise/05_Der_Lindenbaum.mid` | Der Lindenbaum | 3:30 | 1637 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/05_Der_Lindenbaum/lc5016466.mscz |
+| `midi/4-romantic/schubert/winterreise/06_Wasserfluth.mid` | Wasserfluth | 2:07 | 611 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/06_Wasserfluth/lc5016512.mscz |
+| `midi/4-romantic/schubert/winterreise/07_Auf_dem_Flusse.mid` | Auf dem Flusse | 3:26 | 1331 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/07_Auf_dem_Flusse/lc5015410.mscz |
+| `midi/4-romantic/schubert/winterreise/08_Rueckblick.mid` | Rückblick | 2:17 | 2052 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/08_R%C3%BCckblick/lc5015521.mscz |
+| `midi/4-romantic/schubert/winterreise/09_Irrlicht.mid` | Irrlicht | 2:09 | 689 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/09_Irrlicht/lc5023438.mscz |
+| `midi/4-romantic/schubert/winterreise/10_Rast__Spaetere_Fassung_.mid` | Rast (Spätere Fassung) | 2:58 | 839 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/10_Rast_%28Sp%C3%A4tere_Fassung%29/lc5023517.mscz |
+| `midi/4-romantic/schubert/winterreise/11_Fruehlingstraum.mid` | Frühlingstraum | 4:26 | 1263 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/11_Fr%C3%BChlingstraum/lc5023603.mscz |
+| `midi/4-romantic/schubert/winterreise/12_Einsamkeit__Urspruengliche_Fassung_.mid` | Einsamkeit (Urspruengliche Fassung) | 2:35 | 770 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/12_Einsamkeit_%28Urspruengliche_Fassung%29/lc5023662.mscz |
+| `midi/4-romantic/schubert/winterreise/13_Die_Post.mid` | Die Post | 2:20 | 1993 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/13_Die_Post/lc5007176.mscz |
+| `midi/4-romantic/schubert/winterreise/14_Der_greise_Kopf.mid` | Der greise Kopf | 2:48 | 438 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/14_Der_greise_Kopf/lc5007178.mscz |
+| `midi/4-romantic/schubert/winterreise/15_Die_Kraehe.mid` | Die Kraehe | 2:15 | 739 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/15_Die_Kraehe/lc5007179.mscz |
+| `midi/4-romantic/schubert/winterreise/16_Letzte_Hoffnung.mid` | Letzte Hoffnung | 1:53 | 696 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/16_Letzte_Hoffnung/lc5007180.mscz |
+| `midi/4-romantic/schubert/winterreise/17_Im_Dorfe.mid` | Im Dorfe | 3:28 | 1627 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/17_Im_Dorfe/lc5007181.mscz |
+| `midi/4-romantic/schubert/winterreise/18_Der_stuermische_Morgen.mid` | Der stuermische Morgen | 0:40 | 608 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/18_Der_stuermische_Morgen/lc5007182.mscz |
+| `midi/4-romantic/schubert/winterreise/19_Taeuschung.mid` | Täuschung | 2:08 | 799 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/19_T%C3%A4uschung/lc5009833.mscz |
+| `midi/4-romantic/schubert/winterreise/20_Der_Wegweiser.mid` | Der Wegweiser | 8:28 | 1141 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/20_Der_Wegweiser/lc5009900.mscz |
+| `midi/4-romantic/schubert/winterreise/21_Das_Wirthshaus.mid` | Das Wirthshaus | 4:08 | 914 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/21_Das_Wirthshaus/lc5013945.mscz |
+| `midi/4-romantic/schubert/winterreise/22_Muth.mid` | Muth | 1:01 | 770 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/22_Muth/lc5013969.mscz |
+| `midi/4-romantic/schubert/winterreise/23_Die_Nebensonnen.mid` | Die Nebensonnen | 3:30 | 543 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/23_Die_Nebensonnen/lc5014002.mscz |
+| `midi/4-romantic/schubert/winterreise/24_Der_Leiermann__Spaetere_Fassung_.mid` | Der Leiermann (Spätere Fassung) | 3:49 | 561 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/24_Der_Leiermann_%28Sp%C3%A4tere_Fassung%29/lc5014023.mscz |
