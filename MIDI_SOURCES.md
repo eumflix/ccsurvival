@@ -240,3 +240,9 @@ BY-SA 3곡은 저작자 표기 필요, 가공물은 같은 라이선스. 저작�
 | brahms/nc-class-only/hungarian_dance_5_full.mid | 헝가리 무곡 5번 전곡 | hungdan5.mid |
 
 참고: midiworld의 lszt_et3는 '탄식(Un sospiro)'이라 라 캄파넬라가 아니다(제외).
+
+### midiworld.com 추가 (미표기, 수업용 한정)
+- beethoven/nc-class-only/eroica_mvt1~4.mid — 교향곡 3번 전 악장 (beets3m1~4)
+- handel/nc-class-only/water_music_*.mid, royal_fireworks_rejouissance.mid — 수상음악 편곡 여러 종 (어느 악장인지 귀로 확인 필요)
+- mozart/nc-class-only/figaro_overture_full.mid — 피가로 서곡 전곡
+- liszt/nc-class-only/transcendental_{eroica,feux_follets,mazeppa}.mid, hungarian_rhapsody_2_full.mid
