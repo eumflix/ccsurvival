@@ -200,3 +200,12 @@ BY-SA 3곡은 저작자 표기 필요, 가공물은 같은 라이선스. 저작�
 | `midi/4-romantic/liszt/cc-by-sa/liebestraum_3.mid` | 사랑의 꿈 3번 (대표곡 동일) | CC BY-SA 3.0 de | Liszt_-_Love_Dreams_No._3.mid |
 | `midi/4-romantic/brahms/wiegenlied_op49_4.mid` | 자장가 Op.49-4 (대표곡 동일) | CC0 | Guten_Abend,_gut_Nacht_(Wiegenlied).mid |
 | `midi/4-romantic/mahler/cc-by-sa/symphony6_motto.mid` | 교향곡 6번 모토 발췌 | CC BY-SA 3.0 | Mahler6Motto.mid |
+
+### 하이든 트럼펫 협주곡 (IMSLP, CC BY 3.0)
+| 파일 | 곡 | 출처 | 라이선스 |
+|---|---|---|---|
+| `midi/3-classical/haydn/cc-by/trumpet_concerto_mvt1.mid` | 트럼펫 협주곡 1악장 | IMSLP #226900 | CC BY 3.0 (같은 묶음 3개 파일, 라이선스는 #226902에 표시) |
+| `midi/3-classical/haydn/cc-by/trumpet_concerto_mvt2.mid` | 2악장 | IMSLP #226901 | 동일 |
+| `midi/3-classical/haydn/cc-by/trumpet_concerto_mvt3.mid` | **3악장 (게임 대표곡과 동일)** | IMSLP #226902 | 동일 |
+
+저작자 표기: MIDI by Michrond (2012), IMSLP. 트럼펫+피아노 반주 편성.
