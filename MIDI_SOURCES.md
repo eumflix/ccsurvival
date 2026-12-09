@@ -217,3 +217,4 @@ BY-SA 3곡은 저작자 표기 필요, 가공물은 같은 라이선스. 저작�
 
 방법: PDF에 들어 있는 음표 글리프 좌표(`tools/transcribe/vec.py`, `vec2.py`)에서 음높이를 읽고, 리듬은 악보 이미지로 확인했습니다.
 | `midi/4-romantic/mahler/cc-by-sa/mahler1_mvt3_bars1-8.mid` | 말러 교향곡 1번 3악장(단조 '프레르 자크') 1~8마디: 선율 + 팀파니 D–A 오스티나토. 게임 대표곡은 4악장이라 같은 교향곡의 다른 악장 | 피아노 편곡 Bjørn Breimo, IMSLP #464158 | CC BY-SA 4.0 |
+| `midi/4-romantic/mahler/cc-by-sa/mahler2_finale_chorale_bars1-6.mid` | 말러 교향곡 2번 〈부활〉 5악장 합창 도입부 6마디(\"Aufersteh'n\" 코랄, 양손 화음). 게임 대표곡과 같은 악장 | A. Gergiev 독주 피아노 편곡(공개 도메인 선언), E. Pouliot 판 IMSLP #985850 | CC BY-SA 4.0 |
