@@ -171,3 +171,32 @@ CC BY / CC BY-SA 파일은 위 업로더(저자) 표기가 필요하며, BY-SA �
 |---|---|---|---|
 | `midi/3-classical/mozart/jupiter_IV_subject_bars1-4.mid` | 주피터 4악장 주제(도-레-파-미) 1~4마디, 선율만 | Meves 피아노 편곡, IMSLP #107362, 15쪽 | PD |
 | `midi/3-classical/haydn/surprise_andante_bars1-16.mid` | 놀람 교향곡 2악장 1~16마디(주제 반복 + 16마디 ff 화음), 선율 위주 | Peters판 피아노 편곡, IMSLP #30133, 96쪽 | PD |
+
+
+### 위키미디어 커먼즈에서 받은 MIDI 22개 (사용자가 직접 다운로드해 제공)
+BY-SA 3곡은 저작자 표기 필요, 가공물은 같은 라이선스. 저작자는 각 파일 페이지(commons.wikimedia.org/wiki/File:<원본 파일명>) 참고.
+
+| 파일 | 곡 | 라이선스 | 커먼즈 원본 파일명 |
+|---|---|---|---|
+| `midi/0-medieval/guido/ut_queant_laxis_commons.mid` | Ut Queant Laxis (성 요한 찬가) | PD | Ut_Queant_Laxis.mid |
+| `midi/1-renaissance/palestrina/three_voice_clausula_vera.mid` | Three voice clausula vera (짧은 예시) | PD | Three_voice_clausula_vera_from_Palestrina.mid |
+| `midi/1-renaissance/josquin/de_profundis.mid` | De Profundis (모테트) | PD | De_Profundis_(Josquin).mid |
+| `midi/1-renaissance/josquin/domine_ne_in_furore.mid` | Domine ne in furore (모테트) | CC0 | Josquin_Domine_ne_in_furore.mid |
+| `midi/2-baroque/handel/lascia_chio_pianga.mid` | 리날도 '울게 하소서' (대표곡 동일) | CC0 | Lascia_ch’io_pianga.mid |
+| `midi/2-baroque/handel/largo_ombra_mai_fu.mid` | Largo (세르세 '옴브라 마이 푸') | CC0 | Largo_(Händel).mid |
+| `midi/2-baroque/handel/messiah_for_unto_us_excerpt.mid` | 메시아 For Unto Us 발췌 | PD | Handel_Messiah_-_For_Unto_Us_a_Child_is_Born_excerpt.mid |
+| `midi/3-classical/mozart/zauberflote_zum_ziele.mid` | 마술피리 Zum Ziele führt dich diese Bahn | PD | Mozart_-_Die_Zauberflöte_-_Zum_Ziele_führt_dich_diese_Bahn.mid |
+| `midi/3-classical/mozart/zauberflote_wenn_tugend.mid` | 마술피리 Wenn Tugend und Gerechtigkeit | PD | Mozart_-_Die_Zauberflöte_-_Wenn_Tugend_und_Gerechtigkeit.mid |
+| `midi/3-classical/mozart/lacrimosa_liszt_piano.mid` | 레퀴엠 라크리모사(리스트 피아노 편곡, 발췌) | PD | Mozart's_Lacrimosa_Liszt_piano_reduction.mid |
+| `midi/3-classical/mozart/sonata_K545.mid` | 소나타 K.545 (발췌) | PD | Mozart_-_Sonata,_K.545.mid |
+| `midi/3-classical/beethoven/die_himmel_ruehmen.mid` | Die Himmel rühmen (가곡) | CC0 | Beethoven_-_Die_Himmel_rühmen_des_Ewigen_Ehre_(MIDI-Datei).mid |
+| `midi/4-romantic/tchaikovsky/piano_concerto1_main_theme.mid` | 피아노 협주곡 1번 주제 (대표곡 동일) | CC0 | Tschaikowski_-_Erstes_Klavierkonzert_-_Haupthema.mid |
+| `midi/4-romantic/verdi/nabucco_va_pensiero.mid` | 나부코 '가라, 사념이여' (대표곡 동일) | CC0 | Lied_der_Israeliten_in_der_Verbannung_(Verdi).mid |
+| `midi/4-romantic/liszt/valse_impromptu.mid` | Valse-Impromptu S.213 | CC0 | Liszt,_Valse-Impromptu,_S._213.mid |
+| `midi/4-romantic/wagner/walkure_sleep_music.mid` | 발퀴레 Sleep music | PD | Wagner_Sleep_music_from_Walkure.mid |
+| `midi/4-romantic/wagner/siegfried_leitmotif.mid` | 지크프리트 라이트모티프 | PD | Siegfried_leitmotif.mid |
+| `midi/4-romantic/wagner/tristan_prelude.mid` | 트리스탄 전주곡 시작 | PD | Wagner_Tristan_opening_by_Khramov53e7L.mid |
+| `midi/4-romantic/liszt/cc-by-sa/hungarian_rhapsody_2_commons.mid` | 헝가리 광시곡 2번 | CC BY-SA 3.0 de | Liszt_-_Hungarian_Rhapsody_No._2.mid |
+| `midi/4-romantic/liszt/cc-by-sa/liebestraum_3.mid` | 사랑의 꿈 3번 (대표곡 동일) | CC BY-SA 3.0 de | Liszt_-_Love_Dreams_No._3.mid |
+| `midi/4-romantic/brahms/wiegenlied_op49_4.mid` | 자장가 Op.49-4 (대표곡 동일) | CC0 | Guten_Abend,_gut_Nacht_(Wiegenlied).mid |
+| `midi/4-romantic/mahler/cc-by-sa/symphony6_motto.mid` | 교향곡 6번 모토 발췌 | CC BY-SA 3.0 | Mahler6Motto.mid |
