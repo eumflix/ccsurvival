@@ -216,3 +216,4 @@ BY-SA 3곡은 저작자 표기 필요, 가공물은 같은 라이선스. 저작�
 | `midi/4-romantic/mahler/cc-by-sa/mahler5_adagietto_theme_bars3-7.mid` | 말러 교향곡 5번 4악장 아다지에토 주제 3~7마디(오른손 선율) | 피아노 편곡 Bjørn Breimo, IMSLP #468210 | CC BY-SA 4.0 (저작자 표기 필요, 같은 라이선스로 공유) |
 
 방법: PDF에 들어 있는 음표 글리프 좌표(`tools/transcribe/vec.py`, `vec2.py`)에서 음높이를 읽고, 리듬은 악보 이미지로 확인했습니다.
+| `midi/4-romantic/mahler/cc-by-sa/mahler1_mvt3_bars1-8.mid` | 말러 교향곡 1번 3악장(단조 '프레르 자크') 1~8마디: 선율 + 팀파니 D–A 오스티나토. 게임 대표곡은 4악장이라 같은 교향곡의 다른 악장 | 피아노 편곡 Bjørn Breimo, IMSLP #464158 | CC BY-SA 4.0 |
