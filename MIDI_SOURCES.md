@@ -253,3 +253,4 @@ BY-SA 3곡은 저작자 표기 필요, 가공물은 같은 라이선스. 저작�
 - (bitmidi 추가, 수업용 한정) mozart/jupiter_mvt4_finale_full, haydn/surprise_mvt1_full·surprise_mvt2_andante_full, verdi/aida_triumphal_march, wagner/ride_of_the_valkyries, vivaldi/spring_bitmidi, tchaikovsky/swan_lake_theme (모두 nc-class-only/)
 - (bitmidi 추가, 수업용 한정) vivaldi: summer_mvt1~3, spring_mvt2_largo / haydn: farewell_mvt1, farewell_mvt4_adagio / verdi: traviata_selections, traviata_brindisi (nc-class-only/)
 - (bitmidi 추가, 수업용 한정) vivaldi: autumn_mvt1~3, spring_mvt1
+- (mfiles.co.uk, 라이선스 표기 상이/수업용 한정) mahler/nc-class-only: symphony1_mvt3_excerpt, symphony5_adagietto_excerpt (발췌)
