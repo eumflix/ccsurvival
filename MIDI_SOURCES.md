@@ -165,3 +165,8 @@ CC BY / CC BY-SA 파일은 위 업로더(저자) 표기가 필요하며, BY-SA �
 | `midi/4-romantic/schubert/winterreise/22_Muth.mid` | Muth | 1:01 | 770 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/22_Muth/lc5013969.mscz |
 | `midi/4-romantic/schubert/winterreise/23_Die_Nebensonnen.mid` | Die Nebensonnen | 3:30 | 543 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/23_Die_Nebensonnen/lc5014002.mscz |
 | `midi/4-romantic/schubert/winterreise/24_Der_Leiermann__Spaetere_Fassung_.mid` | Der Leiermann (Spätere Fassung) | 3:49 | 561 | https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/24_Der_Leiermann_%28Sp%C3%A4tere_Fassung%29/lc5014023.mscz |
+
+### 추가 손채보 (피아노 편곡 악보 캡처)
+| 파일 | 곡 | 출처 | 라이선스 |
+|---|---|---|---|
+| `midi/3-classical/mozart/jupiter_IV_subject_bars1-4.mid` | 주피터 4악장 주제(도-레-파-미) 1~4마디, 선율만 | Meves 피아노 편곡, IMSLP #107362, 15쪽 | PD |
