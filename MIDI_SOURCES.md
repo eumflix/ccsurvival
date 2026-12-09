@@ -209,3 +209,10 @@ BY-SA 3곡은 저작자 표기 필요, 가공물은 같은 라이선스. 저작�
 | `midi/3-classical/haydn/cc-by/trumpet_concerto_mvt3.mid` | **3악장 (게임 대표곡과 동일)** | IMSLP #226902 | 동일 |
 
 저작자 표기: MIDI by Michrond (2012), IMSLP. 트럼펫+피아노 반주 편성.
+
+### 벡터 PDF에서 읽은 채보 (CC BY-SA)
+| 파일 | 곡 | 출처 | 라이선스 |
+|---|---|---|---|
+| `midi/4-romantic/mahler/cc-by-sa/mahler5_adagietto_theme_bars3-7.mid` | 말러 교향곡 5번 4악장 아다지에토 주제 3~7마디(오른손 선율) | 피아노 편곡 Bjørn Breimo, IMSLP #468210 | CC BY-SA 4.0 (저작자 표기 필요, 같은 라이선스로 공유) |
+
+방법: PDF에 들어 있는 음표 글리프 좌표(`tools/transcribe/vec.py`, `vec2.py`)에서 음높이를 읽고, 리듬은 악보 이미지로 확인했습니다.
