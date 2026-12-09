@@ -246,3 +246,7 @@ BY-SA 3곡은 저작자 표기 필요, 가공물은 같은 라이선스. 저작�
 - handel/nc-class-only/water_music_*.mid, royal_fireworks_rejouissance.mid — 수상음악 편곡 여러 종 (어느 악장인지 귀로 확인 필요)
 - mozart/nc-class-only/figaro_overture_full.mid — 피가로 서곡 전곡
 - liszt/nc-class-only/transcendental_{eroica,feux_follets,mazeppa}.mid, hungarian_rhapsody_2_full.mid
+
+### bitmidi.com (미표기, 수업용 한정)
+- liszt/nc-class-only/la_campanella_bitmidi_a.mid, _b.mid — 라 캄파넬라 두 편곡 (a: 팔릴 때 D#6 옥타브 종소리로 시작, 확인 필요)
+- mozart/nc-class-only/jupiter_mvt1_full.mid — 주피터 1악장 (피날레는 bitmidi 요청 제한으로 미수신)
