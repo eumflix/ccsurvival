@@ -218,3 +218,12 @@ BY-SA 3곡은 저작자 표기 필요, 가공물은 같은 라이선스. 저작�
 방법: PDF에 들어 있는 음표 글리프 좌표(`tools/transcribe/vec.py`, `vec2.py`)에서 음높이를 읽고, 리듬은 악보 이미지로 확인했습니다.
 | `midi/4-romantic/mahler/cc-by-sa/mahler1_mvt3_bars1-8.mid` | 말러 교향곡 1번 3악장(단조 '프레르 자크') 1~8마디: 선율 + 팀파니 D–A 오스티나토. 게임 대표곡은 4악장이라 같은 교향곡의 다른 악장 | 피아노 편곡 Bjørn Breimo, IMSLP #464158 | CC BY-SA 4.0 |
 | `midi/4-romantic/mahler/cc-by-sa/mahler2_finale_chorale_bars1-6.mid` | 말러 교향곡 2번 〈부활〉 5악장 합창 도입부 6마디(\"Aufersteh'n\" 코랄, 양손 화음). 게임 대표곡과 같은 악장 | A. Gergiev 독주 피아노 편곡(공개 도메인 선언), E. Pouliot 판 IMSLP #985850 | CC BY-SA 4.0 |
+
+### 수업용(비공개) 한정 MIDI — 상업 이용 불가 라이선스 포함
+`nc-class-only/` 폴더는 CC BY-NC-SA(비상업·동일조건)이라 **폐쇄적인 수업 활동에서만** 쓰세요. 외부 공개·배포는 금지입니다.
+| 파일 | 곡 | 출처 | 라이선스 |
+|---|---|---|---|
+| `midi/2-baroque/vivaldi/nc-class-only/winter_largo_harp.mid` | 사계 겨울 2악장 Largo (피아노·기타·하프) | IMSLP #375575 | CC BY-NC-SA 4.0 |
+| `midi/2-baroque/vivaldi/nc-class-only/winter_largo_hiver_lent.mid` | 같은 곡 | IMSLP #194724 (WIMA) | CC BY-NC-SA 3.0 |
+| `midi/2-baroque/vivaldi/nc-class-only/winter_largo_vivaldi_largo.mid` | 같은 곡 | IMSLP #187102 (WIMA) | 표기 없음 |
+| `midi/2-baroque/vivaldi/cc-by-sa/spring_rv269_mvt3_recorders.mid` | 사계 봄(RV 269) 리코더 4중주 편곡 | IMSLP #666829 | CC BY-SA 4.0 |
