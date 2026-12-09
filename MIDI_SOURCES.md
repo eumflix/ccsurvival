@@ -227,3 +227,16 @@ BY-SA 3곡은 저작자 표기 필요, 가공물은 같은 라이선스. 저작�
 | `midi/2-baroque/vivaldi/nc-class-only/winter_largo_hiver_lent.mid` | 같은 곡 | IMSLP #194724 (WIMA) | CC BY-NC-SA 3.0 |
 | `midi/2-baroque/vivaldi/nc-class-only/winter_largo_vivaldi_largo.mid` | 같은 곡 | IMSLP #187102 (WIMA) | 표기 없음 |
 | `midi/2-baroque/vivaldi/cc-by-sa/spring_rv269_mvt3_recorders.mid` | 사계 봄(RV 269) 리코더 4중주 편곡 | IMSLP #666829 | CC BY-SA 4.0 |
+
+## midiworld.com 수록 MIDI (라이선스 미표기 — 폐쇄적 수업용 한정)
+출처: https://www.midiworld.com/ (각 작곡가 페이지). 저작권 표기가 없어 공개 배포 금지, 수업용으로만 사용.
+
+| 파일 | 곡 | 원본 |
+|---|---|---|
+| chopin/nc-class-only/etude_op25_11_winter_wind.mid | 쇼팽 에튀드 Op.25-11 겨울바람 | chet2511.mid |
+| tchaikovsky/nc-class-only/nutcracker_waltz_of_the_flowers.mid | 꽃의 왈츠 | nut7wltz.mid |
+| tchaikovsky/nc-class-only/nutcracker_overture.mid | 호두까기 서곡 | nut0over.mid |
+| tchaikovsky/nc-class-only/violin_concerto_op35_part_a/b.mid | 바이올린 협주곡 Op.35 | tchop35a/b.mid |
+| brahms/nc-class-only/hungarian_dance_5_full.mid | 헝가리 무곡 5번 전곡 | hungdan5.mid |
+
+참고: midiworld의 lszt_et3는 '탄식(Un sospiro)'이라 라 캄파넬라가 아니다(제외).
