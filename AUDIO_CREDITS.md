@@ -74,7 +74,7 @@
 | 교향곡 1번 〈거인〉 4악장 | 실제 녹음 | Mahler, Symphony 1, IV (Ozawa, BSO) — Internet Archive | 위 출처 참조 |
 | 〈대지의 노래〉 중 ‘이별’ | 실제 녹음 | Mahler, Der Abschied (Ludwig, Karajan) — Internet Archive | 위 출처 참조 |
 | 악극 〈라인의 황금〉 | 실제 녹음 | Wagner, Das Rheingold prelude (Karajan) — Internet Archive | 위 출처 참조 |
-| 악극 〈신들의 황혼〉 | 실제 녹음 | Wagner, Siegfried's Funeral March (Royal Albert Hall Orch., 78rpm) — Internet Archive | 위 출처 참조 |
+| 악극 〈신들의 황혼〉 | 실제 녹음 | Wagner, Siegfried's Funeral March (Furtwängler, 1950s LP) — Internet Archive | 위 출처 참조 |
 | 오페라 〈방황하는 네덜란드인〉 | 실제 녹음 | Wagner, Flying Dutchman Overture (Library of Congress jukebox) — Internet Archive, Public Domain Mark | 위 출처 참조 |
 | 독일 레퀴엠 | 실제 녹음 | Brahms, Ein deutsches Requiem (Karajan) — Internet Archive | 위 출처 참조 |
 | 교향곡 1번 | 실제 녹음 | Brahms, Symphony 1, I — Internet Archive, CC BY-NC-SA 3.0 | 위 출처 참조 |

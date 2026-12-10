@@ -14,7 +14,7 @@ REC = {  # 제목 -> (파일키, 출처 설명)
 '교향곡 1번 〈거인〉 4악장': ('giant', 'Mahler, Symphony 1, IV (Ozawa, BSO) — Internet Archive'),
 '〈대지의 노래〉 중 ‘이별’': ('erde', 'Mahler, Der Abschied (Ludwig, Karajan) — Internet Archive'),
 '악극 〈라인의 황금〉': ('rheingold', 'Wagner, Das Rheingold prelude (Karajan) — Internet Archive'),
-'악극 〈신들의 황혼〉': ('gotter', 'Wagner, Siegfried\'s Funeral March (Royal Albert Hall Orch., 78rpm) — Internet Archive'),
+'악극 〈신들의 황혼〉': ('gotter', 'Wagner, Siegfried's Funeral March (Furtwängler, 1950s LP) — Internet Archive'),
 '오페라 〈방황하는 네덜란드인〉': ('dutchman', 'Wagner, Flying Dutchman Overture (Library of Congress jukebox) — Internet Archive, Public Domain Mark'),
 '오페라 〈피가로의 결혼〉': ('figaro', 'Mozart, Le nozze di Figaro: Non più andrai (van Dam, Marriner) — Internet Archive'),
 '레퀴엠 중 라크리모사': ('lacrimosa', 'Mozart, Requiem, Lacrimosa (Fritz Münch, Strasbourg 1928) — Internet Archive'),
