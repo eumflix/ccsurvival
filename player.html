@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>클래식 작곡가 서바이벌 — 음악 듣기</title>
+<meta name="claude:search" content="Music player for a classical-music quiz game: lists 72 representative pieces by composer and era, each with a play button. Pieces are either 8-bit chiptune renders of the opening ten seconds or short excerpts of real recordings. Filter by type, play one after another.">
+<style>
+:root{--bg:#14121c;--card:#1f1b2c;--ink:#ece8f5;--mut:#a9a2bd;--gold:#e9c46a;--line:#342e47;--m:#7fd1ae;--r:#f2a65a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:16px 16px 90px;max-width:760px;margin:auto}
+h1{font-size:22px;margin:6px 0 2px}.lead{color:var(--mut);margin:0 0 10px;font-size:13px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.bar button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}.bar button.on{border-color:var(--gold);color:var(--gold)}
+h2{font-size:16px;color:var(--gold);margin:22px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #2a2539;cursor:pointer;border-radius:8px}.row:hover{background:#221e31}.row.cur{background:#2b2540}
+.pb{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;cursor:pointer}.row.cur .pb{border-color:var(--gold);color:var(--gold)}
+.pb:disabled{opacity:.35;cursor:default}.meta{flex:1;min-width:0}.t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c{color:var(--mut);font-size:12px}
+.tag{flex:none;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid}.tag.m{color:var(--m);border-color:var(--m)}.tag.r{color:var(--r);border-color:var(--r)}.tag.n{color:var(--mut);border-color:var(--line)}
+.now{position:fixed;left:0;right:0;bottom:0;background:#1b1727ee;border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;backdrop-filter:blur(6px)}.now .nt{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prog{flex:1.3;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+.now button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.note{color:var(--mut);font-size:12px;margin:10px 0}
+</style></head><body>
+<h1>음악 듣기</h1>
+<p class="lead">클래식 작곡가 서바이벌의 대표곡 72곡입니다. 게임에서 정답을 맞혔을 때 나오는 앞 10초만 들을 수 있어요.</p>
+<div class="bar" id="flt"><button data-f="all" class="on">전체</button><button data-f="m">8비트</button><button data-f="r">실제 녹음</button></div>
+<label class="note"><input type="checkbox" id="auto" checked> 한 곡이 끝나면 다음 곡 자동 재생</label>
+<div id="list"></div>
+<p class="note">8비트는 MIDI를 사각파로 바꾼 것이고, 실제 녹음은 Internet Archive 등의 녹음 앞부분입니다. 폐쇄적인 수업용입니다. 무음 모드여도 소리가 나요. 볼륨 버튼으로 미디어 음량을 올려 주세요.</p>
+<div class="now"><button id="prev">◀</button><button id="pp">▶</button><button id="next">▶▶</button><div class="nt" id="nt">곡을 눌러 보세요</div><div class="prog"><i id="pi"></i></div></div>
+<audio id="a" preload="auto" playsinline></audio>
+<script>
+const ERA=['중세','르네상스','바로크','고전주의','낭만주의'],S=[{"t": "그레고리오 성가", "c": "그레고리오 1세", "e": 0, "k": "m", "f": "s00.mp3"}, {"t": "성 요한 찬가 (Ut queant laxis)", "c": "귀도 다레초", "e": 0, "k": "m", "f": "s01.mp3"}, {"t": "아베 마리아, 조용한 처녀", "c": "조스캥 데 프레", "e": 1, "k": "r", "f": "r_josquin.mp3"}, {"t": "돈이 없으면", "c": "조스캥 데 프레", "e": 1, "k": "n", "f": null}, {"t": "교황 마르첼리 미사", "c": "팔레스트리나", "e": 1, "k": "r", "f": "r_marcelli.mp3"}, {"t": "마드리갈 〈언덕 위를 거닐며〉", "c": "팔레스트리나", "e": 1, "k": "r", "f": "r_vestiva.mp3"}, {"t": "오페라 〈오르페오〉", "c": "몬테베르디", "e": 1, "k": "m", "f": "s02.mp3"}, {"t": "협주곡 〈사계〉", "c": "비발디", "e": 2, "k": "m", "f": "s03.mp3"}, {"t": "협주곡 〈조화의 영감〉", "c": "비발디", "e": 2, "k": "r", "f": "r_estro.mp3"}, {"t": "만돌린 협주곡 C장조", "c": "비발디", "e": 2, "k": "r", "f": "r_mandolin.mp3"}, {"t": "오라토리오 〈메시아〉", "c": "헨델", "e": 2, "k": "m", "f": "s04.mp3"}, {"t": "〈수상 음악〉", "c": "헨델", "e": 2, "k": "m", "f": "s05.mp3"}, {"t": "오페라 〈리날도〉 중 ‘울게 하소서’", "c": "헨델", "e": 2, "k": "m", "f": "s06.mp3"}, {"t": "마태 수난곡", "c": "바흐", "e": 2, "k": "m", "f": "s07.mp3"}, {"t": "무반주 첼로 모음곡", "c": "바흐", "e": 2, "k": "m", "f": "s08.mp3"}, {"t": "G선상의 아리아", "c": "바흐", "e": 2, "k": "m", "f": "s09.mp3"}, {"t": "토카타와 푸가 d단조", "c": "바흐", "e": 2, "k": "m", "f": "s10.mp3"}, {"t": "골드베르크 변주곡", "c": "바흐", "e": 2, "k": "m", "f": "s11.mp3"}, {"t": "놀람 교향곡 (94번)", "c": "하이든", "e": 3, "k": "m", "f": "s12.mp3"}, {"t": "고별 교향곡 (45번)", "c": "하이든", "e": 3, "k": "m", "f": "s13.mp3"}, {"t": "천지창조", "c": "하이든", "e": 3, "k": "m", "f": "s14.mp3"}, {"t": "트럼펫 협주곡 3악장", "c": "하이든", "e": 3, "k": "m", "f": "s15.mp3"}, {"t": "현악 4중주 〈황제〉", "c": "하이든", "e": 3, "k": "m", "f": "s16.mp3"}, {"t": "터키 행진곡", "c": "모차르트", "e": 3, "k": "m", "f": "s17.mp3"}, {"t": "오페라 〈피가로의 결혼〉", "c": "모차르트", "e": 3, "k": "m", "f": "s18.mp3"}, {"t": "오페라 〈마술피리〉", "c": "모차르트", "e": 3, "k": "m", "f": "s19.mp3"}, {"t": "교향곡 41번 〈주피터〉", "c": "모차르트", "e": 3, "k": "m", "f": "s20.mp3"}, {"t": "레퀴엠", "c": "모차르트", "e": 3, "k": "m", "f": "s21.mp3"}, {"t": "아이네 클라이네 나흐트무지크", "c": "모차르트", "e": 3, "k": "m", "f": "s22.mp3"}, {"t": "비창 소나타", "c": "베토벤", "e": 3, "k": "m", "f": "s23.mp3"}, {"t": "월광 소나타", "c": "베토벤", "e": 3, "k": "m", "f": "s24.mp3"}, {"t": "교향곡 3번 〈영웅〉", "c": "베토벤", "e": 3, "k": "m", "f": "s25.mp3"}, {"t": "교향곡 5번 〈운명〉", "c": "베토벤", "e": 3, "k": "m", "f": "s26.mp3"}, {"t": "교향곡 9번 〈합창〉", "c": "베토벤", "e": 3, "k": "m", "f": "s27.mp3"}, {"t": "엘리제를 위하여", "c": "베토벤", "e": 3, "k": "m", "f": "s28.mp3"}, {"t": "마왕", "c": "슈베르트", "e": 4, "k": "m", "f": "s29.mp3"}, {"t": "송어", "c": "슈베르트", "e": 4, "k": "m", "f": "s30.mp3"}, {"t": "아베 마리아", "c": "슈베르트", "e": 4, "k": "m", "f": "s31.mp3"}, {"t": "연가곡집 〈백조의 노래〉", "c": "슈베르트", "e": 4, "k": "r", "f": "r_schwanen.mp3"}, {"t": "연가곡집 〈겨울 나그네〉", "c": "슈베르트", "e": 4, "k": "m", "f": "s32.mp3"}, {"t": "피아노 협주곡 1번 1악장", "c": "차이콥스키", "e": 4, "k": "m", "f": "s33.mp3"}, {"t": "발레 〈백조의 호수〉 중 ‘정경’", "c": "차이콥스키", "e": 4, "k": "m", "f": "s34.mp3"}, {"t": "교향곡 6번 B단조 〈비창〉", "c": "차이콥스키", "e": 4, "k": "m", "f": "s35.mp3"}, {"t": "발레 〈호두까기 인형〉 중 ‘꽃의 왈츠’", "c": "차이콥스키", "e": 4, "k": "m", "f": "s36.mp3"}, {"t": "바이올린 협주곡 D장조 1악장", "c": "차이콥스키", "e": 4, "k": "m", "f": "s37.mp3"}, {"t": "에튀드 〈혁명〉", "c": "쇼팽", "e": 4, "k": "m", "f": "s38.mp3"}, {"t": "녹턴 Op.9-2", "c": "쇼팽", "e": 4, "k": "m", "f": "s39.mp3"}, {"t": "프렐류드 〈무덤가〉", "c": "쇼팽", "e": 4, "k": "m", "f": "s40.mp3"}, {"t": "에튀드 〈겨울바람〉", "c": "쇼팽", "e": 4, "k": "m", "f": "s41.mp3"}, {"t": "에튀드 〈흑건〉", "c": "쇼팽", "e": 4, "k": "m", "f": "s42.mp3"}, {"t": "오페라 〈라 트라비아타〉", "c": "베르디", "e": 4, "k": "m", "f": "s43.mp3"}, {"t": "오페라 〈리골레토〉", "c": "베르디", "e": 4, "k": "r", "f": "r_rigoletto.mp3"}, {"t": "오페라 〈나부코〉", "c": "베르디", "e": 4, "k": "m", "f": "s44.mp3"}, {"t": "오페라 〈아이다〉", "c": "베르디", "e": 4, "k": "m", "f": "s45.mp3"}, {"t": "라 캄파넬라", "c": "리스트", "e": 4, "k": "m", "f": "s46.mp3"}, {"t": "헝가리 광시곡", "c": "리스트", "e": 4, "k": "m", "f": "s47.mp3"}, {"t": "사랑의 꿈", "c": "리스트", "e": 4, "k": "m", "f": "s48.mp3"}, {"t": "초절기교 연습곡", "c": "리스트", "e": 4, "k": "m", "f": "s49.mp3"}, {"t": "교향곡 1번 〈거인〉 4악장", "c": "말러", "e": 4, "k": "r", "f": "r_giant.mp3"}, {"t": "교향곡 2번 〈부활〉 5악장", "c": "말러", "e": 4, "k": "m", "f": "s50.mp3"}, {"t": "교향곡 5번 4악장 ‘아다지에토’", "c": "말러", "e": 4, "k": "m", "f": "s51.mp3"}, {"t": "〈대지의 노래〉 중 ‘이별’", "c": "말러", "e": 4, "k": "r", "f": "r_erde.mp3"}, {"t": "악극 〈라인의 황금〉", "c": "바그너", "e": 4, "k": "r", "f": "r_rheingold.mp3"}, {"t": "악극 〈발퀴레〉", "c": "바그너", "e": 4, "k": "m", "f": "s52.mp3"}, {"t": "악극 〈지크프리트〉", "c": "바그너", "e": 4, "k": "m", "f": "s53.mp3"}, {"t": "악극 〈신들의 황혼〉", "c": "바그너", "e": 4, "k": "r", "f": "r_gotter.mp3"}, {"t": "오페라 〈방황하는 네덜란드인〉", "c": "바그너", "e": 4, "k": "r", "f": "r_dutchman.mp3"}, {"t": "독일 레퀴엠", "c": "브람스", "e": 4, "k": "r", "f": "r_requiem.mp3"}, {"t": "헝가리 무곡", "c": "브람스", "e": 4, "k": "m", "f": "s54.mp3"}, {"t": "교향곡 1번", "c": "브람스", "e": 4, "k": "r", "f": "r_brahms1.mp3"}, {"t": "자장가 (Op.49-4)", "c": "브람스", "e": 4, "k": "m", "f": "s55.mp3"}, {"t": "바이올린 협주곡 D장조", "c": "브람스", "e": 4, "k": "r", "f": "r_brahmsvc.mp3"}];
+const a=document.getElementById('a'),list=document.getElementById('list');let filt='all',cur=-1,order=[];
+function iosSession(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch(e){}}
+const KT={m:'8비트',r:'실제 녹음',n:'음원 없음'};
+function render(){
+  list.innerHTML='';order=[];
+  for(let e=0;e<5;e++){
+    const items=S.map((s,i)=>({s,i})).filter(o=>o.s.e===e&&(filt==='all'||o.s.k===filt));
+    if(!items.length)continue;
+    const h=document.createElement('h2');h.textContent=ERA[e];list.appendChild(h);
+    for(const {s,i} of items){
+      const r=document.createElement('div');r.className='row'+(i===cur?' cur':'');r.dataset.i=i;
+      r.innerHTML='<button class="pb" '+(s.f?'':'disabled')+'>'+(i===cur&&!a.paused?'❚❚':'▶')+'</button><div class="meta"><div class="t"></div><div class="c"></div></div><span class="tag '+s.k+'">'+KT[s.k]+'</span>';
+      r.querySelector('.t').textContent=s.t;r.querySelector('.c').textContent=s.c;
+      if(s.f){r.onclick=()=>play(i);order.push(i);}
+      list.appendChild(r);
+    }
+  }
+}
+function play(i){
+  const s=S[i];if(!s.f)return;iosSession();
+  if(cur===i&&!a.paused){a.pause();return;}
+  if(cur!==i){cur=i;a.src='audio/'+s.f;}
+  a.play().catch(()=>{document.getElementById('nt').textContent='재생 버튼을 한 번 더 눌러 주세요';});
+  document.getElementById('nt').textContent=s.t+' · '+s.c;
+}
+function step(d){if(!order.length)return;let p=order.indexOf(cur);p=p<0?0:(p+d+order.length)%order.length;play(order[p]);}
+a.onplay=a.onpause=()=>{render();document.getElementById('pp').textContent=a.paused?'▶':'❚❚';};
+a.onended=()=>{if(document.getElementById('auto').checked)step(1);};
+a.ontimeupdate=()=>{document.getElementById('pi').style.width=(a.duration?a.currentTime/a.duration*100:0)+'%';};
+document.getElementById('pp').onclick=()=>{if(cur<0)step(1);else a.paused?a.play():a.pause();};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+document.getElementById('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;for(const x of document.querySelectorAll('#flt button'))x.classList.toggle('on',x===b);render();};
+render();
+</script></body></html>
