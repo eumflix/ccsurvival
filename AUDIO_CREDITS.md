@@ -1,0 +1,81 @@
+# 게임 음원 목록과 출처
+
+폐쇄적인 수업용으로만 사용합니다. 공개 배포하지 마세요.
+
+- 8비트: 저장소의 MIDI(`midi/`)에서 앞부분(최대 10초)을 사각파·삼각파로 변환한 것(`tools/audio/chip.py`). 원본 MIDI의 라이선스·제작자는 `MIDI_SOURCES.md` 참조.
+- 실제 녹음: Internet Archive에 올라온 녹음의 앞 10초. 각 항목의 소장 페이지에서 권리 상태를 확인할 수 있습니다.
+- CC BY / CC BY-SA 곡은 제작자 표기가 필요합니다(`MIDI_SOURCES.md`).
+
+| 게임 곡 | 방식 | 원본 | 라이선스 |
+|---|---|---|---|
+| 그레고리오 성가 | 8비트 | `0-medieval/gregorio/O_FILLI_ET_FILLAE.mid` | PD/CC0 |
+| 성 요한 찬가 (Ut queant laxis) | 8비트 | `0-medieval/guido/ut_queant_laxis_commons.mid` | PD/CC0 |
+| 오페라 〈오르페오〉 | 8비트 | `1-renaissance/monteverdi/OTuChInnanziMorte.mid` | PD/CC0 |
+| 협주곡 〈사계〉 | 8비트 | `2-baroque/vivaldi/nc-class-only/spring_mvt1.mid` | 미표기·수업용 |
+| 오라토리오 〈메시아〉 | 8비트 | `2-baroque/handel/handel-hallelujah.mid` | PD/CC0 |
+| 〈수상 음악〉 | 8비트 | `2-baroque/handel/cc-by/water_music_alla_hornpipe.mid` | CC BY |
+| 오페라 〈리날도〉 중 ‘울게 하소서’ | 8비트 | `2-baroque/handel/lascia_chio_pianga.mid` | PD/CC0 |
+| 마태 수난곡 | 8비트 | `2-baroque/bach/O_Haupt_voll_Blut.mid` | PD/CC0 |
+| 무반주 첼로 모음곡 | 8비트 | `2-baroque/bach/cc-by-sa/bwv-1012-1.mid` | CC BY-SA |
+| G선상의 아리아 | 8비트 | `2-baroque/bach/bach_air_bmv_1068.mid` | PD/CC0 |
+| 토카타와 푸가 d단조 | 8비트 | `2-baroque/bach/ToccataFugue.mid` | PD/CC0 |
+| 골드베르크 변주곡 | 8비트 | `2-baroque/bach/cc-by-sa/bwv-988-aria.mid` | CC BY-SA |
+| 놀람 교향곡 (94번) | 8비트 | `3-classical/haydn/surprise_andante_bars1-8.mid` | PD/CC0 |
+| 고별 교향곡 (45번) | 8비트 | `3-classical/haydn/nc-class-only/farewell_mvt1.mid` | 미표기·수업용 |
+| 천지창조 | 8비트 | `3-classical/haydn/cc-by/haydn-die-himmel-erzahlen-die-ehre-gottes.mid` | CC BY |
+| 트럼펫 협주곡 3악장 | 8비트 | `3-classical/haydn/cc-by/trumpet_concerto_mvt3.mid` | CC BY |
+| 현악 4중주 〈황제〉 | 8비트 | `3-classical/haydn/Austria.mid` | PD/CC0 |
+| 터키 행진곡 | 8비트 | `3-classical/mozart/KV331_3_RondoAllaTurca.mid` | PD/CC0 |
+| 오페라 〈피가로의 결혼〉 | 8비트 | `3-classical/mozart/nc-class-only/figaro_overture_full.mid` | 미표기·수업용 |
+| 오페라 〈마술피리〉 | 8비트 | `3-classical/mozart/cc-by-sa/magicflute-15-aria-piano.mid` | CC BY-SA |
+| 교향곡 41번 〈주피터〉 | 8비트 | `3-classical/mozart/nc-class-only/jupiter_mvt4_finale_full.mid` | 미표기·수업용 |
+| 레퀴엠 | 8비트 | `3-classical/mozart/dies_irae.mid` | PD/CC0 |
+| 아이네 클라이네 나흐트무지크 | 8비트 | `3-classical/mozart/eine-kleine-nachtmusik-mvt1.mid` | PD/CC0 |
+| 비창 소나타 | 8비트 | `3-classical/beethoven/pathetique-1.mid` | PD/CC0 |
+| 월광 소나타 | 8비트 | `3-classical/beethoven/moonlight-guitar-duo.mid` | PD/CC0 |
+| 교향곡 3번 〈영웅〉 | 8비트 | `3-classical/beethoven/nc-class-only/eroica_mvt1.mid` | 미표기·수업용 |
+| 교향곡 5번 〈운명〉 | 8비트 | `3-classical/beethoven/Symphony5_1.mid` | PD/CC0 |
+| 교향곡 9번 〈합창〉 | 8비트 | `3-classical/beethoven/ode.mid` | PD/CC0 |
+| 엘리제를 위하여 | 8비트 | `3-classical/beethoven/fur_Elise_WoO59.mid` | PD/CC0 |
+| 마왕 | 8비트 | `4-romantic/schubert/Erlkoenig.mid` | PD/CC0 |
+| 송어 | 8비트 | `4-romantic/schubert/forelle.mid` | PD/CC0 |
+| 아베 마리아 | 8비트 | `4-romantic/schubert/SchubertF-D839_AveMaria.mid` | PD/CC0 |
+| 연가곡집 〈겨울 나그네〉 | 8비트 | `4-romantic/schubert/winterreise/01_Gute_Nacht.mid` | PD/CC0 |
+| 피아노 협주곡 1번 1악장 | 8비트 | `4-romantic/tchaikovsky/piano_concerto1_main_theme.mid` | PD/CC0 |
+| 발레 〈백조의 호수〉 중 ‘정경’ | 8비트 | `4-romantic/tchaikovsky/nc-class-only/swan_lake_theme.mid` | 미표기·수업용 |
+| 교향곡 6번 B단조 〈비창〉 | 8비트 | `4-romantic/tchaikovsky/pathetique_I_theme2_bars0-1.mid` | PD/CC0 |
+| 발레 〈호두까기 인형〉 중 ‘꽃의 왈츠’ | 8비트 | `4-romantic/tchaikovsky/nc-class-only/nutcracker_waltz_of_the_flowers.mid` | 미표기·수업용 |
+| 바이올린 협주곡 D장조 1악장 | 8비트 | `4-romantic/tchaikovsky/nc-class-only/violin_concerto_op35_part_a.mid` | 미표기·수업용 |
+| 에튀드 〈혁명〉 | 8비트 | `4-romantic/chopin/op-10-12-wfi.mid` | PD/CC0 |
+| 녹턴 Op.9-2 | 8비트 | `4-romantic/chopin/cc-by-sa/chopin_nocturne_op9_n2.mid` | CC BY-SA |
+| 프렐류드 〈무덤가〉 | 8비트 | `4-romantic/chopin/Chop-28-20.mid` | PD/CC0 |
+| 에튀드 〈겨울바람〉 | 8비트 | `4-romantic/chopin/nc-class-only/etude_op25_11_winter_wind.mid` | 미표기·수업용 |
+| 에튀드 〈흑건〉 | 8비트 | `4-romantic/chopin/chp-10-05.mid` | PD/CC0 |
+| 오페라 〈라 트라비아타〉 | 8비트 | `4-romantic/verdi/Traviata_02.mid` | PD/CC0 |
+| 오페라 〈나부코〉 | 8비트 | `4-romantic/verdi/nabucco_va_pensiero.mid` | PD/CC0 |
+| 오페라 〈아이다〉 | 8비트 | `4-romantic/verdi/nc-class-only/aida_triumphal_march.mid` | 미표기·수업용 |
+| 라 캄파넬라 | 8비트 | `4-romantic/liszt/nc-class-only/la_campanella_bitmidi_a.mid` | 미표기·수업용 |
+| 헝가리 광시곡 | 8비트 | `4-romantic/liszt/cc-by/hungarian_rhapsody_2.mid` | CC BY |
+| 사랑의 꿈 | 8비트 | `4-romantic/liszt/cc-by-sa/liebestraum_3.mid` | CC BY-SA |
+| 초절기교 연습곡 | 8비트 | `4-romantic/liszt/nc-class-only/transcendental_mazeppa.mid` | 미표기·수업용 |
+| 교향곡 2번 〈부활〉 5악장 | 8비트 | `4-romantic/mahler/cc-by-sa/mahler2_finale_chorale_bars1-6.mid` | CC BY-SA |
+| 교향곡 5번 4악장 ‘아다지에토’ | 8비트 | `4-romantic/mahler/cc-by-sa/mahler5_adagietto_theme_bars3-7.mid` | CC BY-SA |
+| 악극 〈발퀴레〉 | 8비트 | `4-romantic/wagner/nc-class-only/ride_of_the_valkyries.mid` | 미표기·수업용 |
+| 악극 〈지크프리트〉 | 8비트 | `4-romantic/wagner/siegfried_leitmotif.mid` | PD/CC0 |
+| 헝가리 무곡 | 8비트 | `4-romantic/brahms/nc-class-only/hungarian_dance_5_full.mid` | 미표기·수업용 |
+| 자장가 (Op.49-4) | 8비트 | `4-romantic/brahms/wiegenlied_op49_4.mid` | PD/CC0 |
+| 아베 마리아, 조용한 처녀 | 실제 녹음 | Arcadelt, Ave Maria (SAB) — Internet Archive, Public Domain | 위 출처 참조 |
+| 교황 마르첼리 미사 | 실제 녹음 | Palestrina, Missa Papae Marcelli (Tallis Scholars) — Internet Archive | 위 출처 참조 |
+| 마드리갈 〈언덕 위를 거닐며〉 | 실제 녹음 | Palestrina, Vestiva i colli (Regensburg) — Internet Archive | 위 출처 참조 |
+| 협주곡 〈조화의 영감〉 | 실제 녹음 | Vivaldi, L'estro armonico — Internet Archive | 위 출처 참조 |
+| 만돌린 협주곡 C장조 | 실제 녹음 | Vivaldi, Mandolin Concerto RV 425 (Lagoya, Presti) — Internet Archive | 위 출처 참조 |
+| 연가곡집 〈백조의 노래〉 | 실제 녹음 | Schubert, Ständchen D.957 (Björling 1958) — Internet Archive | 위 출처 참조 |
+| 오페라 〈리골레토〉 | 실제 녹음 | Verdi, La donna è mobile (Bonci, Columbia) — Internet Archive, Public Domain Mark | 위 출처 참조 |
+| 교향곡 1번 〈거인〉 4악장 | 실제 녹음 | Mahler, Symphony 1, IV (Ozawa, BSO) — Internet Archive | 위 출처 참조 |
+| 〈대지의 노래〉 중 ‘이별’ | 실제 녹음 | Mahler, Der Abschied (Ludwig, Karajan) — Internet Archive | 위 출처 참조 |
+| 악극 〈라인의 황금〉 | 실제 녹음 | Wagner, Das Rheingold prelude (Karajan) — Internet Archive | 위 출처 참조 |
+| 악극 〈신들의 황혼〉 | 실제 녹음 | Wagner, Siegfried's Funeral March (Royal Albert Hall Orch., 78rpm) — Internet Archive | 위 출처 참조 |
+| 오페라 〈방황하는 네덜란드인〉 | 실제 녹음 | Wagner, Flying Dutchman Overture (Library of Congress jukebox) — Internet Archive, Public Domain Mark | 위 출처 참조 |
+| 독일 레퀴엠 | 실제 녹음 | Brahms, Ein deutsches Requiem (Karajan) — Internet Archive | 위 출처 참조 |
+| 교향곡 1번 | 실제 녹음 | Brahms, Symphony 1, I — Internet Archive, CC BY-NC-SA 3.0 | 위 출처 참조 |
+| 바이올린 협주곡 D장조 | 실제 녹음 | Brahms, Violin Concerto, I (Heifetz) — Internet Archive, CC BY-NC-SA 3.0 | 위 출처 참조 |

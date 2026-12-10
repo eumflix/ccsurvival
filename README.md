@@ -4,3 +4,9 @@
 
 - 플레이: https://eumflix.github.io/ccsurvival/
 - 단일 파일(`index.html`)로 동작합니다. 수정본은 이 파일을 덮어쓰면 됩니다.
+
+## 곡 음원 (audio/)
+- 정답을 맞히면 곡의 앞 10초가 흘러나옵니다. MIDI가 있는 곡은 8비트 음원(`audio/s*.mp3`), 없는 곡은 실제 녹음(`audio/r_*.mp3`)입니다. 목록과 출처는 `AUDIO_CREDITS.md`.
+- 음원은 `<audio>`로 재생해 아이폰 무음 모드에서도 소리가 납니다. 음원이 없거나 불러오지 못하면 예전의 합성 선율로 대신합니다.
+- `index.html`과 같은 위치에 `audio/` 폴더가 있어야 합니다. 다시 만들 때: `tools/audio/build8.py`(MIDI→8비트), `tools/audio/assemble.py`(복사·목록).
+- 폐쇄적인 수업용으로만 사용하세요. 일부 음원은 라이선스가 표기되지 않았거나 비영리 조건입니다.
