@@ -9,7 +9,7 @@ MIDI = {
 '〈수상 음악〉': '2-baroque/handel/cc-by/water_music_alla_hornpipe.mid',
 '오페라 〈리날도〉 중 ‘울게 하소서’': '2-baroque/handel/lascia_chio_pianga.mid',
 '마태 수난곡': '2-baroque/bach/O_Haupt_voll_Blut.mid',
-'무반주 첼로 모음곡': '2-baroque/bach/cc-by-sa/bwv-1012-1.mid',
+'무반주 첼로 모음곡': '2-baroque/bach/bwv-1007-1.mid',
 'G선상의 아리아': '2-baroque/bach/bach_air_bmv_1068.mid',
 '토카타와 푸가 d단조': '2-baroque/bach/ToccataFugue.mid',
 '골드베르크 변주곡': '2-baroque/bach/cc-by-sa/bwv-988-aria.mid',

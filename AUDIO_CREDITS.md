@@ -16,7 +16,7 @@
 | 〈수상 음악〉 | 8비트 | `2-baroque/handel/cc-by/water_music_alla_hornpipe.mid` | CC BY |
 | 오페라 〈리날도〉 중 ‘울게 하소서’ | 8비트 | `2-baroque/handel/lascia_chio_pianga.mid` | PD/CC0 |
 | 마태 수난곡 | 8비트 | `2-baroque/bach/O_Haupt_voll_Blut.mid` | PD/CC0 |
-| 무반주 첼로 모음곡 | 8비트 | `2-baroque/bach/cc-by-sa/bwv-1012-1.mid` | CC BY-SA |
+| 무반주 첼로 모음곡 | 8비트 | `2-baroque/bach/bwv-1007-1.mid` (1번 전주곡) | 퍼블릭 도메인 |
 | G선상의 아리아 | 8비트 | `2-baroque/bach/bach_air_bmv_1068.mid` | PD/CC0 |
 | 토카타와 푸가 d단조 | 8비트 | `2-baroque/bach/ToccataFugue.mid` | PD/CC0 |
 | 골드베르크 변주곡 | 8비트 | `2-baroque/bach/cc-by-sa/bwv-988-aria.mid` | CC BY-SA |

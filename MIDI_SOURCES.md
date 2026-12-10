@@ -39,6 +39,7 @@
 | `3-classical/beethoven/ode.mid` | Public Domain | 교향곡 9번 〈합창〉 환희의 송가 선율 | 게임 대표곡의 주제 선율 (합창 편성) | 38 | https://www.mutopiaproject.org/ftp/BeethovenLv/ode/ode.mid |
 | `2-baroque/bach/O_Haupt_voll_Blut.mid` | Public Domain | 〈마태 수난곡〉 코랄 O Haupt voll Blut und Wunde | 게임 대표곡과 동일 작품 중 1곡 | 64 | https://www.mutopiaproject.org/ftp/BachJS/O_Haupt_voll_Blut/O_Haupt_voll_Blut.mid |
 | `2-baroque/bach/cc-by-sa/bwv-988-aria.mid` | Creative Commons Attribution-ShareAlike 3.0 | 골드베르크 변주곡 아리아 | 게임 대표곡과 동일 작품 | 96 | https://www.mutopiaproject.org/ftp/BachJS/BWV988/bwv-988-aria/bwv-988-aria.mid |
+| `2-baroque/bach/bwv-1007-1.mid` | Public Domain (Mutopia) | 무반주 첼로 모음곡 1번 전주곡 | 게임 대표곡과 동일 작품 | 4KB | https://www.mutopiaproject.org/ftp/BachJS/BWV1007/bwv1007/bwv1007-mids.zip |
 | `2-baroque/bach/cc-by-sa/bwv-1012-1.mid` | Creative Commons Attribution-ShareAlike 3.0 | 무반주 첼로 모음곡 6번 전주곡 | 게임 대표곡과 동일 작품 | 624 | https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-1/bwv-1012-1.mid |
 | `2-baroque/bach/cc-by-sa/bwv-1012-4.mid` | Creative Commons Attribution-ShareAlike 3.0 | 무반주 첼로 모음곡 6번 사라방드 | 게임 대표곡과 동일 작품 | 192 | https://www.mutopiaproject.org/ftp/BachJS/BWV1012/bwv-1012-4/bwv-1012-4.mid |
 | `4-romantic/chopin/cc-by-sa/chopin_nocturne_op9_n2.mid` | Creative Commons Attribution-ShareAlike 3.0 | 녹턴 Op.9-2 | 게임 대표곡과 동일 작품 | 202 | https://www.mutopiaproject.org/ftp/ChopinFF/O9/chopin_nocturne_op9_n2/chopin_nocturne_op9_n2.mid |
