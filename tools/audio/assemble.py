@@ -4,7 +4,7 @@ from songmap import MIDI
 aud8, rec, out = sys.argv[1], sys.argv[2], sys.argv[3]   # out = repo root
 info = json.load(open(f'{aud8}/info8.json'))
 REC = {  # 제목 -> (파일키, 출처 설명)
-'아베 마리아, 조용한 처녀': ('arcadelt', 'Arcadelt, Ave Maria (SAB) — Internet Archive, Public Domain'),
+'아베 마리아, 조용한 처녀': ('josquin', 'Josquin des Prez, Ave Maria… virgo serena (Bruno Turner) — Internet Archive'),
 '교황 마르첼리 미사': ('marcelli', 'Palestrina, Missa Papae Marcelli (Tallis Scholars) — Internet Archive'),
 '마드리갈 〈언덕 위를 거닐며〉': ('vestiva', 'Palestrina, Vestiva i colli (Regensburg) — Internet Archive'),
 '협주곡 〈조화의 영감〉': ('estro', 'Vivaldi, L\'estro armonico — Internet Archive'),
