@@ -51,13 +51,16 @@ def squeeze(notes, t0, gap=0.45, keep=0.2):
 def hz(n):
     return 440.0 * 2 ** ((n - 69) / 12)
 
-def render(path, start=None, maxlen=MAXLEN, speed=1.0):
+def render(path, start=None, maxlen=MAXLEN, speed=1.0, hold=0.0):
     notes = load_notes(path)
     if speed != 1.0:
         notes = [(s / speed, e / speed, p, v) for s, e, p, v in notes]
         if start is not None: start = start / speed
     if not notes:
         raise SystemExit('no notes: ' + path)
+    if hold:  # 첫 음(늘임표)을 길게 늘이고 나머지를 뒤로 민다
+        t1 = min(n[0] for n in notes)
+        notes = [(a, b + hold, p, v) if a < t1 + 0.01 else (a + hold, b + hold, p, v) for a, b, p, v in notes]
     t0 = (min(n[0] for n in notes) if start is None else start)
     t0 = max(0, t0 - 0.03)
     notes = squeeze(notes, t0)
