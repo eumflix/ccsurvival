@@ -27,9 +27,9 @@
 | 현악 4중주 〈황제〉 | 8비트 | `3-classical/haydn/Austria.mid` | PD/CC0 |
 | 터키 행진곡 | 8비트 | `3-classical/mozart/KV331_3_RondoAllaTurca.mid` | PD/CC0 |
 | 오페라 〈피가로의 결혼〉 | 실제 녹음 | Mozart, Le nozze di Figaro: Non più andrai (van Dam, Marriner) — Internet Archive | 위 출처 참조 |
-| 오페라 〈마술피리〉 | 8비트 | `3-classical/mozart/magicflute-14-koenigin-vocal.mid` (밤의 여왕 아리아, 성악 선율) | PD/CC0 |
+| 오페라 〈마술피리〉 | 실제 녹음 | Mozart, Der Hölle Rache (Irene Eden, 78rpm) — Internet Archive, Public Domain Mark | 위 출처 참조 |
 | 교향곡 41번 〈주피터〉 | 8비트 | `3-classical/mozart/nc-class-only/jupiter_mvt4_finale_full.mid` | 미표기·수업용 |
-| 레퀴엠 중 라크리모사 | 8비트 | `3-classical/mozart/lacrimosa_liszt_piano.mid` (리스트 피아노 편곡) | PD/CC0 |
+| 레퀴엠 중 라크리모사 | 실제 녹음 | Mozart, Requiem, Lacrimosa (Fritz Münch, Strasbourg 1928) — Internet Archive | 위 출처 참조 |
 | 아이네 클라이네 나흐트무지크 | 8비트 | `3-classical/mozart/eine-kleine-nachtmusik-mvt1.mid` | PD/CC0 |
 | 비창 소나타 | 8비트 | `3-classical/beethoven/pathetique-3.mid` (3악장) | PD/CC0 |
 | 월광 소나타 | 8비트 | `3-classical/beethoven/moonlight-guitar-duo.mid` | PD/CC0 |

@@ -17,6 +17,8 @@ REC = {  # 제목 -> (파일키, 출처 설명)
 '악극 〈신들의 황혼〉': ('gotter', 'Wagner, Siegfried\'s Funeral March (Royal Albert Hall Orch., 78rpm) — Internet Archive'),
 '오페라 〈방황하는 네덜란드인〉': ('dutchman', 'Wagner, Flying Dutchman Overture (Library of Congress jukebox) — Internet Archive, Public Domain Mark'),
 '오페라 〈피가로의 결혼〉': ('figaro', 'Mozart, Le nozze di Figaro: Non più andrai (van Dam, Marriner) — Internet Archive'),
+'레퀴엠 중 라크리모사': ('lacrimosa', 'Mozart, Requiem, Lacrimosa (Fritz Münch, Strasbourg 1928) — Internet Archive'),
+'오페라 〈마술피리〉': ('queen', 'Mozart, Der Hölle Rache (Irene Eden, 78rpm) — Internet Archive, Public Domain Mark'),
 '독일 레퀴엠': ('requiem', 'Brahms, Ein deutsches Requiem (Karajan) — Internet Archive'),
 '교향곡 1번': ('brahms1', 'Brahms, Symphony 1, I — Internet Archive, CC BY-NC-SA 3.0'),
 '바이올린 협주곡 D장조': ('brahmsvc', 'Brahms, Violin Concerto, I (Heifetz) — Internet Archive, CC BY-NC-SA 3.0'),
