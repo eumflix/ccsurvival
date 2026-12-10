@@ -24,7 +24,6 @@ REC = {  # 제목 -> (파일키, 출처 설명)
 '오페라 〈오르페오〉': ('orfeo', 'Monteverdi, L'Orfeo Toccata (LP) — Internet Archive'),
 '돈이 없으면': ('faulte', 'Josquin, Faulte d'argent (Pro Musica Antiqua, Safford) — Internet Archive'),
 '토카타와 푸가 d단조': ('toccata', 'Bach, Toccata und Fuge d-Moll BWV 565 (Helmut Walcha, 1947) — Internet Archive'),
-'자장가 (Op.49-4)': ('lullaby', 'Brahms, Wiegenlied (Felicia Weathers, 1967 LP) — Internet Archive'),
 '독일 레퀴엠': ('requiem', 'Brahms, Ein deutsches Requiem, IV. Wie lieblich sind deine Wohnungen (RETN) — Internet Archive, CC BY-NC-ND 3.0'),
 '교향곡 1번': ('brahms1', 'Brahms, Symphony 1, I — Internet Archive, CC BY-NC-SA 3.0'),
 '바이올린 협주곡 D장조': ('brahmsvc', 'Brahms, Violin Concerto, I (Heifetz) — Internet Archive, CC BY-NC-SA 3.0'),

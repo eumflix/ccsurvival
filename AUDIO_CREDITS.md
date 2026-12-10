@@ -63,7 +63,7 @@
 | 악극 〈발퀴레〉 | 8비트 | `4-romantic/wagner/nc-class-only/ride_of_the_valkyries.mid` | 미표기·수업용 |
 | 악극 〈지크프리트〉 | 8비트 | `4-romantic/wagner/siegfried_leitmotif.mid` | PD/CC0 |
 | 헝가리 무곡 | 8비트 | `4-romantic/brahms/nc-class-only/hungarian_dance_5_full.mid` | 미표기·수업용 |
-| 자장가 (Op.49-4) | 실제 녹음 | Brahms, Wiegenlied (Felicia Weathers, 1967 LP) — Internet Archive | 위 출처 참조 |
+| 자장가 (Op.49-4) | 8비트(부드러운 음색) | `4-romantic/brahms/wiegenlied_op49_4.mid` | PD/CC0 |
 | 아베 마리아, 조용한 처녀 | 실제 녹음 | Josquin des Prez, Ave Maria… virgo serena (Bruno Turner) — Internet Archive | 위 출처 참조 |
 | 교황 마르첼리 미사 | 실제 녹음 | Palestrina, Missa Papae Marcelli (Tallis Scholars) — Internet Archive | 위 출처 참조 |
 | 마드리갈 〈언덕 위를 거닐며〉 | 실제 녹음 | Palestrina, Vestiva i colli (Regensburg) — Internet Archive | 위 출처 참조 |

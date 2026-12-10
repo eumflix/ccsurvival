@@ -1,5 +1,5 @@
 import os, subprocess, json, sys
-from songmap import MIDI, START, M, SPEED, HOLD
+from songmap import MIDI, START, M, SPEED, HOLD, SOFT
 import chip
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -8,7 +8,7 @@ info = {}
 for i, (title, rel) in enumerate(MIDI.items()):
     p = M + rel
     try:
-        x, total, n = chip.render(p, START.get(title), speed=SPEED.get(title, 1.0), hold=HOLD.get(title, 0.0))
+        x, total, n = chip.render(p, START.get(title), speed=SPEED.get(title, 1.0), hold=HOLD.get(title, 0.0), soft=title in SOFT)
     except SystemExit as e:
         print('FAIL', title, e); continue
     wav = f'{OUT}/m{i:02d}.wav'; mp3 = f'{OUT}/m{i:02d}.mp3'

@@ -51,7 +51,7 @@ def squeeze(notes, t0, gap=0.45, keep=0.2):
 def hz(n):
     return 440.0 * 2 ** ((n - 69) / 12)
 
-def render(path, start=None, maxlen=MAXLEN, speed=1.0, hold=0.0):
+def render(path, start=None, maxlen=MAXLEN, speed=1.0, hold=0.0, soft=False):
     notes = load_notes(path)
     if speed != 1.0:
         notes = [(s / speed, e / speed, p, v) for s, e, p, v in notes]
@@ -91,7 +91,13 @@ def render(path, start=None, maxlen=MAXLEN, speed=1.0, hold=0.0):
         if a1 <= a0: continue
         tt = np.arange(a1 - a0) / SR
         ph = (f * tt) % 1.0
-        if role == 'lead':
+        if soft:   # 오르골처럼 둥글고 달콤한 음색: 삼각파 + 은은한 비브라토
+            vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * tt) * np.minimum(1, tt / 0.25)
+            phs = (np.cumsum(f * vib) / SR) % 1.0
+            tri = 4 * np.abs(phs - 0.5) - 1
+            w = tri + 0.22 * np.sin(4 * np.pi * phs)
+            amp = {'lead': 0.34, 'harm': 0.12, 'bass': 0.30}[role]
+        elif role == 'lead':
             w = np.where(ph < 0.5, 1.0, -1.0); amp = 0.24
         elif role == 'harm':
             w = np.where(ph < 0.5, 1.0, -1.0); amp = 0.09
@@ -100,14 +106,14 @@ def render(path, start=None, maxlen=MAXLEN, speed=1.0, hold=0.0):
         vel = 0.65 + 0.35 * (v / 127)
         dur = e - s
         env = np.ones_like(tt)
-        att = min(int(0.004 * SR), len(tt) // 2); rel = min(len(tt) // 2, int(0.035 * SR))
+        att = min(int((0.02 if soft else 0.004) * SR), len(tt) // 2); rel = min(len(tt) // 2, int((0.12 if soft else 0.035) * SR))
         if att: env[:att] = np.linspace(0, 1, att, endpoint=False)
         if rel: env[-rel:] *= np.linspace(1, 0, rel)
         if role != 'bass' and dur > 0.5:
             env *= np.interp(tt, [0, dur], [1.0, 0.55])
         out[a0:a1] += (w * env * amp * vel).astype(np.float32)
     from scipy.signal import butter, sosfilt
-    out = sosfilt(butter(2, 2400 / (SR / 2), output='sos'), out).astype(np.float32)   # 날카로운 윗소리를 눌러 준다
+    out = sosfilt(butter(2, (1600 if soft else 2400) / (SR / 2), output='sos'), out).astype(np.float32)   # 날카로운 윗소리를 눌러 준다
     peak = np.max(np.abs(out)) or 1
     out *= 0.8 / peak
     fade = int(0.3 * SR)
