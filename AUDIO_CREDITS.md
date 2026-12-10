@@ -18,7 +18,7 @@
 | 마태 수난곡 | 8비트 | `2-baroque/bach/O_Haupt_voll_Blut.mid` | PD/CC0 |
 | 무반주 첼로 모음곡 | 8비트 | `2-baroque/bach/bwv-1007-1.mid` (1번 전주곡) | 퍼블릭 도메인 |
 | G선상의 아리아 | 8비트 | `2-baroque/bach/bach_air_bmv_1068.mid` | PD/CC0 |
-| 토카타와 푸가 d단조 | 8비트 | `2-baroque/bach/ToccataFugue.mid` | PD/CC0 |
+| 토카타와 푸가 d단조 | 실제 녹음 | Bach, Toccata und Fuge d-Moll BWV 565 (Helmut Walcha, 1947) — Internet Archive | 위 출처 참조 |
 | 골드베르크 변주곡 | 8비트 | `2-baroque/bach/cc-by-sa/bwv-988-aria.mid` | CC BY-SA |
 | 놀람 교향곡 (94번) | 8비트 | `3-classical/haydn/surprise_andante_bars1-8.mid` | PD/CC0 |
 | 고별 교향곡 (45번) | 8비트 | `3-classical/haydn/nc-class-only/farewell_mvt1.mid` | 미표기·수업용 |
