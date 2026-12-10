@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>클래식 작곡가 서바이벌 — 캐릭터별 공격 정리</title>
+<meta name="claude:search" content="Reference page for a classical-music survival game: lists every playable composer with attack name, how the attack works, damage, cooldown, rough damage per second, piercing and range, plus the evolution path. Organized by era from medieval to romantic, with a cards view and a comparison table.">
+<style>
+:root{--bg:#14121c;--card:#1f1b2c;--ink:#ece8f5;--mut:#a9a2bd;--gold:#e9c46a;--line:#342e47}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:18px;max-width:1100px;margin:auto}
+h1{font-size:24px;margin:6px 0 4px}h2{font-size:18px;color:var(--gold);margin:26px 0 10px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lead{color:var(--mut);margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.c header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.c h3{margin:0;font-size:17px}.yr{color:var(--mut);font-size:12px}
+.an{color:var(--gold);margin:2px 0;font-weight:600}.ex{margin:4px 0 8px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:0 0 6px}dl div{background:#17142200;border-top:1px solid var(--line);padding-top:4px}
+dt{font-size:11px;color:var(--mut)}dd{margin:0;font-weight:600}.sp{margin:4px 0;color:#c9c2dc;font-size:13px}.evo{margin:6px 0 0;color:var(--mut);font-size:12px}
+.tw{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}thead th{color:var(--gold);position:sticky;top:0;background:var(--bg)}
+.note{background:var(--card);border-left:3px solid var(--gold);padding:8px 12px;border-radius:6px;color:var(--mut);margin:10px 0}
+</style></head><body>
+<h1>캐릭터별 공격 정리</h1>
+<p class="lead">클래식 작곡가 서바이벌 · 게임 코드(index.html)의 수치를 그대로 옮긴 표입니다.</p>
+<div class="note">모든 피해는 퀴즈를 맞힐 때마다 약 +10%씩 커집니다(위력 강화). ‘초당 피해’는 한 표적에게 모든 탄이 맞았을 때의 대략적인 값이라, 실제 전투에서는 적의 수·거리·관통에 따라 달라집니다. 보조 작곡가로 나올 때는 도달한 시대에 따라 위력이 20~100%로 줄어듭니다.</div>
+<section><h2>중세</h2><div class="grid"><article class="c"><header><h3>그레고리오 1세</h3><span class="yr">약 540~604</span></header>
+<p class="an">단선율 성가</p>
+<p class="ex">가까운 적을 따라가며 휘어 날아가는 금빛 유도 선율 1발</p>
+<dl><div><dt>한 번 피해</dt><dd>10</dd></div><div><dt>간격</dt><dd>0.5초</dd></div><div><dt>초당(한 표적)</dt><dd>약 20</dd></div><div><dt>관통·범위</dt><dd><b>적 3명 관통</b>(유도)</dd></div></dl>
+
+<p class="evo">진화: 몬테베르디 → 조스캥 데 프레 · 대표곡 1곡 모으면</p></article><article class="c"><header><h3>귀도 다레초</h3><span class="yr">약 991~1033 이후</span></header>
+<p class="an">귀도의 손</p>
+<p class="ex">커다란 손을 내밀어 앞쪽 넓은 범위를 후려친다</p>
+<dl><div><dt>한 번 피해</dt><dd>25</dd></div><div><dt>간격</dt><dd>1초</dd></div><div><dt>초당(한 표적)</dt><dd>약 25</dd></div><div><dt>관통·범위</dt><dd>범위 안 전부(반경 143, 강해질수록 커짐)</dd></div></dl>
+
+<p class="evo">진화: 팔레스트리나 → 조스캥 데 프레 · 대표곡 1곡 모으면</p></article></div></section><section><h2>르네상스</h2><div class="grid"><article class="c"><header><h3>조스캥 데 프레</h3><span class="yr">약 1450~1521</span></header>
+<p class="an">모방 대위법</p>
+<p class="ex">0.4초 간격으로 넓은 파동 2개를 연달아 밀어낸다</p>
+<dl><div><dt>한 번 피해</dt><dd>12 ×2</dd></div><div><dt>간격</dt><dd>1.3초</dd></div><div><dt>초당(한 표적)</dt><dd>약 18</dd></div><div><dt>관통·범위</dt><dd>적 전부 관통(폭이 넓음)</dd></div></dl>
+
+<p class="evo">진화: 헨델 → 바흐 · 대표곡 1곡 모으면</p></article><article class="c"><header><h3>팔레스트리나</h3><span class="yr">약 1525~1594</span></header>
+<p class="an">4성부 폴리포니</p>
+<p class="ex">몸 둘레를 천천히 도는 4개의 곡선 날</p>
+<dl><div><dt>한 번 피해</dt><dd>12</dd></div><div><dt>간격</dt><dd>상시 회전</dd></div><div><dt>초당(한 표적)</dt><dd>닿을 때마다 12</dd></div><div><dt>관통·범위</dt><dd>닿는 모든 적</dd></div></dl>
+<p class="sp">공격 간격 없이 계속 돈다</p>
+<p class="evo">진화: 비발디 → 헨델 · 대표곡 1곡 모으면</p></article><article class="c"><header><h3>몬테베르디</h3><span class="yr">1567~1643</span></header>
+<p class="an">감정의 선율</p>
+<p class="ex">유도 음표 3발을 부채꼴로 쏜다</p>
+<dl><div><dt>한 번 피해</dt><dd>6 ×3</dd></div><div><dt>간격</dt><dd>0.5초</dd></div><div><dt>초당(한 표적)</dt><dd>약 36</dd></div><div><dt>관통·범위</dt><dd>관통 1(1명)</dd></div></dl>
+<p class="sp">진화 전 단계</p>
+<p class="evo">진화: 바로크의 몬테베르디 · 대표곡 1곡 모으면</p></article></div></section><section><h2>바로크</h2><div class="grid"><article class="c"><header><h3>비발디</h3><span class="yr">1678~1741</span></header>
+<p class="an">독주와 합주</p>
+<p class="ex">독주(큰 음표 1발)와 합주(작은 음표 5발)를 번갈아 쏜다</p>
+<dl><div><dt>한 번 피해</dt><dd>38 / 17 ×5</dd></div><div><dt>간격</dt><dd>0.8초</dd></div><div><dt>초당(한 표적)</dt><dd>약 34~77</dd></div><div><dt>관통·범위</dt><dd>큰 음표는 전부 관통·유도</dd></div></dl>
+<p class="sp">홀수 번째=독주, 짝수 번째=합주</p>
+<p class="evo">진화: 하이든 → 모차르트 · 대표곡 3곡 모으면</p></article><article class="c"><header><h3>헨델</h3><span class="yr">1685~1759</span></header>
+<p class="an">수상 음악</p>
+<p class="ex">몸에서 바깥으로 물결이 퍼진다</p>
+<dl><div><dt>한 번 피해</dt><dd>10</dd></div><div><dt>간격</dt><dd>0.8초</dd></div><div><dt>초당(한 표적)</dt><dd>약 12</dd></div><div><dt>관통·범위</dt><dd>반경 190 안 전부</dd></div></dl>
+<p class="sp">물결이 퍼지는 동안 한 번씩 맞는다</p>
+<p class="evo">진화: 모차르트 → 베토벤 · 대표곡 3곡 모으면</p></article><article class="c"><header><h3>바흐</h3><span class="yr">1685~1750</span></header>
+<p class="an">푸가의 그림자</p>
+<p class="ex">지나온 자리에 잔상을 남기고, 별도로 빠른 음표를 쏜다</p>
+<dl><div><dt>한 번 피해</dt><dd>잔상 8(이후 2) / 음표 5</dd></div><div><dt>간격</dt><dd>잔상 상시 · 음표 0.2초</dd></div><div><dt>초당(한 표적)</dt><dd>약 30~40</dd></div><div><dt>관통·범위</dt><dd>잔상에 닿은 적 전부</dd></div></dl>
+<p class="sp">보스에게는 잔상 피해 30%</p>
+<p class="evo">진화: 하이든 → 베토벤 · 대표곡 3곡 모으면</p></article><article class="c"><header><h3>바로크의 몬테베르디</h3><span class="yr">1567~1643</span></header>
+<p class="an">두 양식의 선율</p>
+<p class="ex">바로크 양식의 유도 음표 5발을 쏜다</p>
+<dl><div><dt>한 번 피해</dt><dd>19 ×5</dd></div><div><dt>간격</dt><dd>0.75초</dd></div><div><dt>초당(한 표적)</dt><dd>약 127</dd></div><div><dt>관통·범위</dt><dd><b>적 3명 관통</b>(유도)</dd></div></dl>
+<p class="sp">몬테베르디의 최종 형태</p>
+<p class="evo">진화: 진화 없음</p></article></div></section><section><h2>고전주의</h2><div class="grid"><article class="c"><header><h3>하이든</h3><span class="yr">1732~1809</span></header>
+<p class="an">4악장 교향곡</p>
+<p class="ex">4개의 악기가 몸 주변을 교차하며 왕복하고, 적이 가까우면 날아가 친다</p>
+<dl><div><dt>한 번 피해</dt><dd>10</dd></div><div><dt>간격</dt><dd>상시</dd></div><div><dt>초당(한 표적)</dt><dd>닿을 때마다 10</dd></div><div><dt>관통·범위</dt><dd>닿는 모든 적</dd></div></dl>
+<p class="sp">악기 4개 고정</p>
+<p class="evo">진화: 브람스 → 슈베르트 → 쇼팽 · 대표곡 4곡 모으면</p></article><article class="c"><header><h3>모차르트</h3><span class="yr">1756~1791</span></header>
+<p class="an">맑은 악구</p>
+<p class="ex">빠른 음표를 연사한다</p>
+<dl><div><dt>한 번 피해</dt><dd>9</dd></div><div><dt>간격</dt><dd>0.14초</dd></div><div><dt>초당(한 표적)</dt><dd>약 64</dd></div><div><dt>관통·범위</dt><dd>관통 1(1명)</dd></div></dl>
+<p class="sp">이동속도 +7%</p>
+<p class="evo">진화: 쇼팽 → 차이콥스키 → 바그너 → 베르디 · 대표곡 4곡 모으면</p></article><article class="c"><header><h3>베토벤</h3><span class="yr">1770~1827</span></header>
+<p class="an">운명의 동기</p>
+<p class="ex">작은 음표 3발 뒤 큰 음표 1발(운명 동기), 3초마다 근접 망치</p>
+<dl><div><dt>한 번 피해</dt><dd>12 ×3 → 36 / 망치 40</dd></div><div><dt>간격</dt><dd>0.25초 / 망치 3초</dd></div><div><dt>초당(한 표적)</dt><dd>약 60</dd></div><div><dt>관통·범위</dt><dd>큰 음표 관통 · 망치는 반경 100</dd></div></dl>
+<p class="sp">망치 사거리 50 안에 적이 있어야 발동</p>
+<p class="evo">진화: 슈베르트 → 리스트 → 말러 → 베르디 · 대표곡 4곡 모으면</p></article></div></section><section><h2>낭만주의</h2><div class="grid"><article class="c"><header><h3>슈베르트</h3><span class="yr">1797~1828</span></header>
+<p class="an">노래와 반주</p>
+<p class="ex">가까운 적에게 유도 음표를 쏘고, 발밑 장판이 계속 피해를 준다</p>
+<dl><div><dt>한 번 피해</dt><dd>12 / 장판 6</dd></div><div><dt>간격</dt><dd>0.3초 / 장판 0.4초</dd></div><div><dt>초당(한 표적)</dt><dd>약 55</dd></div><div><dt>관통·범위</dt><dd>음표 3명 관통 · 장판 반경 100</dd></div></dl>
+
+<p class="evo">진화: 진화 없음</p></article><article class="c"><header><h3>차이콥스키</h3><span class="yr">1840~1893</span></header>
+<p class="an">발레의 회전</p>
+<p class="ex">빙글 돌며 양쪽으로 음표를 쏘는 소용돌이</p>
+<dl><div><dt>한 번 피해</dt><dd>8 ×2</dd></div><div><dt>간격</dt><dd>0.1초</dd></div><div><dt>초당(한 표적)</dt><dd>약 160</dd></div><div><dt>관통·범위</dt><dd>전부 관통</dd></div></dl>
+<p class="sp">총알이 가장 촘촘한 캐릭터</p>
+<p class="evo">진화: 진화 없음</p></article><article class="c"><header><h3>쇼팽</h3><span class="yr">1810~1849</span></header>
+<p class="an">루바토</p>
+<p class="ex">앞으로 던졌다가 되돌아오는 음표(처음 2개)</p>
+<dl><div><dt>한 번 피해</dt><dd>17</dd></div><div><dt>간격</dt><dd>1초</dd></div><div><dt>초당(한 표적)</dt><dd>17 × 맞은 횟수</dd></div><div><dt>관통·범위</dt><dd>전부 관통(갈 때·올 때 두 번)</dd></div></dl>
+<p class="sp">시간이 지날수록 개수 증가(10초마다 +1, 최대 6)</p>
+<p class="evo">진화: 진화 없음</p></article><article class="c"><header><h3>베르디</h3><span class="yr">1813~1901</span></header>
+<p class="an">웅장한 합창</p>
+<p class="ex">주변 세 곳에 폭발 후 1초간 불꽃이 이어진다</p>
+<dl><div><dt>한 번 피해</dt><dd>폭발 30 + 3 ×10틱</dd></div><div><dt>간격</dt><dd>3초</dd></div><div><dt>초당(한 표적)</dt><dd>구역당 약 20</dd></div><div><dt>관통·범위</dt><dd>구역 반경 100</dd></div></dl>
+<p class="sp">세 곳 중 한 곳은 항상 가까이</p>
+<p class="evo">진화: 진화 없음</p></article><article class="c"><header><h3>리스트</h3><span class="yr">1811~1886</span></header>
+<p class="an">초절기교</p>
+<p class="ex">가까운 적들에게 유도 음표 10발을 한꺼번에 쏜다</p>
+<dl><div><dt>한 번 피해</dt><dd>4 ×10</dd></div><div><dt>간격</dt><dd>0.24초</dd></div><div><dt>초당(한 표적)</dt><dd>약 167(10발 집중 시)</dd></div><div><dt>관통·범위</dt><dd>음표마다 3명 관통</dd></div></dl>
+<p class="sp">사거리 약 240</p>
+<p class="evo">진화: 진화 없음</p></article><article class="c"><header><h3>말러</h3><span class="yr">1860~1911</span></header>
+<p class="an">대편성 교향곡</p>
+<p class="ex">악기 부대를 소환하고, 5초마다 사방으로 음표를 쏜다</p>
+<dl><div><dt>한 번 피해</dt><dd>소환 · 음표 20 ×10</dd></div><div><dt>간격</dt><dd>소환 1~2초 · 음표 5초</dd></div><div><dt>초당(한 표적)</dt><dd>소환 위주</dd></div><div><dt>관통·범위</dt><dd>음표 전부 관통</dd></div></dl>
+<p class="sp">1초마다 소환 3, 2초마다 대형 소환 1</p>
+<p class="evo">진화: 진화 없음</p></article><article class="c"><header><h3>바그너</h3><span class="yr">1813~1883</span></header>
+<p class="an">악극의 물결</p>
+<p class="ex">6줄 음표가 나란히 돌진한다</p>
+<dl><div><dt>한 번 피해</dt><dd>9 ×6</dd></div><div><dt>간격</dt><dd>0.4초</dd></div><div><dt>초당(한 표적)</dt><dd>약 135(6발 집중 시)</dd></div><div><dt>관통·범위</dt><dd>전부 관통</dd></div></dl>
+<p class="sp">가로로 넓은 벽 형태</p>
+<p class="evo">진화: 진화 없음</p></article><article class="c"><header><h3>브람스</h3><span class="yr">1833~1897</span></header>
+<p class="an">묵직한 화음</p>
+<p class="ex">몸에서 묵직한 원형 화음이 퍼진다</p>
+<dl><div><dt>한 번 피해</dt><dd>45</dd></div><div><dt>간격</dt><dd>2초</dd></div><div><dt>초당(한 표적)</dt><dd>약 23</dd></div><div><dt>관통·범위</dt><dd>반경 200 안 전부</dd></div></dl>
+<p class="sp">한 방이 가장 묵직하다</p>
+<p class="evo">진화: 진화 없음</p></article></div></section>
+<h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>시대</th><th>음악가</th><th>공격</th><th>한 번 피해</th><th>간격</th><th>초당(한 표적)</th><th>관통·범위</th></tr></thead><tbody><tr><td>중세</td><th>그레고리오 1세</th><td>단선율 성가</td><td>10</td><td>0.5초</td><td>약 20</td><td><b>적 3명 관통</b>(유도)</td></tr><tr><td>중세</td><th>귀도 다레초</th><td>귀도의 손</td><td>25</td><td>1초</td><td>약 25</td><td>범위 안 전부(반경 143, 강해질수록 커짐)</td></tr><tr><td>르네상스</td><th>조스캥 데 프레</th><td>모방 대위법</td><td>12 ×2</td><td>1.3초</td><td>약 18</td><td>적 전부 관통(폭이 넓음)</td></tr><tr><td>르네상스</td><th>팔레스트리나</th><td>4성부 폴리포니</td><td>12</td><td>상시 회전</td><td>닿을 때마다 12</td><td>닿는 모든 적</td></tr><tr><td>르네상스</td><th>몬테베르디</th><td>감정의 선율</td><td>6 ×3</td><td>0.5초</td><td>약 36</td><td>관통 1(1명)</td></tr><tr><td>바로크</td><th>비발디</th><td>독주와 합주</td><td>38 / 17 ×5</td><td>0.8초</td><td>약 34~77</td><td>큰 음표는 전부 관통·유도</td></tr><tr><td>바로크</td><th>헨델</th><td>수상 음악</td><td>10</td><td>0.8초</td><td>약 12</td><td>반경 190 안 전부</td></tr><tr><td>바로크</td><th>바흐</th><td>푸가의 그림자</td><td>잔상 8(이후 2) / 음표 5</td><td>잔상 상시 · 음표 0.2초</td><td>약 30~40</td><td>잔상에 닿은 적 전부</td></tr><tr><td>바로크</td><th>바로크의 몬테베르디</th><td>두 양식의 선율</td><td>19 ×5</td><td>0.75초</td><td>약 127</td><td><b>적 3명 관통</b>(유도)</td></tr><tr><td>고전주의</td><th>하이든</th><td>4악장 교향곡</td><td>10</td><td>상시</td><td>닿을 때마다 10</td><td>닿는 모든 적</td></tr><tr><td>고전주의</td><th>모차르트</th><td>맑은 악구</td><td>9</td><td>0.14초</td><td>약 64</td><td>관통 1(1명)</td></tr><tr><td>고전주의</td><th>베토벤</th><td>운명의 동기</td><td>12 ×3 → 36 / 망치 40</td><td>0.25초 / 망치 3초</td><td>약 60</td><td>큰 음표 관통 · 망치는 반경 100</td></tr><tr><td>낭만주의</td><th>슈베르트</th><td>노래와 반주</td><td>12 / 장판 6</td><td>0.3초 / 장판 0.4초</td><td>약 55</td><td>음표 3명 관통 · 장판 반경 100</td></tr><tr><td>낭만주의</td><th>차이콥스키</th><td>발레의 회전</td><td>8 ×2</td><td>0.1초</td><td>약 160</td><td>전부 관통</td></tr><tr><td>낭만주의</td><th>쇼팽</th><td>루바토</td><td>17</td><td>1초</td><td>17 × 맞은 횟수</td><td>전부 관통(갈 때·올 때 두 번)</td></tr><tr><td>낭만주의</td><th>베르디</th><td>웅장한 합창</td><td>폭발 30 + 3 ×10틱</td><td>3초</td><td>구역당 약 20</td><td>구역 반경 100</td></tr><tr><td>낭만주의</td><th>리스트</th><td>초절기교</td><td>4 ×10</td><td>0.24초</td><td>약 167(10발 집중 시)</td><td>음표마다 3명 관통</td></tr><tr><td>낭만주의</td><th>말러</th><td>대편성 교향곡</td><td>소환 · 음표 20 ×10</td><td>소환 1~2초 · 음표 5초</td><td>소환 위주</td><td>음표 전부 관통</td></tr><tr><td>낭만주의</td><th>바그너</th><td>악극의 물결</td><td>9 ×6</td><td>0.4초</td><td>약 135(6발 집중 시)</td><td>전부 관통</td></tr><tr><td>낭만주의</td><th>브람스</th><td>묵직한 화음</td><td>45</td><td>2초</td><td>약 23</td><td>반경 200 안 전부</td></tr></tbody></table></div>
+</body></html>

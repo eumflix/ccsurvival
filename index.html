@@ -817,7 +817,7 @@ function addWeapon(id){if(!G.weapons.some(x=>x.id===id))G.weapons.push({id,cd:.5
 function fire(wp){
   curW=wp;const c=C[wp.id],w=c.w,m=pm();wp.cnt++;const cnt=wp.cnt;
   switch(w.t){
-    case 'beam':proj(aim(),600,{dmg:w.dmg*m,r:13,life:1,pierce:1,hom:7.5,kind:'beam',tr:[]});G.fxs.push({k:'holy',t:0,d:.3,ox:G.x,oy:G.y});break;
+    case 'beam':proj(aim(),600,{dmg:w.dmg*m,r:13,life:1,pierce:3,hom:7.5,kind:'beam',tr:[]});G.fxs.push({k:'holy',t:0,d:.3,ox:G.x,oy:G.y});break;
     case 'hand':{
       const a=aim(),R=w.R*(1+.04*G.power);
       G.fxs.push({k:'hand',a,R,t:0,d:.42,col:c.col,ox:G.x,oy:G.y});
@@ -1876,6 +1876,7 @@ function stopSong(){
   if(MELPLAY){for(const o of MELPLAY.osc){try{o.stop();}catch(e){}}clearTimeout(MELPLAY.to);MELPLAY=null;}
   if(SONGPLAY){clearTimeout(SONGPLAY.to);SONGPLAY=null;}
   if(AU.song){try{AU.song.pause();}catch(e){}}
+  if(AU.cur&&AU.cur!==AU.song){try{AU.cur.pause();}catch(e){}}
   AU.duck=false;
   if(AU.bgm){AU.bgm.volume=.2;if(!AU.mute&&AU.bgm.paused){try{const p=AU.bgm.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}}
 }
@@ -1888,9 +1889,11 @@ function playSong(title){
   const A=SONGAUD[title];
   if(A&&AU.song){
     try{
-      const s=AU.song;
+      const w=WARM[title],s=w||AU.song;AU.cur=s;
       s.onerror=()=>{if(SONGPLAY){stopSong();LASTKIND='a';playMel(title);}};
-      s.src='audio/'+A.f;s.volume=.9;
+      if(!w)s.src='audio/'+A.f;
+      try{s.currentTime=0;}catch(e){}
+      s.volume=.9;
       iosSession();
       const p=s.play();if(p&&p.catch)p.catch(()=>{});
       if(AU.bgm)AU.bgm.pause();
@@ -1901,6 +1904,9 @@ function playSong(title){
   }
   LASTKIND='a';return playMel(title);
 }
+/* 문제가 나오는 순간 정답 곡 파일을 미리 받아 둔다(정답을 맞혔을 때 바로 소리가 나도록) */
+const WARM={};
+function warmSong(t){const A=SONGAUD[t];if(!A||WARM[t])return;try{const a=new Audio();a.preload='auto';a.src='audio/'+A.f;WARM[t]=a;}catch(e){}}
 function songNote(title){
   const A=SONGAUD[title],c='<p class="note" style="color:var(--gold)">';
   if(!A||LASTKIND==='a')return c+'♪ AI가 추측하여 생성한 8비트 음악이에요. 실제와 다를 수 있어요.</p>';
@@ -2135,6 +2141,7 @@ function openQuiz(){
   const others=shuffle(Object.keys(POOL).filter(k=>k!==c.pool)).slice(0,2);
   const opts=shuffle([{o:c.pool,i:ci,ok:true},...others.map(k=>({o:k,i:Math.random()*POOL[k].length|0,ok:false}))]);
   G.q={opts,t:12,mx:12,ci};G.mode='quiz';sfx('lvl');
+  warmSong(pool[ci][0]);
   const need=needOf(G.cid);
   show(`<div class="panel">
     <p class="eyebrow">레벨 ${G.lvl} · ${ERA[c.era].n}${need?` · 대표곡 ${G.got.length}/${need}`:' · 최종 단계'}</p>

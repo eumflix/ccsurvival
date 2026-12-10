@@ -32,15 +32,35 @@ def load_notes(path):
     notes.sort()
     return notes
 
+def squeeze(notes, t0, gap=0.45, keep=0.2):
+    """소리가 없는 구간이 gap초보다 길면 keep초로 줄인다(앞부분만 짧게 들려주므로 쉼이 길면 지루하다)."""
+    iv = sorted((max(s, t0), e) for s, e, p, v in notes if e > t0)
+    shifts, cur_end, cut = [], t0, 0.0
+    for s, e in iv:
+        if s - cur_end > gap:
+            cut += (s - cur_end) - keep
+            shifts.append((s, cut))
+        cur_end = max(cur_end, e)
+    def sh(t):
+        c = 0.0
+        for st, cc in shifts:
+            if t >= st - 1e-9: c = cc
+        return c
+    return [(s - sh(max(s, t0)) if s >= t0 else s, e - sh(max(e, t0)), p, v) for s, e, p, v in notes]
+
 def hz(n):
     return 440.0 * 2 ** ((n - 69) / 12)
 
-def render(path, start=None, maxlen=MAXLEN):
+def render(path, start=None, maxlen=MAXLEN, speed=1.0):
     notes = load_notes(path)
+    if speed != 1.0:
+        notes = [(s / speed, e / speed, p, v) for s, e, p, v in notes]
+        if start is not None: start = start / speed
     if not notes:
         raise SystemExit('no notes: ' + path)
     t0 = (min(n[0] for n in notes) if start is None else start)
     t0 = max(0, t0 - 0.03)
+    notes = squeeze(notes, t0)
     win = [(max(0.0, s - t0), min(e, t0 + maxlen) - t0, p, v) for s, e, p, v in notes if s < t0 + maxlen and e > t0]
     total = min(maxlen, max(e for s, e, p, v in win) + 0.35)
     N = int(total * SR)
@@ -63,14 +83,15 @@ def render(path, start=None, maxlen=MAXLEN):
         # 피아노·현악 등 아주 낮은 음은 한 옥타브 올려 스피커에서 들리게
         f = hz(p)
         if role != 'bass' and f < 110: f *= 2
+        while role != 'bass' and f > 1250: f /= 2
         a0 = int(s * SR); a1 = min(N, int(e * SR))
         if a1 <= a0: continue
         tt = np.arange(a1 - a0) / SR
         ph = (f * tt) % 1.0
         if role == 'lead':
-            w = np.where(ph < 0.5, 1.0, -1.0); amp = 0.30
+            w = np.where(ph < 0.5, 1.0, -1.0); amp = 0.24
         elif role == 'harm':
-            w = np.where(ph < 0.25, 1.0, -1.0); amp = 0.14
+            w = np.where(ph < 0.5, 1.0, -1.0); amp = 0.09
         else:
             w = 4 * np.abs(ph - 0.5) - 1; amp = 0.30
         vel = 0.65 + 0.35 * (v / 127)
@@ -82,8 +103,10 @@ def render(path, start=None, maxlen=MAXLEN):
         if role != 'bass' and dur > 0.5:
             env *= np.interp(tt, [0, dur], [1.0, 0.55])
         out[a0:a1] += (w * env * amp * vel).astype(np.float32)
+    from scipy.signal import butter, sosfilt
+    out = sosfilt(butter(2, 2400 / (SR / 2), output='sos'), out).astype(np.float32)   # 날카로운 윗소리를 눌러 준다
     peak = np.max(np.abs(out)) or 1
-    out *= 0.9 / peak
+    out *= 0.8 / peak
     fade = int(0.3 * SR)
     if fade < N: out[-fade:] *= np.linspace(1, 0, fade)
     return out, total, len(win)
