@@ -20,11 +20,11 @@ MIDI = {
 '현악 4중주 〈황제〉': '3-classical/haydn/Austria.mid',
 '터키 행진곡': '3-classical/mozart/KV331_3_RondoAllaTurca.mid',
 '오페라 〈피가로의 결혼〉': '3-classical/mozart/nc-class-only/figaro_overture_full.mid',
-'오페라 〈마술피리〉': '3-classical/mozart/cc-by-sa/magicflute-15-aria-piano.mid',
+'오페라 〈마술피리〉': '3-classical/mozart/magicflute-14-koenigin-vocal.mid',
 '교향곡 41번 〈주피터〉': '3-classical/mozart/nc-class-only/jupiter_mvt4_finale_full.mid',
-'레퀴엠': '3-classical/mozart/dies_irae.mid',
+'레퀴엠 중 라크리모사': '3-classical/mozart/lacrimosa_liszt_piano.mid',
 '아이네 클라이네 나흐트무지크': '3-classical/mozart/eine-kleine-nachtmusik-mvt1.mid',
-'비창 소나타': '3-classical/beethoven/pathetique-1.mid',
+'비창 소나타': '3-classical/beethoven/pathetique-3.mid',
 '월광 소나타': '3-classical/beethoven/moonlight-guitar-duo.mid',
 '교향곡 3번 〈영웅〉': '3-classical/beethoven/nc-class-only/eroica_mvt1.mid',
 '교향곡 5번 〈운명〉': '3-classical/beethoven/Symphony5_1.mid',
@@ -63,4 +63,4 @@ START = {'에튀드 〈겨울바람〉': 19.9}
 
 # 곡별 재생 속도 배율(느린 곡을 앞 10초 안에 더 많이 들려주려고 올린다)
 HOLD = {'토카타와 푸가 d단조': 0.9}
-SPEED = {'터키 행진곡': 1.3, '토카타와 푸가 d단조': 0.75, '성 요한 찬가 (Ut queant laxis)': 1.5, '마태 수난곡': 1.7}
+SPEED = {'오페라 〈마술피리〉': 1.3, '터키 행진곡': 1.3, '토카타와 푸가 d단조': 0.75, '성 요한 찬가 (Ut queant laxis)': 1.5, '마태 수난곡': 1.7}

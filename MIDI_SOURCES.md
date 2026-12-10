@@ -17,6 +17,8 @@
 | `3-classical/mozart/KV331_3_RondoAllaTurca.mid` | Public Domain | 터키 행진곡 (소나타 11번 3악장) | 게임 대표곡과 동일 작품 | 255 | https://www.mutopiaproject.org/ftp/MozartWA/KV331/KV331_3_RondoAllaTurca/KV331_3_RondoAllaTurca.mid |
 | `3-classical/mozart/eine-kleine-nachtmusik-mvt1.mid` | Public Domain | 아이네 클라이네 나흐트무지크 1악장 | 게임 대표곡과 동일 작품 | 320 | https://www.mutopiaproject.org/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/eine-kleine-nachtmusik-mvt1.mid |
 | `3-classical/beethoven/pathetique-1.mid` | Public Domain | 비창 소나타 1악장 | 게임 대표곡과 동일 작품 | 375 | https://www.mutopiaproject.org/ftp/BeethovenLv/O13/pathetique-1/pathetique-1.mid |
+| `3-classical/beethoven/pathetique-3.mid` | Public Domain | 비창 소나타 3악장 (론도) | 게임 대표곡과 동일 작품 | 180 | https://www.mutopiaproject.org/ftp/BeethovenLv/O13/pathetique-3/pathetique-3.mid |
+| `3-classical/mozart/magicflute-14-koenigin-vocal.mid` | Public Domain (Mutopia) | 〈마술피리〉 No.14 밤의 여왕 아리아 성악 선율 | 같은 오페라 | 5KB | https://www.mutopiaproject.org/ftp/MozartWA/KV620/magicflute-14-aria/magicflute-14-aria-mids.zip (konigindernacht.mid) |
 | `3-classical/beethoven/pathetique-2.mid` | Public Domain | 비창 소나타 2악장 | 게임 대표곡과 동일 작품 | 243 | https://www.mutopiaproject.org/ftp/BeethovenLv/O13/pathetique-2/pathetique-2.mid |
 | `3-classical/beethoven/moonlight-guitar-duo.mid` | Public Domain | 월광 소나타 1악장 (기타 2대 편곡) | 게임 대표곡과 동일 작품. 피아노 판은 없음 | 274 | https://www.mutopiaproject.org/ftp/BeethovenLv/O27/moonlight-guitar-duo/moonlight-guitar-duo.mid |
 | `3-classical/beethoven/Symphony5_1.mid` | Public Domain | 교향곡 5번 〈운명〉 1악장 | 게임 대표곡과 동일 작품 (오케스트라) | 317 | https://www.mutopiaproject.org/ftp/BeethovenLv/O67/Symphony5_1/Symphony5_1.mid |

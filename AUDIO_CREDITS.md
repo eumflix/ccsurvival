@@ -26,12 +26,12 @@
 | 트럼펫 협주곡 3악장 | 8비트 | `3-classical/haydn/cc-by/trumpet_concerto_mvt3.mid` | CC BY |
 | 현악 4중주 〈황제〉 | 8비트 | `3-classical/haydn/Austria.mid` | PD/CC0 |
 | 터키 행진곡 | 8비트 | `3-classical/mozart/KV331_3_RondoAllaTurca.mid` | PD/CC0 |
-| 오페라 〈피가로의 결혼〉 | 8비트 | `3-classical/mozart/nc-class-only/figaro_overture_full.mid` | 미표기·수업용 |
-| 오페라 〈마술피리〉 | 8비트 | `3-classical/mozart/cc-by-sa/magicflute-15-aria-piano.mid` | CC BY-SA |
+| 오페라 〈피가로의 결혼〉 | 실제 녹음 | Mozart, Le nozze di Figaro: Non più andrai (van Dam, Marriner) — Internet Archive | 위 출처 참조 |
+| 오페라 〈마술피리〉 | 8비트 | `3-classical/mozart/magicflute-14-koenigin-vocal.mid` (밤의 여왕 아리아, 성악 선율) | PD/CC0 |
 | 교향곡 41번 〈주피터〉 | 8비트 | `3-classical/mozart/nc-class-only/jupiter_mvt4_finale_full.mid` | 미표기·수업용 |
-| 레퀴엠 | 8비트 | `3-classical/mozart/dies_irae.mid` | PD/CC0 |
+| 레퀴엠 중 라크리모사 | 8비트 | `3-classical/mozart/lacrimosa_liszt_piano.mid` (리스트 피아노 편곡) | PD/CC0 |
 | 아이네 클라이네 나흐트무지크 | 8비트 | `3-classical/mozart/eine-kleine-nachtmusik-mvt1.mid` | PD/CC0 |
-| 비창 소나타 | 8비트 | `3-classical/beethoven/pathetique-1.mid` | PD/CC0 |
+| 비창 소나타 | 8비트 | `3-classical/beethoven/pathetique-3.mid` (3악장) | PD/CC0 |
 | 월광 소나타 | 8비트 | `3-classical/beethoven/moonlight-guitar-duo.mid` | PD/CC0 |
 | 교향곡 3번 〈영웅〉 | 8비트 | `3-classical/beethoven/nc-class-only/eroica_mvt1.mid` | 미표기·수업용 |
 | 교향곡 5번 〈운명〉 | 8비트 | `3-classical/beethoven/Symphony5_1.mid` | PD/CC0 |

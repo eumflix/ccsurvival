@@ -16,6 +16,7 @@ REC = {  # 제목 -> (파일키, 출처 설명)
 '악극 〈라인의 황금〉': ('rheingold', 'Wagner, Das Rheingold prelude (Karajan) — Internet Archive'),
 '악극 〈신들의 황혼〉': ('gotter', 'Wagner, Siegfried\'s Funeral March (Royal Albert Hall Orch., 78rpm) — Internet Archive'),
 '오페라 〈방황하는 네덜란드인〉': ('dutchman', 'Wagner, Flying Dutchman Overture (Library of Congress jukebox) — Internet Archive, Public Domain Mark'),
+'오페라 〈피가로의 결혼〉': ('figaro', 'Mozart, Le nozze di Figaro: Non più andrai (van Dam, Marriner) — Internet Archive'),
 '독일 레퀴엠': ('requiem', 'Brahms, Ein deutsches Requiem (Karajan) — Internet Archive'),
 '교향곡 1번': ('brahms1', 'Brahms, Symphony 1, I — Internet Archive, CC BY-NC-SA 3.0'),
 '바이올린 협주곡 D장조': ('brahmsvc', 'Brahms, Violin Concerto, I (Heifetz) — Internet Archive, CC BY-NC-SA 3.0'),
@@ -23,7 +24,7 @@ REC = {  # 제목 -> (파일키, 출처 설명)
 os.makedirs(f'{out}/audio', exist_ok=True)
 man, lines = {}, []
 for i, (title, rel) in enumerate(MIDI.items()):
-    if title not in info: continue
+    if title not in info or title in REC: continue
     n = f's{i:02d}.mp3'
     shutil.copy(f'{aud8}/{info[title]["file"]}', f'{out}/audio/{n}')
     lic = 'cc-by-sa' if '/cc-by-sa/' in rel else 'cc-by' if '/cc-by/' in rel else 'nc' if '/nc-class-only/' in rel else 'pd'
