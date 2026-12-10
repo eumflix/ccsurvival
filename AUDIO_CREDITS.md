@@ -63,20 +63,20 @@
 | 악극 〈발퀴레〉 | 8비트 | `4-romantic/wagner/nc-class-only/ride_of_the_valkyries.mid` | 미표기·수업용 |
 | 악극 〈지크프리트〉 | 8비트 | `4-romantic/wagner/siegfried_leitmotif.mid` | PD/CC0 |
 | 헝가리 무곡 | 8비트 | `4-romantic/brahms/nc-class-only/hungarian_dance_5_full.mid` | 미표기·수업용 |
-| 자장가 (Op.49-4) | 8비트 | `4-romantic/brahms/wiegenlied_op49_4.mid` | PD/CC0 |
+| 자장가 (Op.49-4) | 실제 녹음 | Brahms, Wiegenlied (Felicia Weathers, 1967 LP) — Internet Archive | 위 출처 참조 |
 | 아베 마리아, 조용한 처녀 | 실제 녹음 | Josquin des Prez, Ave Maria… virgo serena (Bruno Turner) — Internet Archive | 위 출처 참조 |
 | 교황 마르첼리 미사 | 실제 녹음 | Palestrina, Missa Papae Marcelli (Tallis Scholars) — Internet Archive | 위 출처 참조 |
 | 마드리갈 〈언덕 위를 거닐며〉 | 실제 녹음 | Palestrina, Vestiva i colli (Regensburg) — Internet Archive | 위 출처 참조 |
 | 협주곡 〈조화의 영감〉 | 실제 녹음 | Vivaldi, L'estro armonico — Internet Archive | 위 출처 참조 |
 | 만돌린 협주곡 C장조 | 실제 녹음 | Vivaldi, Mandolin Concerto RV 425 (Lagoya, Presti) — Internet Archive | 위 출처 참조 |
 | 연가곡집 〈백조의 노래〉 | 실제 녹음 | Schubert, Ständchen D.957 (Björling 1958) — Internet Archive | 위 출처 참조 |
-| 오페라 〈리골레토〉 | 실제 녹음 | Verdi, La donna è mobile (Bonci, Columbia) — Internet Archive, Public Domain Mark | 위 출처 참조 |
+| 오페라 〈리골레토〉 | 실제 녹음 | Verdi, La donna è mobile (Rigoletto Highlights, 1962 LP) — Internet Archive | 위 출처 참조 |
 | 교향곡 1번 〈거인〉 4악장 | 실제 녹음 | Mahler, Symphony 1, IV (Ozawa, BSO) — Internet Archive | 위 출처 참조 |
 | 〈대지의 노래〉 중 ‘이별’ | 실제 녹음 | Mahler, Der Abschied (Ludwig, Karajan) — Internet Archive | 위 출처 참조 |
 | 악극 〈라인의 황금〉 | 실제 녹음 | Wagner, Das Rheingold prelude (Karajan) — Internet Archive | 위 출처 참조 |
 | 악극 〈신들의 황혼〉 | 실제 녹음 | Wagner, Siegfried's Funeral March (Furtwängler, 1950s LP) — Internet Archive | 위 출처 참조 |
 | 오페라 〈방황하는 네덜란드인〉 | 실제 녹음 | Wagner, Flying Dutchman Overture (Library of Congress jukebox) — Internet Archive, Public Domain Mark | 위 출처 참조 |
-| 독일 레퀴엠 | 실제 녹음 | Brahms, Ein deutsches Requiem (Karajan) — Internet Archive | 위 출처 참조 |
+| 독일 레퀴엠 | 실제 녹음 | Brahms, Ein deutsches Requiem, IV. Wie lieblich sind deine Wohnungen (RETN) — Internet Archive, CC BY-NC-ND 3.0 | 위 출처 참조 |
 | 교향곡 1번 | 실제 녹음 | Brahms, Symphony 1, I — Internet Archive, CC BY-NC-SA 3.0 | 위 출처 참조 |
 | 바이올린 협주곡 D장조 | 실제 녹음 | Brahms, Violin Concerto, I (Heifetz) — Internet Archive, CC BY-NC-SA 3.0 | 위 출처 참조 |
 

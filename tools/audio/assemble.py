@@ -10,7 +10,7 @@ REC = {  # 제목 -> (파일키, 출처 설명)
 '협주곡 〈조화의 영감〉': ('estro', 'Vivaldi, L\'estro armonico — Internet Archive'),
 '만돌린 협주곡 C장조': ('mandolin', 'Vivaldi, Mandolin Concerto RV 425 (Lagoya, Presti) — Internet Archive'),
 '연가곡집 〈백조의 노래〉': ('schwanen', 'Schubert, Ständchen D.957 (Björling 1958) — Internet Archive'),
-'오페라 〈리골레토〉': ('rigoletto', 'Verdi, La donna è mobile (Bonci, Columbia) — Internet Archive, Public Domain Mark'),
+'오페라 〈리골레토〉': ('rigoletto', 'Verdi, La donna è mobile (Rigoletto Highlights, 1962 LP) — Internet Archive'),
 '교향곡 1번 〈거인〉 4악장': ('giant', 'Mahler, Symphony 1, IV (Ozawa, BSO) — Internet Archive'),
 '〈대지의 노래〉 중 ‘이별’': ('erde', 'Mahler, Der Abschied (Ludwig, Karajan) — Internet Archive'),
 '악극 〈라인의 황금〉': ('rheingold', 'Wagner, Das Rheingold prelude (Karajan) — Internet Archive'),
@@ -24,7 +24,8 @@ REC = {  # 제목 -> (파일키, 출처 설명)
 '오페라 〈오르페오〉': ('orfeo', 'Monteverdi, L'Orfeo Toccata (LP) — Internet Archive'),
 '돈이 없으면': ('faulte', 'Josquin, Faulte d'argent (Pro Musica Antiqua, Safford) — Internet Archive'),
 '토카타와 푸가 d단조': ('toccata', 'Bach, Toccata und Fuge d-Moll BWV 565 (Helmut Walcha, 1947) — Internet Archive'),
-'독일 레퀴엠': ('requiem', 'Brahms, Ein deutsches Requiem (Karajan) — Internet Archive'),
+'자장가 (Op.49-4)': ('lullaby', 'Brahms, Wiegenlied (Felicia Weathers, 1967 LP) — Internet Archive'),
+'독일 레퀴엠': ('requiem', 'Brahms, Ein deutsches Requiem, IV. Wie lieblich sind deine Wohnungen (RETN) — Internet Archive, CC BY-NC-ND 3.0'),
 '교향곡 1번': ('brahms1', 'Brahms, Symphony 1, I — Internet Archive, CC BY-NC-SA 3.0'),
 '바이올린 협주곡 D장조': ('brahmsvc', 'Brahms, Violin Concerto, I (Heifetz) — Internet Archive, CC BY-NC-SA 3.0'),
 }
