@@ -8,9 +8,9 @@
 
 | 게임 곡 | 방식 | 원본 | 라이선스 |
 |---|---|---|---|
-| 그레고리오 성가 | 8비트 | `0-medieval/gregorio/O_FILLI_ET_FILLAE.mid` | PD/CC0 |
-| 성 요한 찬가 (Ut queant laxis) | 8비트 | `0-medieval/guido/ut_queant_laxis_commons.mid` | PD/CC0 |
-| 오페라 〈오르페오〉 | 8비트 | `1-renaissance/monteverdi/OTuChInnanziMorte.mid` | PD/CC0 |
+| 그레고리오 성가 | 실제 녹음 | Gregorian Chant Mass — Internet Archive, Public Domain | 위 출처 참조 |
+| 성 요한 찬가 (Ut queant laxis) | 실제 녹음 | Himno a San Juan Bautista (Johannes. Hymnus) — Internet Archive, Public Domain Mark | 위 출처 참조 |
+| 오페라 〈오르페오〉 | 실제 녹음 | Monteverdi, L'Orfeo Toccata (LP) — Internet Archive | 위 출처 참조 |
 | 협주곡 〈사계〉 | 8비트 | `2-baroque/vivaldi/nc-class-only/spring_mvt1.mid` | 미표기·수업용 |
 | 오라토리오 〈메시아〉 | 8비트 | `2-baroque/handel/handel-hallelujah.mid` | PD/CC0 |
 | 〈수상 음악〉 | 8비트 | `2-baroque/handel/cc-by/water_music_alla_hornpipe.mid` | CC BY |
@@ -79,3 +79,5 @@
 | 독일 레퀴엠 | 실제 녹음 | Brahms, Ein deutsches Requiem (Karajan) — Internet Archive | 위 출처 참조 |
 | 교향곡 1번 | 실제 녹음 | Brahms, Symphony 1, I — Internet Archive, CC BY-NC-SA 3.0 | 위 출처 참조 |
 | 바이올린 협주곡 D장조 | 실제 녹음 | Brahms, Violin Concerto, I (Heifetz) — Internet Archive, CC BY-NC-SA 3.0 | 위 출처 참조 |
+
+| 돈이 없으면 | 실제 녹음 | Josquin, Faulte d'argent (Pro Musica Antiqua, Safford) — Internet Archive | 위 출처 참조 |
