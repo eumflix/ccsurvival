@@ -1591,16 +1591,16 @@ function drawCharge(x,y){
   ctx.restore();
 }
 /* 초상화 컷인: 기를 모으는 동안 비스듬한 판에 실제 초상화와 곡명이 지나간다. 그림은 img/portraits/ 에서 필요할 때만 받고, 못 받으면 기존 띠를 쓴다 */
-const HASPORT={bach:1},PORT={},CUT_T=1.75;/* 초상화를 넣은 작곡가는 HASPORT에 적는다 */
+const HASPORT={bach:1,chopin:1,gregorio:1,guido:1,haydn:1,josquin:1,liszt:1,mahler:1,palestrina:1,schubert:1,vivaldi:1,wagner:1},PORT={},CUT_T=1.75;/* 초상화를 넣은 작곡가는 HASPORT에 적는다 */
 function portrait(id){
   if(id==='monteverdi2')id='monteverdi';if(!HASPORT[id])return null;let p=PORT[id];
-  if(!p){p=PORT[id]=new Image();p.onerror=()=>{delete PORT[id];};p.src='img/portraits/'+id+'.jpg';}
+  if(!p){p=PORT[id]=new Image();if(id==='guido')p.vy=0;/* 원본이 이마까지만 있어 위쪽을 살린다 */p.onerror=()=>{delete PORT[id];};p.src='img/portraits/'+id+'.jpg';}
   return p.complete&&p.naturalWidth?p:null;
 }
 function drawCut(b){
   const t=G.t-b.t,im=b.pt;if(t<0||t>=CUT_T)return;
   const low=FXO.low,e=1-Math.pow(1-Math.min(1,t/.2),3),o=Math.max(0,(t-CUT_T+.25)/.25),h=Math.min(H*.36,W*.52,250),y=H*.06,sk=h*.22;
-  const pw=h*1.08,mv=low?0:(1-e)*W*.9+o*o*W,dr=low?0:t*10,ph=1.12*pw;
+  const pw=Math.min(h*1.08,W*.46),mv=low?0:(1-e)*W*.9+o*o*W,dr=low?0:t*10;
   ctx.save();ctx.globalAlpha=low?Math.min(e,1-o):1-o*.6;
   /* 어두운 판 */
   const px=-mv,path=(x0,x1)=>{ctx.beginPath();ctx.moveTo(x0+sk,y);ctx.lineTo(x1+sk,y);ctx.lineTo(x1-sk,y+h);ctx.lineTo(x0-sk,y+h);ctx.closePath();};
@@ -1610,7 +1610,7 @@ function drawCut(b){
   ctx.restore();
   /* 초상화 */
   const x0=px+sk+W*.02;ctx.save();path(x0,x0+pw);ctx.clip();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-  const iw=(pw+sk*2)*1.06,ih=iw*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,x0-sk-iw*.03+dr-8,y-(ih-h)*.42,iw,ih);
+  const iw=Math.max((pw+sk*2)*1.06,h*1.08*im.naturalWidth/im.naturalHeight),ih=iw*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,x0+pw/2-iw/2+dr-8,y-(ih-h)*(im.vy??.42),iw,ih);
   const v=ctx.createLinearGradient(0,y+h*.6,0,y+h);v.addColorStop(0,'rgba(10,4,14,0)');v.addColorStop(1,'rgba(10,4,14,.5)');ctx.fillStyle=v;ctx.fillRect(x0-sk,y,pw+sk*2,h);
   if(t<.32&&!low){ctx.fillStyle='rgba(255,255,255,'+(.75*(1-t/.32))+')';ctx.fillRect(x0-sk,y,pw+sk*2,h);}
   ctx.restore();path(x0,x0+pw);ctx.lineJoin='miter';ctx.strokeStyle='#fff8e6';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=b.col;ctx.lineWidth=2.5;ctx.stroke();
@@ -1619,7 +1619,7 @@ function drawCut(b){
   const tx=x0+pw+12+sk*.45+mv*2,mw=W-(x0+mv)-pw-18-sk*.45,F=z=>'900 '+z+'px "Gowun Batang",serif';let fs=Math.min(36,W*.075),ln;
   for(;;fs-=1.5){ctx.font=F(fs);ln=[''];for(const w of b.name.split(' ')){const c=ln[ln.length-1],n=c?c+' '+w:w;if(c&&ctx.measureText(n).width>mw)ln.push(w);else ln[ln.length-1]=n;}if(fs<12||(ln.length<=3&&ln.every(l=>ctx.measureText(l).width<=mw)))break;}
   ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle='#120810';const lh=fs*1.25,ty=y+h*.54-(ln.length-1)*lh/2+6;
-  ctx.font='700 14px sans-serif';ctx.lineWidth=4;ctx.strokeText(b.sub,tx,ty-fs*.62-14);ctx.fillStyle='#f4e8d8';ctx.fillText(b.sub,tx,ty-fs*.62-14);
+  ctx.font='700 14px sans-serif';const nw=ctx.measureText(b.sub).width;if(nw>mw)ctx.font='700 '+14*mw/nw+'px sans-serif';ctx.lineWidth=4;ctx.strokeText(b.sub,tx,ty-fs*.62-14);ctx.fillStyle='#f4e8d8';ctx.fillText(b.sub,tx,ty-fs*.62-14);
   ctx.font=F(fs);ctx.lineWidth=6;ln.forEach((l,i)=>{ctx.strokeText(l,tx,ty+i*lh);ctx.fillStyle='#fff3cf';ctx.fillText(l,tx,ty+i*lh);});
   ctx.restore();
 }

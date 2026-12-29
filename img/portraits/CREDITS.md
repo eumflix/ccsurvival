@@ -1,5 +1,18 @@
 # 초상화 출처
 
+모두 얼굴 부분만 잘라 사용했습니다. 위키미디어 공용(Wikimedia Commons)의 권리 표시 기준입니다.
+
 | 파일 | 원본 | 권리 |
 |---|---|---|
-| bach.jpg | Elias Gottlob Haussmann, 1748 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg)), 얼굴 부분만 잘라 사용 | 퍼블릭 도메인 |
+| gregorio.jpg | 교황 그레고리오 1세 유화(제작자·출처 확인 필요). 운영자가 제공한 이미지 | 확인 필요 |
+| guido.jpg | 귀도 다레초 판화(제작자·출처 확인 필요). 운영자가 제공한 이미지 | 확인 필요 |
+| josquin.jpg | 목판화, Petrus Opmeer, 1611 ([원본](https://commons.wikimedia.org/wiki/File:Josquin_woodcut.jpg)). 흑백 원본에 색을 새로 입힘(색은 추정) | 퍼블릭 도메인 |
+| palestrina.jpg | [작자 미상 유화](https://commons.wikimedia.org/wiki/File:Giovanni_Pierluigi_da_Palestrina.jpg) | 퍼블릭 도메인 |
+| vivaldi.jpg | [작자 미상 유화, 1723](https://commons.wikimedia.org/wiki/File:Vivaldi.jpg) | 퍼블릭 도메인 |
+| bach.jpg | [Elias Gottlob Haussmann, 1748](https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg) | 퍼블릭 도메인 |
+| haydn.jpg | [Thomas Hardy, 1791](https://commons.wikimedia.org/wiki/File:Joseph_Haydn.jpg) | 퍼블릭 도메인 |
+| schubert.jpg | [Wilhelm August Rieder, 1875](https://commons.wikimedia.org/wiki/File:Franz_Schubert_by_Wilhelm_August_Rieder_1875.jpg) | 퍼블릭 도메인 |
+| chopin.jpg | [Louis-Auguste Bisson, 1849](https://commons.wikimedia.org/wiki/File:Frederic_Chopin_photo.jpeg) | 퍼블릭 도메인 |
+| liszt.jpg | [Herman Biow, 1843](https://commons.wikimedia.org/wiki/File:Franz_Liszt_by_Herman_Biow-_1843.png) | 퍼블릭 도메인 |
+| mahler.jpg | [Moritz Nähr, 1907](https://commons.wikimedia.org/wiki/File:Photo_of_Gustav_Mahler_by_Moritz_Nähr_01.jpg) | 퍼블릭 도메인 |
+| wagner.jpg | [Franz Hanfstaengl, 1871](https://commons.wikimedia.org/wiki/File:RichardWagner.jpg) | 퍼블릭 도메인 |
