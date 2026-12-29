@@ -1580,7 +1580,7 @@ const ULT={
 };
 function ultStart(){
   if(G.mode!=='play'||G.tut||G.evc||G.uc||G.ug<1)return;
-  G.ug=0;G.uc={t:G.t,id:G.cid};G.frz=Math.max(G.frz||0,G.t+ULT_T+.15);G.inv=Math.max(G.inv,ULT_T+.3);
+  G.ug=0;G.uc={t:G.t,id:G.cid};G.up={t:G.t,id:G.cid};G.frz=Math.max(G.frz||0,G.t+ULT_T+.15);G.inv=Math.max(G.inv,ULT_T+.3);
   if(!G.demo)G.bd={t:G.t,name:ULT[G.cid].n,sub:C[G.cid].n,col:C[G.cid].col,im:IMG.p[G.cid],n:1,pt:portrait(G.cid)};
   /* 배경음악이 이 곡으로 바뀌고, 곡이 끝나면(약 10초) 원래 음악으로 돌아간다. 그동안 공격음은 쉰다. 도감 시연에서는 한 번만 */
   if(!G.demo||!G.ud1){G.ud1=true;if(playSong(ULT[G.cid].n)>0){AU.ult=true;if(AU.cur)AU.cur.volume=.6;}}
@@ -1606,6 +1606,88 @@ function drawCharge(x,y){
   for(let i=0;i<n;i++){const p=(q*1.7+i*.6180339)%1,a=i*2.39996+q*1.5,d=(1-p)*170+16,l=10+26*p;ctx.globalAlpha=Math.min(1,p*1.6)*.9;ctx.strokeStyle=i%3?col:'#fff';ctx.lineWidth=1.5+2*p;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*d,y+Math.sin(a)*d);ctx.lineTo(x+Math.cos(a)*(d+l),y+Math.sin(a)*(d+l));ctx.stroke();}
   ctx.globalAlpha=q;ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,110*(1-q)+20,0,6.283);ctx.stroke();
   ctx.restore();
+}
+/* 대표곡 연주 동작과 표정: 기를 모으는 0.8초와 터지는 0.9초 동안, 도트 캐릭터를 머리·몸·손에 든 물건으로 나눠 움직이고 눈·눈썹·입을 도트로 바꿔 그린다.
+   f=[왼눈 x,오른눈 x,눈 위 y,눈 높이,입 x,입 y] n=목 높이 p=[손에 든 물건 다각형] v=[물건 회전축] d=[몸에 가려진 자리의 끝 x,메울 색]
+   a,b=[눈,눈썹,입](모으기,터짐) e=떠오르는 말풍선 m(q 모으기 0~1,b 터짐 0~1,T 초)=움직임 */
+const PSE_T=1.7,POSE={
+ gregorio:{f:[26,36,32,6,32,41],n:47,a:['shut','up',''],b:['shut','up','sing'],e:'♪',m:(q,b,T)=>({y:-7*q-5*b+Math.sin(T*5)*1.5,sy:1+.06*b,hr:-.1*q})},
+ guido:{f:[32,43,23,6,37,34],n:38,p:[[48,31],[65,31],[65,78],[48,78]],v:[55,60],a:['shut','sad','flat'],b:['joy','up','sing'],e:'♪',m:(q,b,T)=>({sy:1-.07*q+.12*b,hr:.1*q-.2*b,py:-13*(b||0)-2*q,pr:-.25*q+.35*b+Math.sin(T*9)*.08*b})},
+ josquin:{f:[33,44,23,7,38,34],n:39,a:['joy','','smile'],b:['wink','up','grin'],e:'♫',m:(q,b,T)=>({r:Math.sin(T*16)*.13,y:-Math.abs(Math.sin(T*8))*7,hr:Math.sin(T*16+1)*.16})},
+ palestrina:{f:[28,38,25,6,31,36],n:39,p:[[45,39],[61,39],[61,55],[56,67],[36,67],[41,58]],v:[50,60],d:[45,'#221c22'],a:['shut','','flat'],b:['shut','up','smile'],e:'♪',m:(q,b,T)=>({x:Math.sin(T*4)*4,y:-6*b,hr:Math.sin(T*4)*.1,pr:-.2*q+.15*Math.sin(T*6),py:-6*b})},
+ monteverdi:{f:[23,34,23,7,27,36],n:46,a:['shut','sad','flat'],b:['tear','sad','sing'],e:'♥',m:(q,b,T)=>({r:.1*q-.26*b,x:-5*b,sy:1-.08*q+.12*b,hr:.14*q-.2*b})},
+ monteverdi2:{f:[37,47,28,6,41,38],n:41,p:[[61,29],[74,29],[74,62],[61,62]],v:[64,60],a:['shut','up','smile'],b:['wide','up','sing'],e:'★',m:(q,b,T)=>({fl:b?Math.cos(b*12.57):1,y:-12*Math.sin(Math.PI*b),sy:1-.1*q*(b?0:1),py:-9*b,pr:-.2*q})},
+ vivaldi:{f:[25,36,24,6,31,35],n:39,p:[[42,31],[65,31],[65,71],[46,71],[42,52]],v:[50,62],d:[46,'#5a2028'],a:['shut','mad','flat'],b:['glare','mad','grin'],e:'♫',m:(q,b,T)=>({r:Math.sin(T*(b?38:14))*.09,x:Math.sin(T*(b?38:14))*2.5,hr:.16+Math.sin(T*(b?38:14))*.1,pr:Math.sin(T*(b?44:18))*.16,py:-3*b})},
+ handel:{f:[26,38,24,6,32,35],n:39,p:[[48,30],[63,30],[63,62],[48,62]],v:[49,60],a:['shut','','smile'],b:['joy','up','shout'],e:'!',m:(q,b,T)=>({sy:1-.14*q*(b?0:1)+.1*b,y:-17*Math.abs(Math.sin(Math.PI*b*2)),pr:-.3*q+.2*Math.sin(T*12)*b,py:-9*b,hr:-.14*b})},
+ bach:{f:[26,37,24,6,31,35],n:39,p:[[42,38],[63,38],[63,64],[42,64]],v:[48,60],d:[45,'#201c26'],a:['shut','mad','flat'],b:['glow','mad','grit'],e:'♬',m:(q,b,T)=>({x:Math.sin(T*70)*(1+1.6*b)*q,sy:1-.12*q+.2*b,y:-4*b,hr:.12*q-.18*b,pr:-.5*b,py:-7*b})},
+ haydn:{t:ULT_T+1.5,/* 폭발이 늦게 터지는 곡이라 그때까지 존다 */f:[22,33,24,6,27,34],n:39,p:[[34,48],[48,38],[61,38],[61,68],[36,68]],v:[45,62],d:[39,'#2c4470'],a:['shut','','o'],b:['wide','up','o'],e:'!',m:(q,b,T)=>b?{y:-24*Math.sin(Math.PI*Math.min(1,b*1.5)),sy:1+.16*(1-b),pr:-.8*b,py:-12*b,px:5*b}:{hr:.24*Math.abs(Math.sin(T*3.2)),sy:1-.05*q}},
+ mozart:{f:[25,36,26,7,31,38],n:42,p:[[38,57],[52,43],[66,43],[66,69],[38,69]],v:[50,64],d:[42,'#8c2026'],a:['joy','','smile'],b:['wink','up','tongue'],e:'♪',m:(q,b,T)=>({fl:b?Math.cos(b*12.57):1,y:-11*Math.abs(Math.sin(T*9)),hr:Math.sin(T*9)*.14,pr:Math.sin(T*18)*.15})},
+ beethoven:{f:[28,40,29,7,34,40],n:44,p:[[41,58],[48,44],[66,44],[66,69],[41,69]],v:[52,62],d:[44,'#201e24'],a:['shut','mad','grit'],b:['glare','mad','shout'],e:'!!',m:(q,b,T)=>({hr:b?.3*Math.sin(b*25):.26*q,hy:b?-3*Math.abs(Math.sin(b*12.5)):0,sy:1-.12*q*(b?0:1),y:b?-9*Math.abs(Math.sin(b*12.5)):0,x:b?0:Math.sin(T*60)*q,pr:-.5*b})},
+ schubert:{f:[25,36,27,7,30,39],n:43,p:[[34,57],[40,46],[55,46],[55,71],[34,71]],v:[46,64],d:[43,'#4c3528'],a:['wide','sad','flat'],b:['wide','sad','shout'],e:'!',g:1,m:(q,b,T)=>({x:Math.sin(T*75)*(1.6+1.6*b),r:-.18*b,sy:1-.12*q+.1*b,hr:Math.sin(T*50)*.05-.12*b,px:Math.sin(T*60)*1.5})},
+ tchaikovsky:{f:[24,36,27,6,30,38],n:46,p:[[46,36],[60,36],[60,61],[46,61]],v:[47,59],a:['shut','up','smile'],b:['shut','up','smile'],e:'♪',m:(q,b,T)=>({fl:b?Math.cos(b*18.85):1,sy:1+.1*b,sx:1-.04*b,y:-6*q-7*Math.sin(Math.PI*b),pr:-.4*q,py:-5*b,hr:-.08*q})},
+ chopin:{f:[28,39,26,7,33,37],n:42,p:[[43,50],[69,50],[69,92],[43,92]],v:[55,90],d:[43,'#1c1b24'],a:['shut','sad','flat'],b:['glare','mad','grit'],e:'♬',m:(q,b,T)=>({r:b?.17*Math.sin(b*31):-.1*q,hr:b?.2*Math.sin(b*31+.6):-.16*q,py:b?-4*Math.abs(Math.sin(b*31)):0,pr:b?.05*Math.sin(b*31):0})},
+ verdi:{f:[34,44,29,6,39,40],n:44,a:['shut','up','smile'],b:['glare','up','sing'],e:'♪',m:(q,b,T)=>({sx:1+.14*b,sy:1-.1*q*(b?0:1)+.06*b,hr:-.2*b+.12*q*(b?0:1),hy:-2*b,r:-.07*b+Math.sin(T*8)*.04*b})},
+ liszt:{f:[28,40,23,6,33,34],n:38,p:[[44,30],[71,30],[71,92],[44,92]],v:[57,90],d:[44,'#1b1a22'],a:['wink','up','smile'],b:['joy','mad','grin'],e:'★',m:(q,b,T)=>({hr:b?.32*Math.sin(b*19):-.24*q,r:b?.1*Math.sin(b*38):-.08*q,py:b?-3*Math.abs(Math.sin(b*38)):0})},
+ mahler:{f:[25,35,26,6,29,38],n:43,p:[[40,35],[55,35],[55,61],[40,61]],v:[43,59],a:['glare','mad','flat'],b:['glare','mad','shout'],e:'!!',m:(q,b,T)=>({pr:b?.9*Math.sin(b*28)-.3:-.7*q,py:-6*b,r:b?.14*Math.sin(b*28):0,y:-7*Math.abs(Math.sin(b*14)),hr:b?-.16*Math.sin(b*28):.1*q})},
+ wagner:{f:[40,50,24,7,45,35],n:41,a:['shut','mad','flat'],b:['glow','mad','shout'],e:'!!',m:(q,b,T)=>({r:-.16*q*(b?0:1)+.3*b*(1-b*.4),x:-7*q*(b?0:1)+22*Math.sin(Math.PI*b),y:-10*Math.abs(Math.sin(b*9.4)),hr:-.1*b})},
+ brahms:{f:[27,38,24,6,31,37],n:50,a:['shut','','flat'],b:['shut','up','yawn'],e:'Z',m:(q,b,T)=>({hr:.2*Math.sin(T*3.4),r:.06*Math.sin(T*3.4),sy:1+.03*Math.sin(T*3.4),y:0})}
+};
+const _pz={};
+/* 표정·머리·몸·물건으로 나눈 그림을 한 번만 만들어 둔다 */
+function poseImg(id,k){
+  const key=id+k;if(_pz[key])return _pz[key];
+  const im=getImg(IMG.p[id]),P=POSE[id];if(!im||!P)return null;
+  const W0=im.naturalWidth,H0=im.naturalHeight,mk=()=>{const c=document.createElement('canvas');c.width=W0;c.height=H0;return [c,c.getContext('2d')];};
+  const [src,s]=mk();s.drawImage(im,0,0);
+  const [lx,rx,ty,eh,mx,my]=P.f,[eye,brow,mouth]=P[k],px=(x,y,w,h,c)=>{s.fillStyle=c;s.fillRect(x,y,w,h);};
+  const D=s.getImageData(0,0,W0,H0).data,at=(x,y)=>{const i=(y*W0+x)*4;return 'rgb('+D[i]+','+D[i+1]+','+D[i+2]+')';};
+  const skin=at((lx+rx>>1)+2,ty+2),K='#17110f',hair=['gregorio','tchaikovsky','brahms','verdi','wagner'].includes(id)?'#8d8078':'#6b3d2a';
+  for(const [x,r] of [[lx,0],[rx,1]]){
+    const cy=ty+(eh>>1),o=r?1:-1;/* o: 바깥쪽 */
+    if(eye!=='keep'&&!(eye==='wink'&&!r)){px(x-2,ty-(brow?3:1),r?5:6,eh+(brow?4:2),skin);}
+    if(eye==='shut'){px(x-1,cy+1,4,1,K);px(r?x+2:x-2,cy,1,1,K);px(r?x-2:x+3,cy,1,1,K);}
+    else if(eye==='joy'||eye==='wink'&&r){px(x,cy-1,2,1,K);px(x-1,cy,1,1,K);px(x+2,cy,1,1,K);px(x-2,cy+1,1,1,K);if(!r)px(x+3,cy+1,1,1,K);}
+    else if(eye==='glare'||eye==='glow'){px(x-1,ty+1,4,eh-2,'#fff');px(x+(r?0:1),ty+1,2,eh-2,eye==='glow'?'#ffb52e':K);if(eye==='glow')px(x+(r?0:1),ty+2,1,1,'#fff');px(x-1,ty,4,1,K);}
+    else if(eye==='wide'){px(x-2,ty-1,5,eh+1,K);px(x-1,ty,3,eh-1,'#fff');px(x,ty+2,1,2,K);}
+    else if(eye==='tear'){px(x-1,cy+1,4,1,K);px(x,cy+2,2,4,'#7fd0ff');px(x,cy+3,1,2,'#fff');}
+    if(brow&&!(eye==='wink'&&!r)){const y=ty-(brow==='up'?4:2);
+      if(brow==='mad'){for(let i=0;i<5;i++)px(x-1+i-(r?1:0),y+(r?(i<2?1:i<4?0:-1):(i<1?-1:i<3?0:1)),1,2,hair);}
+      else if(brow==='sad'){for(let i=0;i<5;i++)px(x-1+i-(r?1:0),y+(r?(i<2?-1:i<4?0:1):(i<1?1:i<3?0:-1)),1,1,hair);}
+      else px(x-1,y,4,1,hair);}
+  }
+  if(mouth){px(mx-1,my-1,5,3,['gregorio','tchaikovsky','brahms','verdi','wagner','monteverdi'].includes(id)?at(mx+1,my+3):skin);
+    if(mouth==='sing'||mouth==='yawn'){const h=mouth==='yawn'?6:5;px(mx,my-1,3,h,'#4a1016');px(mx-1,my,5,h-2,'#4a1016');px(mx,my+h-3,3,1,'#e0605a');}
+    else if(mouth==='shout'){px(mx-2,my-2,7,6,'#4a1016');px(mx-1,my-2,5,1,'#fff');px(mx-1,my+2,5,1,'#e0605a');}
+    else if(mouth==='o'){px(mx,my-1,3,4,'#4a1016');px(mx+1,my,1,2,'#b8423c');}
+    else if(mouth==='smile'){px(mx-1,my,1,1,'#a33a30');px(mx,my+1,3,1,'#a33a30');px(mx+3,my,1,1,'#a33a30');}
+    else if(mouth==='grin'){px(mx-2,my-1,7,1,K);px(mx-1,my,5,2,'#fff');px(mx-2,my,1,1,K);px(mx+4,my,1,1,K);px(mx-1,my+2,5,1,K);}
+    else if(mouth==='grit'){px(mx-2,my-1,7,4,K);px(mx-1,my,5,2,'#fff');px(mx+1,my,1,2,'#9a9a9a');}
+    else if(mouth==='tongue'){px(mx-1,my,5,1,'#a33a30');px(mx+1,my+1,2,2,'#ff7a86');}
+    else if(mouth==='flat')px(mx-1,my,4,1,'#8a3a30');}
+  if(eye==='joy'||eye==='wink'||eye==='tear'){s.globalAlpha=.55;px(lx-2,ty+eh+1,3,1,'#ff8a80');px(rx,ty+eh+1,3,1,'#ff8a80');s.globalAlpha=1;}
+  if(P.g){s.globalCompositeOperation='source-atop';s.globalAlpha=.28;px(0,0,W0,P.n,'#7a8cff');s.globalAlpha=1;s.globalCompositeOperation='source-over';}/* 새파랗게 질린 얼굴 */
+  const cut=(fn)=>{const [c,g]=mk();g.save();g.beginPath();fn(g);g.clip();g.drawImage(src,0,0);g.restore();return c;};
+  const poly=g=>{P.p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();};
+  const prop=P.p?cut(poly):null;
+  if(P.p){s.save();s.beginPath();poly(s);s.clip();s.clearRect(0,0,W0,H0);if(P.d){s.fillStyle=P.d[1];s.fillRect(0,0,P.d[0],H0);}s.restore();}
+  return _pz[key]={w:W0,h:H0,prop,head:cut(g=>g.rect(0,0,W0,P.n)),body:cut(g=>g.rect(0,P.n-2,W0,H0))};
+}
+function drawPose(x,y){
+  const u=G.up;if(!u||u.id!==G.cid)return false;const T=G.t-u.t,P=POSE[u.id],tb=P&&P.t||ULT_T,te=tb+PSE_T-ULT_T;if(!P||T<0||T>=te){G.up=null;return false;}
+  const b=T>=tb,I=poseImg(u.id,b?'b':'a');if(!I)return false;
+  const q=Math.min(1,T/ULT_T),bq=b?Math.min(1,(T-tb)/(te-tb)):0,o=Math.max(0,(T-te+.2)/.2),k=1-o,m=P.m(q,bq,T),v=(a,d=0)=>(m[a]??d)*k;
+  const z=66/96*(1+.75*Math.min(1,T/.18)*k),pop=b&&bq<.16?1+.2*(1-bq/.16):1,fl=(m.fl??1)*(G.face?-1:1),sx=(1+((m.sx??1)-1)*k)*pop,sy=(1+((m.sy??1)-1)*k)*pop;
+  ctx.save();ctx.translate(x,y+29);/* 발밑 기준 */
+  if(b&&!FXO.low){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(1-bq)*.7;const R=95,g=ctx.createRadialGradient(0,-50,0,0,-50,R);g.addColorStop(0,C[u.id].col);g.addColorStop(1,C[u.id].col+'00');ctx.fillStyle=g;ctx.fillRect(-R,-50-R,R*2,R*2);ctx.restore();}
+  ctx.scale(z,z);ctx.translate(v('x')*(G.face?-1:1),v('y'));ctx.scale(Math.abs(fl)<.12?.12*(fl<0?-1:1):fl,1);ctx.rotate(v('r'));ctx.scale(sx,sy);ctx.imageSmoothingEnabled=false;
+  const cx=I.w/2;
+  ctx.translate(-cx,-I.h);ctx.drawImage(I.body,0,0);
+  if(I.prop){const [a,c]=P.v;ctx.save();ctx.translate(a+v('px'),c+v('py'));ctx.rotate(v('pr'));ctx.drawImage(I.prop,-a,-c);ctx.restore();}
+  const nx=(P.f[0]+P.f[1])/2;ctx.save();ctx.translate(nx,P.n+v('hy'));ctx.rotate(v('hr'));ctx.drawImage(I.head,-nx,-P.n);ctx.restore();
+  ctx.restore();
+  /* 머리 위로 떠오르는 기호 */
+  if(b&&!o){const ey=y+29-96*z-6-bq*16+Math.min(0,v('y'))*z;ctx.save();ctx.globalAlpha=1-bq*bq;ctx.font='900 '+(24+8*Math.sin(Math.min(1,bq*4)*1.57))+'px sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#120810';ctx.fillStyle='#ffe27a';for(const i of P.e==='Z'||P.e==='♪'||P.e==='♫'||P.e==='♬'||P.e==='★'||P.e==='♥'?[-1,0,1]:[0]){const ex=x+i*30+Math.sin(T*6+i)*4,e2=ey+Math.abs(i)*12;ctx.strokeText(P.e,ex,e2);ctx.fillText(P.e,ex,e2);}ctx.restore();}
+  return true;
 }
 /* 초상화 컷인: 기를 모으는 동안 비스듬한 판에 실제 초상화와 곡명이 지나간다. 그림은 img/portraits/ 에서 필요할 때만 받고, 못 받으면 기존 띠를 쓴다 */
 /* 작곡가 초상화(640×463). 원본과 출처는 img/portraits/ */
@@ -2142,7 +2224,8 @@ function draw(){
     }
     ctx.fillStyle='#15110f';ctx.strokeStyle=c.col;ctx.lineWidth=3;
     ctx.fillStyle='rgba(0,0,0,.34)';ctx.beginPath();ctx.ellipse(x,y0+29,19-hop*.15,6-hop*.06,0,0,6.283);ctx.fill();
-    if(pim){
+    if(!evo&&drawPose(x,y0)){/* 대표곡 연주 동작 */}
+    else if(pim){
       const mv=G.mode==='play'&&G.t-G.mvT<.06,q=G.hz==null?1:(G.t-G.hz)/.28,k=q<1&&q>=0?(1-q)*(1-q):0,c0=Math.cos(G.ha||0),s0=Math.sin(G.ha||0);
       drawChar(pim,x-c0*11*k,y-4-s0*11*k,{ft:FEET.p[pid],ph:mv?G.wk:null,sc:66/Math.max(pim.width,pim.height),flip:G.face,rot:(mv?Math.sin(G.wk)*.05:0)-c0*.3*k,
         sx:(1+.2*k)*(evo?1+.12*Math.sin(eq*26)*evo:1),sy:(mv?1:1+.022*Math.sin((G.mode==='play'?G.t:G.ed||0)*3.2))*(1-.16*k),al:blink&&!k?.5:1,wh:evo,rd:k*1.2,sway:G.cid==='chopin'||G.cid==='liszt'?0:2});
