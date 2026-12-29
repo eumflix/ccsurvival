@@ -491,7 +491,7 @@ function mk(id){
   return {t:0,mode:'title',x:0,y:0,hp:100,maxhp:100,inv:0,hit:0,fx:1,fy:0,lvl:1,xp:0,kills:0,
     cid:id,power:0,got:[],lineage:[id],learned:[],enemies:[],shots:[],gems:[],fxs:[],sched:[],
     weapons:[{id,cd:.6,cnt:0}],allies:[],chests:[],ct:12,msg:null,boss:null,eb:[],trail:[],diff:DI,evoOpts:[],
-    orbA:0,spawnT:1,romT:null,winT:90,rcT:null,qT:null,dt:0,cq:null,contUsed:false,rct:0,eliteT:6,q:null,rt:0,et:0,pendEvo:false,flash:0,revived:false,pts:[],sps:[],dth:[],dns:[],stp:0,ev:null,bd:null,ug:0,uc:null,frz:0,wk:0,mvT:-9,face:false};
+    orbA:0,spawnT:1,romT:null,winT:90,rcT:null,dt:0,cq:null,contUsed:false,rct:0,eliteT:6,q:null,rt:0,et:0,pendEvo:false,flash:0,revived:false,pts:[],sps:[],dth:[],dns:[],stp:0,ev:null,bd:null,ug:0,uc:null,frz:0,wk:0,mvT:-9,face:false};
 }
 
 /* --- 공격 도우미 --- */
@@ -522,7 +522,7 @@ function hurtBy(e,d,col,kind,ang){HC=col;HK=kind||null;HDIR=ang==null?null:ang;h
 function hurt(e,d){
   if(e.dead)return;
   d*=eraRed();e.hp-=d;e.flash=.09;if(e.hp<=0)e.dead=true;dmgNum(e,d);hitFx(e,d);
-  if(e.dead){deathFx(e);G.kills++;if(e.boss!=null){bossDown(e.boss);return;}if(e.mid!=null){G.eb=G.eb.filter(b=>b.o!=='m'+e.mid);shake(13);stopFor(.1);G.msg={s:'중간보스 격파! '+MB_NM[e.mid],t:2.4};sfx('evo');G.fxs.push({k:'boom',x:e.x,y:e.y,R:130,t:0,d:.5,col:MB_COL[e.mid]});return;}if(!timedQuiz()&&!noQuiz())G.gems.push({x:e.x,y:e.y,v:e.xp});}
+  if(e.dead){deathFx(e);G.kills++;if(e.boss!=null){bossDown(e.boss);return;}if(e.mid!=null){G.eb=G.eb.filter(b=>b.o!=='m'+e.mid);shake(13);stopFor(.1);G.msg={s:'중간보스 격파! '+MB_NM[e.mid],t:2.4};sfx('evo');G.fxs.push({k:'boom',x:e.x,y:e.y,R:130,t:0,d:.5,col:MB_COL[e.mid]});return;}if(!noXp())G.gems.push({x:e.x,y:e.y,v:e.xp});}
 }
 function boomAt(x,y,R,d){
   const col=curW?C[curW.id].col:'#fff';
@@ -803,7 +803,7 @@ function openChest(){
     for(const e of G.enemies)if(!e.dead){const dx=e.x-G.x,dy=e.y-G.y,rr=R+e.r;if(dx*dx+dy*dy<rr*rr)hurt(e,150*pm());}
     toast('상자: 폭탄! 주변에 큰 피해');sfx('fire',G.cid);
   }else if(r<.95){
-    if(noQuiz()||timedQuiz()||(G.diff===3&&isFinal(G.cid)))heal('상자: 경험치 대신 HP +40');
+    if(noXp())heal('상자: 경험치 대신 HP +40');
     else{G.xp+=xpNeed(G.lvl);toast('상자: 경험치 획득! 레벨업 퀴즈로 이어져요');sfx('lvl');}
   }else{
     spawnHelper();toast('상자: 보조 음악가가 합류했어요');sfx('lvl');
@@ -816,7 +816,8 @@ function spawnAlly(type){
   const ang=rnd(0,6.283),d=rnd(40,110),hp=T.hp*(1+.1*G.power);
   G.allies.push({x:G.x+Math.cos(ang)*d,y:G.y+Math.sin(ang)*d,type,v:Math.random()*8|0,hp,mhp:hp,r:T.r,sp:T.sp,dmg:T.dmg*pm(),life:T.life,ac:0,dead:false});
 }
-const timedQuiz=()=>C[G.cid].era===4&&G.diff!==3;
+/* 경험치를 받지 않는 때: 바로크의 몬테베르디, 불가능 모드의 마지막 음악가, 피날레 보스전 */
+const noXp=()=>noQuiz()||(G.diff===3?isFinal(G.cid):inBoss());
 const isFinal=id=>!EVO[id];
 function addWeapon(id){if(!G.weapons.some(x=>x.id===id))G.weapons.push({id,cd:.5,cnt:0});}
 
@@ -936,7 +937,6 @@ function spawn(forceType){
 function startFinal(id){
   G.romT=G.t;G.winT=id==='monteverdi2'?180:120;G.eliteT=6;
   G.rcT=id==='monteverdi2'?G.t+30:null;
-  G.qT=timedQuiz()?G.t+30:null;
 }
 
 /* 보조 작곡가의 시점으로 잠시 바꿔 fn을 실행한다(위치·무기·잔상 등을 갈아 끼웠다가 되돌림) */
@@ -1049,7 +1049,7 @@ function step(dt){
 
   if(G.stp>0){G.stp-=dt;return;}
   G.t+=dt;
-  if(G.demo){G.hp=G.maxhp;G.xp=0;G.ct=1e9;G.inv=1;G.qT=null;G.rcT=null;G.winT=1e9;}
+  if(G.demo){G.hp=G.maxhp;G.xp=0;G.ct=1e9;G.inv=1;G.rcT=null;G.winT=1e9;}
   let mx=0,my=0;
   if(keys.arrowleft||keys.a)mx-=1;if(keys.arrowright||keys.d)mx+=1;
   if(keys.arrowup||keys.w)my-=1;if(keys.arrowdown||keys.s)my+=1;
@@ -1245,13 +1245,10 @@ function step(dt){
   }
   if(G.romT!=null&&G.t-G.romT>=G.winT){startEnding();return;}
   if(G.rcT!=null&&G.t>=G.rcT&&!inBoss()){openRC();return;}
-  if(timedQuiz()&&!inBoss()&&!G.demo){
-    if(G.qT==null)G.qT=G.t+30;
-    if(G.t>=G.qT){G.qT=G.t+30;G.lvl++;openQuiz();}
-  }else if(G.diff===3&&!G.demo&&!isFinal(G.cid)&&G.xp>=xpNeed(G.lvl)){
+  if(G.diff===3&&!G.demo&&!isFinal(G.cid)&&G.xp>=xpNeed(G.lvl)){
     G.xp-=xpNeed(G.lvl);G.lvl++;G.power++;glowFx('lv',G.x,G.y,'#ffe27a');G.hp=Math.min(G.maxhp,G.hp+20);sfx('lvl');
     G.evoOpts=EVO[G.cid];evoChoices(G.evoOpts);
-  }else if(!noQuiz()&&G.diff!==3&&G.xp>=xpNeed(G.lvl))levelUp();
+  }else if(!noXp()&&G.diff!==3&&G.xp>=xpNeed(G.lvl))levelUp();
 }
 
 /* --- 그리기 --- */
@@ -2729,7 +2726,7 @@ function pickEvo(id){
   addWeapon(id);
   G.fxs.push({k:'boom',x:G.x,y:G.y,R:200,t:0,d:.5,col:C[id].col});
   for(const e of G.enemies)if((e.x-G.x)**2+(e.y-G.y)**2<200*200)hurt(e,40);
-  G.qT=null;if(G.tut)tutGo(7);
+  if(G.tut)tutGo(7);
   if(isFinal(id))startFinal(id);
   G.mode='play';hide();
 }
@@ -2763,7 +2760,7 @@ function rcGo(){
   addWeapon(id);
   G.fxs.push({k:'boom',x:G.x,y:G.y,R:200,t:0,d:.5,col:C[id].col});
   for(const e of G.enemies)if((e.x-G.x)**2+(e.y-G.y)**2<200*200)hurt(e,40);
-  G.romT=null;G.rcT=null;G.winT=120;G.qT=null;
+  G.romT=null;G.rcT=null;G.winT=120;
   if(isFinal(id))startFinal(id);
   G.mode='play';hide();
 }
@@ -4599,11 +4596,11 @@ function hud(){
   setT('lv','Lv '+G.lvl);setT('kl',G.kills+'마리');setT('tm',fmt(G.t));
   setT('lin',G.lineage.map(id=>C[id].n).join(' → '));
   $('hpb').style.width=Math.max(0,G.hp/G.maxhp*100)+'%';
-  $('xpb').style.width=(noQuiz()||(G.diff===3&&isFinal(G.cid))?0:timedQuiz()?Math.max(0,Math.min(100,(1-((G.qT==null?G.t+30:G.qT)-G.t)/30)*100)):Math.min(100,G.xp/xpNeed(G.lvl)*100))+'%';
-  const sig=need?need+':'+G.got.length:'final'+timedQuiz()+G.cid;
+  $('xpb').style.width=(noXp()?0:Math.min(100,G.xp/xpNeed(G.lvl)*100))+'%';
+  const sig=need?need+':'+G.got.length:'final'+noXp()+G.cid;
   if(cache.sg!==sig){
     cache.sg=sig;
-    $('sg').innerHTML=need?'대표곡 '+Array.from({length:need},(_,i)=>`<span class="dot${i<G.got.length?' on':''}"></span>`).join(''):(timedQuiz()?'최종 단계 · 30초마다 퀴즈':G.cid==='monteverdi2'?'최종 단계 · 퀴즈 없음':'최종 단계');
+    $('sg').innerHTML=need?'대표곡 '+Array.from({length:need},(_,i)=>`<span class="dot${i<G.got.length?' on':''}"></span>`).join(''):(G.cid==='monteverdi2'?'최종 단계 · 퀴즈 없음':G.diff===3?'최종 단계':noXp()?'최종 단계 · 보스전':'최종 단계 · 경험치로 레벨업');
   }
   const wsig=(G.mode==='title'?'-':'')+G.weapons.map(x=>x.id).join();
   if(cache.wl!==wsig){
