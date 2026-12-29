@@ -298,7 +298,7 @@ const C={
  palestrina:{n:'팔레스트리나',era:1,yr:'약 1525~1594',em:'팔',col:'#a9c7ff',pool:'palestrina',
   tr:'4성부가 균형 있게 어우러지는 순수한 다성음악(폴리포니).',
   ab:'몸을 중심으로 십자(十) 모양의 곡선 날개 네 개가 바깥으로 뻗어 천천히 돌며, 닿는 적마다 피해를 준다.',
-  w:{t:'fan',cd:99,dmg:12}},
+  w:{t:'fan',cd:99,dmg:14.4}},
  monteverdi:{n:'몬테베르디',era:1,yr:'1567~1643',em:'몬',col:'#7fd0c0',pool:'monteverdi',
   tr:'가사의 감정을 따라가는 선율. 오페라가 태어나던 시기의 인물이다.',
   ab:'적을 끝까지 따라가는 유도 음표 셋을 쏜다.',
@@ -327,7 +327,7 @@ const C={
  mozart:{n:'모차르트',era:3,yr:'1756~1791',em:'모',col:'#d6e6f5',pool:'mozart',
   tr:'우아하고 가벼운 고전 양식. 빠르고 맑은 악구.',
   ab:'가볍고 빠른 음표를 쉬지 않고 연달아 쏜다.',
-  w:{t:'rapid',cd:.14,dmg:9}},
+  w:{t:'rapid',cd:.14,dmg:10.8}},
  beethoven:{n:'베토벤',era:3,yr:'1770~1827',em:'베',col:'#f08a7a',pool:'beethoven',
   tr:'짧은 동기를 끈질기게 발전시킨다. 〈운명〉의 ‘짧-짧-짧-긴’ 네 음.',
   ab:'세 번 짧게 쏘고 네 번째에 크고 강한 한 발을 쏜다. 아주 가까운 적은 직접 망치로 내리친다.',
@@ -339,7 +339,7 @@ const C={
  tchaikovsky:{n:'차이콥스키',era:4,yr:'1840~1893',em:'차',col:'#9ee0ff',pool:'tchaikovsky',
   tr:'발레 음악과 서정적인 선율.',
   ab:'발레의 회전처럼 소용돌이 모양으로 연속 발사한다.',
-  w:{t:'spiral',cd:.1,dmg:8}},
+  w:{t:'spiral',cd:.1,dmg:8.8}},
  chopin:{n:'쇼팽',era:4,yr:'1810~1849',em:'쇼',col:'#e9b3d6',pool:'chopin',
   tr:'피아노의 시인. 템포를 자유롭게 늘이고 줄이는 루바토.',
   ab:'나갔다가 되돌아오는 음표가 처음엔 둘, 10초마다 하나씩 늘어 최대 여섯. 루바토처럼 공격 간격이 0.1~1초 사이에서 제멋대로 바뀐다.',
@@ -611,7 +611,7 @@ function orbs(){
 const TRAIL_T=3.55;/* 잔상이 남는 시간(초). 이전(2.37초)의 1.5배 */
 const noQuiz=()=>G.cid==='monteverdi2';
 /* 말러가 불러내는 악기. type 0=작은 악기, 2=큰 악기 */
-const ALLY=[{hp:10,sp:95,r:9,dmg:4,life:4,cap:90},null,{hp:50,sp:62,r:22,dmg:10,life:8,cap:24},{hp:100,sp:90,r:15,dmg:7,life:1e9,cap:4}];
+const ALLY=[{hp:10,sp:95,r:9,dmg:4.8,life:4,cap:90},null,{hp:50,sp:62,r:22,dmg:12,life:8,cap:24},{hp:100,sp:90,r:15,dmg:7,life:1e9,cap:4}];
 const HF_OUT=150,HF_IN=50;/* 보조 작곡가: 이 반경을 넘으면 따라오기 시작해, 안쪽 반경까지 붙으면 멈춘다 */
 function spawnHelper(fid){
   const ids=Object.keys(C).filter(k=>k!=='monteverdi2'&&IMG.p[k]&&IMG.p[k].length),id=fid||(ids.length?ids:Object.keys(C))[Math.random()*(ids.length||Object.keys(C).length)|0];
@@ -980,7 +980,7 @@ function weaponStep(dt){
       if(wp.tl<=0){wp.tl=1;for(let i=0;i<3;i++)spawnAlly(0);}
       if(wp.tb<=0){wp.tb=2;for(let i=0;i<1;i++)spawnAlly(2);if(!G.hsw)sfx('fire',wp.id);}
       wp.tn=(wp.tn==null?2:wp.tn)-dt;
-      if(wp.tn<=0){wp.tn=5;curW=wp;const off=rnd(0,6.283);for(let i=0;i<10;i++)proj(off+i*Math.PI/5,380,{dmg:20*pm(),r:6,life:1.2,pierce:99,vs:1.2,fl:1});}
+      if(wp.tn<=0){wp.tn=5;curW=wp;const off=rnd(0,6.283);for(let i=0;i<10;i++)proj(off+i*Math.PI/5,380,{dmg:24*pm(),r:6,life:1.2,pierce:99,vs:1.2,fl:1});}
       continue;
     }
     if(wp.cd<=0){
