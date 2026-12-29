@@ -4,12 +4,13 @@
  *
  * [처음 한 번]
  *  1. 새 구글 시트 → 확장 프로그램 → Apps Script → 기본 코드를 지우고 이 코드 전체를 붙여 넣고 저장
- *  2. 위쪽 함수 목록에서 '처음설정'을 고르고 실행 → 권한 허용 → '랭킹' 탭이 생김
+ *  2. 위쪽 함수 목록에서 '처음설정'을 고르고 실행 → 권한 허용 → '랭킹'과 '금지어' 탭이 생김
  *  3. 배포 → 새 배포 → 유형 '웹 앱' → 실행: 나 / 액세스 권한: 모든 사용자 → 배포 → 웹 앱 URL 복사
  *
  * [관리]
  *  - 이상한 기록은 '숨김' 칸에 아무 글자나 적으면 순위에서 빠집니다(최대 1분 뒤 반영).
  *    줄을 지우면 같은 사람이 다시 올릴 수 있지만, 숨기면 다시 올려도 계속 숨겨집니다.
+ *  - 막고 싶은 단어는 '금지어' 탭 A열에 한 줄에 하나씩 적습니다. 이미 올라온 별명에 들어 있으면 그것도 순위에서 빠집니다.
  *  - 코드를 고친 뒤에는 배포 → 배포 관리 → 연필 → 버전 '새 버전' → 배포 (주소가 그대로 유지됨)
  */
 
@@ -26,10 +27,16 @@ var TOP = 20;          // 난이도별로 보여 줄 인원
 var MAX_ROWS = 5000;   // 장난으로 시트가 넘치는 것을 막는 한도
 var MIN_CLEAR = 130;   // 이보다 빠른 클리어는 게임 규칙상 불가능(마지막 단계만 120초)
 var MAX_TIME = 7200;
-var BAD = ['시발', '씨발', '병신', '새끼', '지랄', '섹스', '존나', '좆', '보지', '자지', '느금', 'fuck', 'shit', 'sex'];
+var BAD_TAB = '금지어';  // 이 탭의 A열에 단어를 적으면 바로 막힌다(최대 1분 뒤 반영)
+// 처음에 '금지어' 탭에 채워 넣는 기본 목록. 탭을 지워도 이 목록은 항상 적용된다
+var BAD = ['시발', '씨발', '씨빨', '시빨', '쉬발', '씨바', '병신', '븅신', '빙신', '새끼', '쉐끼', '지랄', '존나', '좆', '좃', '엿먹',
+  '섹스', '섹쓰', '야동', '보지', '자지', '느금', '니애미', '니애비', '엠창', '미친놈', '미친년', '개년', '썅', '쌍년', '쌍놈', '걸레', '창녀', '자살',
+  '일베', '한남충', '김치녀', '틀딱', '급식충', '선생', '관리자', '운영자',
+  'fuck', 'fuk', 'shit', 'sex', 'bitch', 'dick', 'porn', 'nigg', 'tlqkf', 'qudtls', 'whssk', 'admin'];
 
 function 처음설정() {
   var sh = sheet_();
+  badSheet_();
   SpreadsheetApp.getActiveSpreadsheet().setActiveSheet(sh);
 }
 
@@ -71,7 +78,8 @@ function doPost(e) {
       cache.remove('top');
     }
     // 내 순위(숨긴 기록이면 0)
-    var list = rows_(sh).filter(function (x) { return x.diff === r.diff && !x.hide; }).sort(order_), rank = 0;
+    var words = badWords_();
+    var list = rows_(sh).filter(function (x) { return x.diff === r.diff && !x.hide && !isBad_(x.name, words); }).sort(order_), rank = 0;
     for (var k = 0; k < list.length; k++) if (list[k].id === r.id) { rank = k + 1; break; }
     return json_({ ok: true, better: better, rank: rank, total: list.length, top: top_() });
   } catch (x) {
@@ -86,14 +94,43 @@ function check_(d) {
   var name = String(d.name || '').normalize('NFC').replace(/\s+/g, ' ').trim();
   if (!/^[가-힣A-Za-z0-9 ]{2,8}$/.test(name)) return { err: 'name' };
   if (/\d{4,}/.test(name.replace(/ /g, ''))) return { err: 'number' };  // 학번·전화번호로 보이는 숫자
-  var low = name.toLowerCase().replace(/[ 0-9]/g, '');
-  for (var i = 0; i < BAD.length; i++) if (low.indexOf(BAD[i]) >= 0) return { err: 'word' };
+  if (isBad_(name, badWords_())) return { err: 'word' };
 
   var diff = d.diff, t = Math.floor(Number(d.t)), comp = String(d.comp), won = d.won === true, id = String(d.id || '');
   if ([0, 1, 2, 3].indexOf(diff) < 0 || !Object.prototype.hasOwnProperty.call(ERA_OF, comp)) return { err: 'bad' };
   if (!(t >= 1 && t <= MAX_TIME) || (won && t < MIN_CLEAR)) return { err: 'bad' };
   if (!/^[a-z0-9]{12,40}$/.test(id)) return { err: 'bad' };
   return { name: name, diff: diff, comp: comp, era: ERA_OF[comp], won: won, t: t, id: id };
+}
+
+/** 띄어쓰기와 숫자를 끼워 넣거나(시1발) 글자를 늘려 써도(fuuuck) 찾아낸다 */
+function squash_(w) { return String(w).normalize('NFC').toLowerCase().replace(/[^가-힣a-z]/g, ''); }
+function isBad_(name, words) {
+  var a = squash_(name), b = a.replace(/(.)\1+/g, '$1');
+  return words.some(function (w) { return a.indexOf(w) >= 0 || b.indexOf(w) >= 0; });
+}
+
+/** 기본 목록 + '금지어' 탭. 한 글자짜리는 멀쩡한 별명까지 막으므로 무시한다(기본 목록은 예외) */
+function badWords_() {
+  var cache = CacheService.getScriptCache(), c = cache.get('bad');
+  if (c) return JSON.parse(c);
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(BAD_TAB), list = BAD.map(squash_);
+  if (sh && sh.getLastRow() > 1) {
+    sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues().forEach(function (v) {
+      var w = squash_(v[0]);
+      if (w.length >= 2 && list.indexOf(w) < 0) list.push(w);
+    });
+  }
+  cache.put('bad', JSON.stringify(list), 60);
+  return list;
+}
+
+function badSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss.getSheetByName(BAD_TAB)) return;
+  var sh = ss.insertSheet(BAD_TAB), rows = [['막을 단어 (한 줄에 하나, 두 글자 이상)']].concat(BAD.map(function (w) { return [w]; }));
+  sh.getRange(1, 1, rows.length, 1).setValues(rows);
+  sh.setFrozenRows(1);
 }
 
 /** 클리어 먼저 → 클리어끼리는 빠른 순 → 나머지는 시대가 높은 순, 오래 버틴 순 */
@@ -107,7 +144,8 @@ function order_(a, b) {
 function top_() {
   var cache = CacheService.getScriptCache(), c = cache.get('top');
   if (c) return JSON.parse(c);
-  var rows = rows_(sheet_()), out = {};
+  var words = badWords_(), out = {};
+  var rows = rows_(sheet_()).filter(function (x) { return !isBad_(x.name, words); });
   for (var d = 0; d < 4; d++) {
     out[d] = rows.filter(function (x) { return x.diff === d && !x.hide; }).sort(order_).slice(0, TOP)
       .map(function (x) { return { name: x.name, comp: x.comp, era: x.era, won: x.won, t: x.t }; });
