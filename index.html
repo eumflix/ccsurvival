@@ -458,11 +458,11 @@ const ETYPE=[
   {hp:280,sp:38,r:28,dmg:22,xp:14,col:'#8f3a3a',n:12,elite:true},
   {hp:1000,sp:70,r:30,dmg:20,xp:40,col:'#e06070',n:12,elite:true}
 ];
-/* 난이도: 쉬움이 기준. sp=등장 속도 배수, hp=체력 배수, dm=접촉 피해 배수, cap=동시에 존재할 수 있는 적 수 */
+/* 난이도: sp=등장 속도 배수, hp=체력 배수, dm=접촉 피해 배수, cap=동시에 존재할 수 있는 적 수 */
 const DIFFS=[
-  {n:'쉬움',sp:1,hp:1,dm:1,cap:230,d:'기본 난이도예요.'},
-  {n:'보통',sp:2,hp:1.3,dm:1.2,cap:420,d:'적이 약 2배로 몰려와요.'},
-  {n:'어려움',sp:3,hp:1.6,dm:1.5,cap:560,d:'적이 약 3배, 더 단단하고 아파요.'},
+  {n:'쉬움',sp:1.7,hp:.8,dm:.75,cap:360,d:'약한 적이 우르르 몰려와 시원하게 터져요.'},
+  {n:'보통',sp:2,hp:1.3,dm:1.2,cap:420,d:'적이 더 많고 단단해져요.'},
+  {n:'어려움',sp:3,hp:1.6,dm:1.5,cap:560,d:'적이 훨씬 많고, 더 단단하고 아파요.'},
   {n:'불가능',sp:3.5,xs:2.5,hp:2,dm:1.8,cap:640,d:'시대 순서대로 모든 작곡가를 거쳐야 하고(순서는 판마다 무작위), 보스가 쉴 새 없이 몰려와요.'}
 ];
 let DI=0;
@@ -487,7 +487,8 @@ const xpNeed=l=>G.tut?5:(8+3*l)*(G.diff===3&&impK()===0?2:(dif().xs||dif().sp))*
 const pm=()=>(1+.1*G.power)*(1+.05*(G.atkB||0))*(G.hown?[.2,.4,.6,.8,1][C[G.cid].era]:1);/* 보조 작곡가는 플레이어가 도달한 시대에 따라 강해진다 */
 const dfm=()=>1/(1+.05*(G.defB||0));
 const NOPJ=['hand','fan','ring','shadow','orbit','zone','summon'];
-const eraRed=()=>G.diff<3&&!G.demo?1-[.02,.04,.06][G.diff]*C[G.cid].era:1;/* 시대당 몹이 받는 피해 감소 */
+const eraRed=()=>G.diff<3&&!G.demo?1-[.02,.04,.06][G.diff]*C[G.cid].era-(C[G.cid].era===4?.1:0):1;/* 시대당 몹이 받는 피해 감소. 낭만에서는 10% 더 단단해진다 */
+const eraSp=()=>G.diff<3&&C[G.cid].era>=3?1.2:1;/* 고전부터 적이 20% 더 자주 나온다 */
 const cdm=()=>Math.max(.25,Math.max(.45,Math.pow(.96,G.power))/(1+.05*(G.asB||0)));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -1079,7 +1080,7 @@ function step(dt){
   }else if(G.tut){tutStep(dt);
   }else if(G.spawnT<=0){
     const D=dif();
-    G.spawnT=Math.max(.07,Math.max(.26,1-G.t*.0035)/(D.sp*(fin()?1.5:1)*(G.diff===3?1+Math.max(0,1-G.t/240)*1.2:1)*(G.diff<3&&G.t<120?1+[.3,.35,.6][G.diff]*(1-G.t/120):1)));/* 120초 전 초반 가속: 쉬움 +30%·보통 +35%·어려움 +60%에서 120초에 0으로 줄어든다 */
+    G.spawnT=Math.max(.07,Math.max(.26,1-G.t*.0035)/(D.sp*eraSp()*(fin()?1.5:1)*(G.diff===3?1+Math.max(0,1-G.t/240)*1.2:1)*(G.diff<3&&G.t<120?1+[.3,.35,.6][G.diff]*(1-G.t/120):1)));/* 120초 전 초반 가속: 쉬움 +30%·보통 +35%·어려움 +60%에서 120초에 0으로 줄어든다 */
     const n=G.t>150?2:1;
     for(let i=0;i<n&&G.enemies.length<D.cap;i++)spawn();
   }
