@@ -298,7 +298,7 @@ const C={
  monteverdi2:{n:'바로크의 몬테베르디',era:2,yr:'1567~1643',em:'몬',col:'#46e0c8',pool:'monteverdi',
   tr:'르네상스에서 바로크로 넘어가던 시기를 산 음악가. 옛 양식(제1 작법)과 새 양식(제2 작법)을 모두 썼다.',
   ab:'유도 음표 다섯 개가 적 셋을 뚫고 지나간다.',
-  evoNote:'몬테베르디는 르네상스에서 바로크로 넘어가던 시기를 산 음악가입니다. 옛 양식(제1 작법)과 새 양식(제2 작법)을 모두 썼기 때문에 두 시대를 잇는 ‘바로크의 몬테베르디’로도 진화할 수 있습니다.<br><br>다만 이후의 진화는 없어요. 그의 음악은 18세기 중반 이후 바로크 양식이 쇠퇴하면서 대중과 음악가들의 기억에서 거의 잊혔고, 고전 시대 작곡가들은 그의 이름이나 악보를 거의 접할 수 없었습니다. 음악사에 다시 불려 나온 것은 19세기 말~20세기 초 음악학자들에 의해서였고, 본격적으로 연주된 것은 20세기 중후반 고음악 운동 이후입니다.',
+  evoNote:'몬테베르디는 르네상스에서 바로크로 넘어가던 시기를 산 음악가입니다. 옛 양식(제1 작법)과 새 양식(제2 작법)을 모두 썼기 때문에 두 시대를 잇는 ‘바로크의 몬테베르디’로도 진화할 수 있습니다.<br><br>다만 다음 시대로 이어지는 진화는 없고, 30초마다 랜덤 작곡가로 바뀔 기회가 찾아와요. 그의 음악은 18세기 중반 이후 바로크 양식이 쇠퇴하면서 대중과 음악가들의 기억에서 거의 잊혔고, 고전 시대 작곡가들은 그의 이름이나 악보를 거의 접할 수 없었습니다. 음악사에 다시 불려 나온 것은 19세기 말~20세기 초 음악학자들에 의해서였고, 본격적으로 연주된 것은 20세기 중후반 고음악 운동 이후입니다.',
   w:{t:'homing',cd:.75,dmg:19,n:5,p:3}},
  haydn:{n:'하이든',era:3,yr:'1732~1809',em:'하',col:'#bfe3d0',pool:'haydn',
   tr:'교향곡과 현악 사중주의 틀을 다진 인물. 유머가 넘친다. 〈놀람〉 교향곡.',
@@ -2507,7 +2507,7 @@ function evoCard(id,i){
   const c=C[id];
   return `<button class="card" data-e="${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[c.era].tx};padding-left:30px">${ERA[c.era].n}</span>
     <b style="padding-left:30px">${c.n}</b><small>${c.yr}</small>
-    <p><span>공격</span> <b>${c.an}</b> · ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>${id==='monteverdi2'?'<p><b style="color:var(--gold)">이후 진화 없음 · 여기서 180초를 버티면 클리어</b></p>':''}<p><span>시대 특징</span> ${c.tr}</p></button>`;
+    <p><span>공격</span> <b>${c.an}</b> · ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>${id==='monteverdi2'?'<p><b style="color:var(--gold)">30초마다 랜덤 작곡가로 바꿀 기회 · 그대로 180초를 버티면 클리어</b></p>':''}<p><span>시대 특징</span> ${c.tr}</p></button>`;
 }
 function openEvo(){
   G.evoList=evoPick(G.cid);
@@ -2537,6 +2537,7 @@ function evoChoices(list0){
     <h2>${c.n}의 대표곡을 모두 모았어요</h2>
     <p class="lead">이어질 음악가를 하나 고르세요.</p>
     <div class="cards two">${list.map(evoCard).join('')}</div>
+    ${list.filter(k=>C[k].evoNote).map(k=>`<p class="small" style="margin:12px 0 0;line-height:1.6">${C[k].evoNote}</p>`).join('')}
   </div>`);
   lockPanel(4);
 }
