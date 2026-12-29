@@ -17,3 +17,6 @@
 | mahler.jpg | [Moritz Nähr, 1907](https://commons.wikimedia.org/wiki/File:Photo_of_Gustav_Mahler_by_Moritz_Nähr_01.jpg) | 퍼블릭 도메인 |
 | wagner.jpg | [Franz Hanfstaengl, 1871](https://commons.wikimedia.org/wiki/File:RichardWagner.jpg) | 퍼블릭 도메인 |
 | handel.jpg | [Balthasar Denner로 전함, 1726~1728년경](https://commons.wikimedia.org/wiki/File:George_Frideric_Handel_by_Balthasar_Denner.jpg) | 퍼블릭 도메인 |
+| monteverdi.jpg | [작자 미상, 1640년경(스트로치의 초상화를 따라 그림)](https://commons.wikimedia.org/wiki/File:Claudio_Monteverdi.jpg) | 퍼블릭 도메인 |
+| beethoven.jpg | [Joseph Karl Stieler, 1820](https://commons.wikimedia.org/wiki/File:Beethoven.jpg) | 퍼블릭 도메인 |
+| verdi.jpg | [Ferdinand Mulnier, 1872년경](https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi_by_Ferdinand_Mulnier_BW.jpg) | 퍼블릭 도메인 |
