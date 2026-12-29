@@ -1480,6 +1480,7 @@ function band(name,sub,col,im){
 function drawBand(){
   const E=G.ev,b=G.bd;if(G.mode!=='play')return;
   if(E&&E.era!=null){const q=(G.t-E.t-.35)/1.9;if(q>=0&&q<1)bandAt(q,ERA[E.era].n+' 시대','새로운 음악의 시대',ERA[E.era].tx,null,H*.17);}
+  if(b&&b.pt){drawCut(b);return;}
   if(b){const q=(G.t-b.t)/1.9;if(q>=0&&q<1){
     if(!FXO.low){ctx.fillStyle='rgba(8,4,14,'+(.34*Math.sin(Math.PI*q))+')';ctx.fillRect(0,0,W,H);}
     bandAt(q,b.n>1?b.name+' 외 '+(b.n-1)+'명':b.name,b.sub,b.col,getImg(b.im),H*(E&&G.t-E.t<2.5?.36:.2));}}
@@ -1563,7 +1564,7 @@ const ULT={
 function ultStart(){
   if(G.mode!=='play'||G.tut||G.uc||G.ug<1)return;
   G.ug=0;G.uc={t:G.t,id:G.cid};G.frz=Math.max(G.frz||0,G.t+ULT_T+.15);G.inv=Math.max(G.inv,ULT_T+.3);
-  if(!G.demo)G.bd={t:G.t,name:ULT[G.cid].n,sub:C[G.cid].n,col:C[G.cid].col,im:IMG.p[G.cid],n:1};
+  if(!G.demo)G.bd={t:G.t,name:ULT[G.cid].n,sub:C[G.cid].n,col:C[G.cid].col,im:IMG.p[G.cid],n:1,pt:portrait(G.cid)};
   /* 배경음악이 이 곡으로 바뀌고, 곡이 끝나면(약 10초) 원래 음악으로 돌아간다. 그동안 공격음은 쉰다. 도감 시연에서는 한 번만 */
   if(!G.demo||!G.ud1){G.ud1=true;if(playSong(ULT[G.cid].n)>0){AU.ult=true;if(AU.cur)AU.cur.volume=.6;}}
   tone(110,880,ULT_T,'triangle',.03);
@@ -1572,7 +1573,7 @@ function ultStep(dt){
   if(G.tut)return;
   G.uk=Math.min(6,(G.uk||0)+(G.kills-(G.ukn??G.kills)));G.ukn=G.kills;
   const k=Math.min(G.uk,ULT_KMAX/ULT_KILL*dt);G.uk-=k;
-  if(!G.uc&&G.ug<1){if(G.ug>.4&&!AU.mute)warmSong(ULT[G.cid].n);G.ug=Math.min(1,G.ug+(G.demo?dt/5:dt/ULT_SEC+k*ULT_KILL));if(G.ug>=1&&!G.demo)sfx('lvl');}
+  if(!G.uc&&G.ug<1){if(G.ug>.4){portrait(G.cid);if(!AU.mute)warmSong(ULT[G.cid].n);}G.ug=Math.min(1,G.ug+(G.demo?dt/5:dt/ULT_SEC+k*ULT_KILL));if(G.ug>=1&&!G.demo)sfx('lvl');}
   if(G.demo&&!G.hdemo&&G.ug>=1)ultStart();
   if(G.uc&&G.t-G.uc.t>=ULT_T){
     const id=G.uc.id;G.uc=null;G.eb=[];shake(12);G.fxs.push({k:'holy',t:0,d:.4,ox:G.x,oy:G.y});shards(G.x,G.y,26,C[id].col,320,null,0,5,.7);
@@ -1587,6 +1588,39 @@ function drawCharge(x,y){
   const n=FXO.low?10:26;ctx.lineCap='round';
   for(let i=0;i<n;i++){const p=(q*1.7+i*.6180339)%1,a=i*2.39996+q*1.5,d=(1-p)*170+16,l=10+26*p;ctx.globalAlpha=Math.min(1,p*1.6)*.9;ctx.strokeStyle=i%3?col:'#fff';ctx.lineWidth=1.5+2*p;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*d,y+Math.sin(a)*d);ctx.lineTo(x+Math.cos(a)*(d+l),y+Math.sin(a)*(d+l));ctx.stroke();}
   ctx.globalAlpha=q;ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,110*(1-q)+20,0,6.283);ctx.stroke();
+  ctx.restore();
+}
+/* 초상화 컷인: 기를 모으는 동안 비스듬한 판에 실제 초상화와 곡명이 지나간다. 그림은 img/portraits/ 에서 필요할 때만 받고, 못 받으면 기존 띠를 쓴다 */
+const HASPORT={bach:1},PORT={},CUT_T=1.75;/* 초상화를 넣은 작곡가는 HASPORT에 적는다 */
+function portrait(id){
+  if(id==='monteverdi2')id='monteverdi';if(!HASPORT[id])return null;let p=PORT[id];
+  if(!p){p=PORT[id]=new Image();p.onerror=()=>{delete PORT[id];};p.src='img/portraits/'+id+'.jpg';}
+  return p.complete&&p.naturalWidth?p:null;
+}
+function drawCut(b){
+  const t=G.t-b.t,im=b.pt;if(t<0||t>=CUT_T)return;
+  const low=FXO.low,e=1-Math.pow(1-Math.min(1,t/.2),3),o=Math.max(0,(t-CUT_T+.25)/.25),h=Math.min(H*.36,W*.52,250),y=H*.06,sk=h*.22;
+  const pw=h*1.08,mv=low?0:(1-e)*W*.9+o*o*W,dr=low?0:t*10,ph=1.12*pw;
+  ctx.save();ctx.globalAlpha=low?Math.min(e,1-o):1-o*.6;
+  /* 어두운 판 */
+  const px=-mv,path=(x0,x1)=>{ctx.beginPath();ctx.moveTo(x0+sk,y);ctx.lineTo(x1+sk,y);ctx.lineTo(x1-sk,y+h);ctx.lineTo(x0-sk,y+h);ctx.closePath();};
+  ctx.save();path(px-sk*2,px+W+sk*2);ctx.clip();ctx.fillStyle='rgba(12,6,16,.86)';ctx.fillRect(0,y,W,h);
+  const g=ctx.createLinearGradient(px+pw*.5,0,px+W,0);g.addColorStop(0,b.col+'88');g.addColorStop(1,b.col+'00');ctx.fillStyle=g;ctx.fillRect(px,y,W,h);
+  if(!low){ctx.strokeStyle='rgba(255,255,255,.13)';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<14;i++){const ly=y+(i*.618%1)*h,lx=(i*197+t*1500)%(W+260)-200;ctx.moveTo(lx,ly);ctx.lineTo(lx+90+i%4*40,ly);}ctx.stroke();}
+  ctx.restore();
+  /* 초상화 */
+  const x0=px+sk+W*.02;ctx.save();path(x0,x0+pw);ctx.clip();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  const iw=(pw+sk*2)*1.06,ih=iw*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,x0-sk-iw*.03+dr-8,y-(ih-h)*.42,iw,ih);
+  const v=ctx.createLinearGradient(0,y+h*.6,0,y+h);v.addColorStop(0,'rgba(10,4,14,0)');v.addColorStop(1,'rgba(10,4,14,.5)');ctx.fillStyle=v;ctx.fillRect(x0-sk,y,pw+sk*2,h);
+  if(t<.32&&!low){ctx.fillStyle='rgba(255,255,255,'+(.75*(1-t/.32))+')';ctx.fillRect(x0-sk,y,pw+sk*2,h);}
+  ctx.restore();path(x0,x0+pw);ctx.lineJoin='miter';ctx.strokeStyle='#fff8e6';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=b.col;ctx.lineWidth=2.5;ctx.stroke();
+  ctx.fillStyle=b.col;ctx.fillRect(mv,y-1,W,3);ctx.fillRect(-mv,y+h-2,W,3);
+  /* 곡명: 남는 폭에 맞춰 최대 세 줄 */
+  const tx=x0+pw+12+sk*.45+mv*2,mw=W-(x0+mv)-pw-18-sk*.45,F=z=>'900 '+z+'px "Gowun Batang",serif';let fs=Math.min(36,W*.075),ln;
+  for(;;fs-=1.5){ctx.font=F(fs);ln=[''];for(const w of b.name.split(' ')){const c=ln[ln.length-1],n=c?c+' '+w:w;if(c&&ctx.measureText(n).width>mw)ln.push(w);else ln[ln.length-1]=n;}if(fs<12||(ln.length<=3&&ln.every(l=>ctx.measureText(l).width<=mw)))break;}
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle='#120810';const lh=fs*1.25,ty=y+h*.54-(ln.length-1)*lh/2+6;
+  ctx.font='700 14px sans-serif';ctx.lineWidth=4;ctx.strokeText(b.sub,tx,ty-fs*.62-14);ctx.fillStyle='#f4e8d8';ctx.fillText(b.sub,tx,ty-fs*.62-14);
+  ctx.font=F(fs);ctx.lineWidth=6;ln.forEach((l,i)=>{ctx.strokeText(l,tx,ty+i*lh);ctx.fillStyle='#fff3cf';ctx.fillText(l,tx,ty+i*lh);});
   ctx.restore();
 }
 function ultHud(){
