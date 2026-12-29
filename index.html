@@ -494,7 +494,7 @@ const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.sli
 const bgCur={bg:hex(ERA[0].bg),ln:hex(ERA[0].ln)};
 const XPK=4;
 const impK=()=>G.diff===3?G.lineage.length-1:0;
-const xpNeed=l=>G.tut?5:(8+3*l)*(G.diff===3&&impK()===0?2:(dif().xs||dif().sp))*(G.diff===3?1.5**Math.min(7,impK()):1)*Math.min(XPK,1.5+.5*l);
+const xpNeed=l=>G.tut?(G.tut.s===7?1e9:3):(8+3*l)*(G.diff===3&&impK()===0?2:(dif().xs||dif().sp))*(G.diff===3?1.5**Math.min(7,impK()):1)*Math.min(XPK,1.5+.5*l);
 const pm=()=>(1+.1*G.power)*(1+.05*(G.atkB||0))*(G.hown?[.2,.4,.6,.8,1][C[G.cid].era]:1);/* 보조 작곡가는 플레이어가 도달한 시대에 따라 강해진다 */
 const dfm=()=>1/(1+.05*(G.defB||0));
 const NOPJ=['hand','fan','ring','shadow','orbit','zone','summon'];
@@ -802,8 +802,7 @@ function drawBoss(camX,camY){
 }
 function toast(s){G.msg={s,t:2.6};}
 function openChest(){
-  if(G.tut)tutGo(8);
-  const r=G.tut?.3:Math.random(),heal=m=>{G.hp=Math.min(G.maxhp,G.hp+40);toast(m);sfx('ok');};
+  const r=Math.random(),heal=m=>{G.hp=Math.min(G.maxhp,G.hp+40);toast(m);sfx('ok');};
   if(r<.18)heal('상자: HP 포션! 체력 +40');
   else if(r<.24){if(noXp())heal('상자: 자석 대신 HP +40');else{G.magB=(G.magB||0)+1;toast('상자: 자석! 경험치 수집 범위 +20% (누적 +'+G.magB*20+'%)');sfx('ok');}}
   else if(r<.25){openNuke();}
@@ -1579,15 +1578,15 @@ const ULT={
  brahms:{n:'자장가 (Op.49-4)',d:'모든 적이 3초 동안 잠들고, 묵직한 화음이 두 번 울려 퍼진다',f:id=>{G.frz=G.t+3;for(let k=0;k<2;k++)uAt(id,.3+k*1.4,()=>uNova(420,ud()*1.1));}}
 };
 function ultStart(){
-  if(G.mode!=='play'||G.tut||G.evc||G.uc||G.ug<1)return;
+  if(G.mode!=='play'||G.tut&&G.tut.s!==7||G.evc||G.uc||G.ug<1)return;
   G.ug=0;G.uc={t:G.t,id:G.cid};G.up={t:G.t,id:G.cid};G.frz=Math.max(G.frz||0,G.t+ULT_T+.15);G.inv=Math.max(G.inv,ULT_T+.3);
   if(!G.demo)G.bd={t:G.t,name:ULT[G.cid].n,sub:C[G.cid].n,col:C[G.cid].col,im:IMG.p[G.cid],n:1,pt:portrait(G.cid)};
-  /* 배경음악이 이 곡으로 바뀌고, 곡이 끝나면(약 10초) 원래 음악으로 돌아간다. 그동안 공격음은 쉰다. 도감 시연에서는 한 번만 */
-  if(!G.demo||!G.ud1){G.ud1=true;if(playSong(ULT[G.cid].n)>0){AU.ult=true;if(AU.cur)AU.cur.volume=.6;}}
+  /* 배경음악이 이 곡으로 바뀌고, 곡이 끝나면(약 10초) 원래 음악으로 돌아간다. 공격음도 함께 들린다. 도감 시연에서는 한 번만 */
+  if(!G.demo||!G.ud1){G.ud1=true;if(playSong(ULT[G.cid].n)>0){AU.ult=true;if(AU.cur)AU.cur.volume=.45;}}
   tone(110,880,ULT_T,'triangle',.03);
 }
 function ultStep(dt){
-  if(G.tut)return;
+  if(G.tut&&G.tut.s!==7)return;
   G.uk=Math.min(6,(G.uk||0)+(G.kills-(G.ukn??G.kills)));G.ukn=G.kills;
   const k=Math.min(G.uk,ULT_KMAX/ULT_KILL*dt);G.uk-=k;
   if(!G.uc&&G.ug<1){if(G.ug>.4){portrait(G.cid);if(!AU.mute)warmSong(ULT[G.cid].n);}G.ug=Math.min(1,G.ug+(G.demo?dt/5:dt/ULT_SEC+k*ULT_KILL));if(G.ug>=1&&!G.demo)sfx('lvl');}
@@ -1747,7 +1746,7 @@ function drawCut(b){
   ctx.restore();
 }
 function ultHud(){
-  const b=$('ult'),on=G.mode==='play'&&!G.demo&&!G.tut;if(b.hidden===on)b.hidden=!on;if(!on)return;
+  const b=$('ult'),on=G.mode==='play'&&!G.demo&&!(G.tut&&G.tut.s!==7);if(b.hidden===on)b.hidden=!on;if(!on)return;
   const p=G.uc?0:Math.floor(G.ug*100),sg=p+G.cid+FXO.low;if(cache.ug!==sg){cache.ug=sg;const nm=ULT[G.cid].n,rd=p>=100;b.style.setProperty('--p',p+'%');b.classList.toggle('low',!!FXO.low);if(cache.uf!==G.cid){cache.uf=G.cid;b.style.setProperty('--c',C[G.cid].col);const f=PORTD[G.cid==='monteverdi2'?'monteverdi':G.cid];$('ultf').style.backgroundImage=f?'url('+f+')':'none';}b.classList.toggle('rdy',rd);b.classList.toggle('lng',nm.length>11);b.setAttribute('aria-label',nm+' '+(rd?'연주하기':p+'%'));$('ultt').textContent=nm;$('ults').textContent=rd?'연주!':p+'%';}
 }
 /* 플레이어가 맞았을 때: 맞은 방향을 기억해 움찔하고 화면 가장자리를 붉힌다 */
@@ -2322,15 +2321,15 @@ function sfx(n,arg,mot){
   if(!AU.ctx||AU.mute)return;
   const now=performance.now();
   if(n==='fire'){
-    if(AU.ult)return;/* 대표곡이 흐르는 동안 */
-    if(arg==='brahms'&&mot!=null){lullNote(mot%2);return;}
-    if(arg==='beethoven'&&mot!=null){fateNote(mot);return;}/* 네 음이 빠지지 않게 간격 제한을 받지 않는다 */
+    /* 대표곡이 흐르는 동안에는 가락 대신 짧은 타격음을 써서 곡과 부딪히지 않게 한다 */
+    if(arg==='brahms'&&mot!=null&&!AU.ult){lullNote(mot%2);return;}
+    if(arg==='beethoven'&&mot!=null&&!AU.ult){fateNote(mot);return;}/* 네 음이 빠지지 않게 간격 제한을 받지 않는다 */
     const w=C[arg].w,d=SFXW[w.t];if(!d)return;
     if(now-AU.t<45||now-(AU.lf[arg]||0)<(arg==='liszt'?280:110))return;
     AU.t=now;AU.lf[arg]=now;
     if(arg==='liszt'){for(let i=0;i<6;i++){const f=900+Math.random()*2800;tone(f,f*(.5+Math.random()),.04,'sawtooth',.045,i*.02);}tone(120,60,.12,'square',.04);return;}
     if(arg==='mahler'){tone(392,392,.1,'sawtooth',.05);tone(392.8,392.8,.1,'square',.025);tone(523,528,.28,'sawtooth',.06,.1);tone(523.8,529,.28,'square',.03,.1);tone(1046,1056,.2,'sine',.015,.1);return;}
-    if(arg==='brahms'){[130.8,164.8,196,261.6].forEach((f,i)=>{tone(f,f*.99,.42,'triangle',.07,i*.012);tone(f*2,f*2,.3,'sine',.03,i*.012);});return;}
+    if(arg==='brahms'&&!AU.ult){[130.8,164.8,196,261.6].forEach((f,i)=>{tone(f,f*.99,.42,'triangle',.07,i*.012);tone(f*2,f*2,.3,'sine',.03,i*.012);});return;}
     const k=1+(Object.keys(C).indexOf(arg)%7)*.03;
     tone(d[1]*k,d[2]*k,d[3],d[0],d[4]);
   }else if(n==='hurt'){tone(160,50,.14,'square',.09);}
@@ -2507,6 +2506,7 @@ function playMel(title){
 const modal=$('modal');
 let LKT=0,LKI=0;const locked=()=>performance.now()<LKT;
 function lockPanel(sec,auto){
+  if(G.tut)sec=.6;/* 튜토리얼은 바로 넘길 수 있게 */
   /* 안내창은 처음 몇 초 동안 넘길 수 없다 */
   LKT=performance.now()+sec*1000;clearInterval(LKI);modal.classList.add('lk');
   const pn=modal.querySelector('.panel'),bt=auto?null:modal.querySelector('.btn'),ob=bt?bt.textContent:'';let nt=null;
@@ -2554,7 +2554,7 @@ function titleScreen(){
     <p class="small" style="margin:-6px 0 14px">${DIFFS[DI].d}</p>
     <button class="btn go" data-a="begin" style="display:block;width:100%;margin:6px 0 14px;padding:16px 18px;font-size:22px;font-family:var(--f-display);letter-spacing:.2em">시작하기</button>
     <p class="small">이동: 방향키·WASD, 터치는 화면을 끌어서 이동. 퀴즈는 1·2·3 키로도 고를 수 있어요.${b?`<br>최고 기록(${DIFFS[DI].n}): ${b.won?'최단 클리어 · ':''}${b.era} 시대 ${b.n} · ${fmt(b.t)}`:''}</p>
-    <button class="btn ghost" data-a="tut" style="display:block;width:100%;margin:14px 0 0">🎓 튜토리얼 · 직접 해보며 배우기</button>
+    <button class="btn ghost" data-a="tut" style="display:block;width:100%;margin:14px 0 0">🎓 튜토리얼 · 30초 연습</button>
     <div class="row" style="display:flex;gap:8px;margin:8px 0 0"><button class="btn ghost" data-a="dex" style="flex:1;margin:0;white-space:nowrap;padding-left:6px;padding-right:6px">📖 도감/공격모션 보기</button><button class="btn ghost" data-a="qr" style="flex:none;margin:0">QR 코드</button></div>
     <button class="btn ghost" data-a="fb" style="display:block;width:100%;margin:8px 0 0">개발자에게 보내기</button>
     ${fxoBtns()}
@@ -2629,64 +2629,59 @@ function pauseGame(){
 }
 function resumeGame(){if(G.mode!=='pause')return;G.mode='play';hide();}
 function startGame(id){
+  if(SONGPLAY||MELPLAY)stopSong();
   auInit();
   setEvo(DI===3);if(DI===3)id=IMPSEQ[0];G=mk(id);G.diff=DI;G.mode='play';hide();
   bgCur.bg=hex(ERA[0].bg);bgCur.ln=hex(ERA[0].ln);
 }
 
-/* --- 튜토리얼: 실제 게임을 약한 적·자막과 함께 한 단계씩 해 본다 --- */
+/* --- 튜토리얼: 이동 → 레벨업 → 진화 → 대표곡 연주, 네 단계를 빠르게 해 본다 --- */
 function startTut(){
   auInit();setEvo(false);G=mk('gregorio');G.diff=0;G.mode='play';G.ct=1e9;
-  G.tut={s:0,t:0,px:0,py:0,d:0,k0:0,sp:0,ch:false};hide();
+  G.tut={s:1,t:0,px:G.x,py:G.y,d:0,sp:0,u:0};hide();
   bgCur.bg=hex(ERA[0].bg);bgCur.ln=hex(ERA[0].ln);
 }
 function tutGo(s){
   const T=G.tut;if(!T)return;T.s=s;T.t=0;
-  if(s===1){T.px=G.x;T.py=G.y;T.d=0;}
-  if(s===2)T.k0=G.kills;
+  if(s===7){G.ug=1;T.sp=0;}
 }
 function tutFeed(max){
   const T=G.tut,live=G.enemies.filter(e=>!e.dead).length;
   if(live<max&&(T.sp-=1/60)<=0){
-    T.sp=.9;spawn(0);const e=G.enemies[G.enemies.length-1];
+    T.sp=.45;spawn(0);const e=G.enemies[G.enemies.length-1];
+    const dx=e.x-G.x,dy=e.y-G.y,d=Math.hypot(dx,dy)||1;if(d>230){e.x=G.x+dx/d*230;e.y=G.y+dy/d*230;}/* 기다리지 않게 가까이서 나온다 */
     e.hp=e.mhp=10;e.dmg=2;e.sp=Math.min(e.sp,46);
   }
 }
 function tutStep(dt){
   const T=G.tut;T.t+=dt;G.hp=G.maxhp;
-  if(T.s===0){if(T.t>3.6)tutGo(1);}
-  else if(T.s===1){
+  if(T.s===1){
     T.d+=Math.hypot(G.x-T.px,G.y-T.py);T.px=G.x;T.py=G.y;
-    if(T.d>=260)tutGo(2);
+    if(T.d>=110)tutGo(2);
   }
-  else if(T.s===2){tutFeed(3);if(G.kills-T.k0>=3)tutGo(3);}
-  else if(T.s===3){tutFeed(4);}
+  else if(T.s===2)tutFeed(5);
   else if(T.s===7){
-    tutFeed(2);
-    if(!T.ch){T.ch=true;G.chests.push({x:G.x+170,y:G.y-70,t:0});}
+    tutFeed(12);
+    if(!T.u&&G.uc)T.u=T.t;
+    if(T.u&&T.t-T.u>2.6)tutFinish();
   }
-  else if(T.s===8){if(T.t>3)tutFinish();}
 }
 function tutFinish(){
   G.tut=null;G.mode='sel';G.selOpts=[];
-  show(`<div class="panel" style="text-align:center"><p class="eyebrow">튜토리얼 완료</p><h2>준비됐어요!</h2>
-    <p class="lead">이동 · 자동 공격 · 경험치 · 대표곡 퀴즈 · 진화 · 상자를 모두 해 봤어요.<br>이제 진짜 도전을 시작해 보세요.</p>
+  show(`<div class="panel" style="text-align:center"><h2>준비 끝!</h2>
+    <p class="lead">떠 있는 <b>? 상자</b>를 열면 아이템이 나와요.</p>
     <button class="btn go" data-a="begin">게임 시작</button>
-    <button class="btn ghost" data-a="tutagain" style="margin-top:8px">튜토리얼 다시 하기</button>
     <button class="btn ghost" data-a="title" style="margin-top:8px">◀ 처음으로</button></div>`);
 }
 function tutText(){
   const T=G.tut;if(!T)return '';const m=G.mode;
-  if(m==='quiz')return '이 음악가의 대표곡을 골라 보세요. 맞히면 위력이 오르고, 대표곡을 다 모으면 진화해요. (튜토리얼에서는 1곡이면 돼요)';
-  if(m==='result')return G.pendEvo?'정답! 대표곡을 모두 모았어요. 곧 다음 음악가로 진화해요.':'틀려도 해설만 보고 넘어가면 돼요. 보석을 더 모아 다시 도전해요.';
-  if(m==='evo1'||m==='evo'||m==='cele')return '진화! 이전 음악가의 공격은 그대로 남고, 새 공격이 더해져요. 다음 시대 음악가 둘이 무작위로 나오면 하나를 골라요.';
+  if(m==='quiz')return '2/4 · 대표곡을 맞히면 강해져요.';
+  if(m==='result')return '';
+  if(m==='evo1'||m==='evo')return '3/4 · 대표곡을 다 모으면 진화! 하나를 고르세요.';
   switch(T.s){
-    case 0:return '튜토리얼을 시작해요. 실제 게임과 같은 규칙으로 하나씩 해 볼게요.';
-    case 1:return '이동 · 방향키(WASD), 터치는 화면을 끌어서 움직여 보세요.';
-    case 2:return '공격은 자동이에요. 다가오는 적을 처치해 보세요.';
-    case 3:return '적이 떨어뜨린 분홍 음표(경험치)를 줍고, 위쪽 경험치 바를 채워 보세요.';
-    case 7:return '떠 있는 ? 상자에 가까이 가 보세요. 능력이 오르거나 보조 음악가가 합류해요.';
-    case 8:return '상자 보상은 이렇게 쌓여요. 튜토리얼이 곧 끝나요!';
+    case 1:return '1/4 · 화면을 끌거나 방향키로 움직이세요.';
+    case 2:return '2/4 · 공격은 자동! 분홍 음표를 주우면 레벨업해요.';
+    case 7:return T.u?'':'4/4 · 빛나는 버튼(스페이스 키)을 눌러 대표곡을 연주하세요!';
   }
   return '';
 }
@@ -2695,7 +2690,7 @@ function tutUI(){
   if(el.hidden===on)el.hidden=!on;
   if(!on)return;
   const t=tutText();if(cache.tt!==t){cache.tt=t;$('tt').textContent=t;}
-  el.classList.toggle('top',modal.classList.contains('on'));
+  $('tt').hidden=!t;el.style.width=t?'':'auto';el.classList.toggle('top',G.tut.s===7||modal.classList.contains('on'));
 }
 $('ts').addEventListener('click',e=>{e.stopPropagation();if(G.tut){stopSong();titleScreen();}});
 
@@ -2732,6 +2727,11 @@ function answer(i){
   G.pendEvo=evo;G.mode='result';G.rt=G.rtm=7.5;sfx(ok?'ok':'bad');
   let melDur=0;if(ok){melDur=playSong(song[0]);if(melDur>0)G.rt=G.rtm=Math.max(7.5,melDur+2);}
   if(G.diff===3)G.rt=G.rtm=4.2;
+  if(G.tut){/* 짧은 결과 창: 틀려도 넘어간다 */
+    G.pendEvo=true;
+    show(`<div class="panel" style="text-align:center"><p class="verdict sm ${ok?'ok':'bad'}">${ok?'정답!':'아쉬워요'}</p><p class="song big">〈${song[0]}〉</p>${ok?'':'<p class="note">연습이니 그냥 넘어갈게요.</p>'}<button class="btn" data-a="next">다음</button><div class="timer"><i id="rbar"></i></div></div>`);
+    lockPanel(4);return;
+  }
   let wrong='';
   if(!ok){
     if(i<0)wrong=`<p class="other">시간이 지났어요.</p>`;
@@ -2754,7 +2754,7 @@ function answer(i){
 }
 function closeResult(){
   if(G.mode!=='result'||locked())return;
-  stopSong();
+  if(SONGPLAY||MELPLAY){AU.ult=true;if(AU.cur)AU.cur.volume=.45;}/* 창을 닫거나 진화해도 대표곡은 끝까지 흐른다. 공격음이 묻히지 않게 곡 소리만 조금 낮춘다 */
   if(G.pendEvo){if(G.diff===3){G.mode='evo1';pickEvo(G.evoOpts[0]);return;}openEvo();return;}
   G.mode='play';hide();
 }
@@ -2821,12 +2821,14 @@ function celebrate(list){
 function closeCele(){if(G.mode!=='cele'||locked())return;evoChoices(G.evoList);}
 function evoCard(id,i){
   const c=C[id];
+  if(G.tut)return `<button class="card" data-e="${id}"><kbd>${i+1}</kbd><b style="padding-left:30px">${c.n}</b><p><span>공격</span> ${c.ad}</p></button>`;
   return `<button class="card" data-e="${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[c.era].tx};padding-left:30px">${ERA[c.era].n}</span>
     <b style="padding-left:30px">${c.n}</b><small>${c.yr}</small>
     <p><span>공격</span> <b>${c.an}</b> · ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>${id==='monteverdi2'?'<p><b style="color:var(--gold)">30초마다 랜덤 작곡가로 바꿀 기회 · 그대로 180초를 버티면 클리어</b></p>':''}<p><span>대표곡 연주</span> <b>${ULT[id].n}</b> · ${ULT[id].d}</p><p><span>시대 특징</span> ${c.tr}</p></button>`;
 }
 function openEvo(){
   G.evoList=evoPick(G.cid);
+  if(G.tut){evoChoices(G.evoList);return;}
   celebrate(G.evoList);
 }
 function evoChoices(list0){
