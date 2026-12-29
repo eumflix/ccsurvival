@@ -21,3 +21,5 @@
 | beethoven.jpg | [Joseph Karl Stieler, 1820](https://commons.wikimedia.org/wiki/File:Beethoven.jpg) | 퍼블릭 도메인 |
 | verdi.jpg | [Ferdinand Mulnier, 1872년경](https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi_by_Ferdinand_Mulnier_BW.jpg) | 퍼블릭 도메인 |
 | brahms.jpg | [C. Brasch, 1889](https://commons.wikimedia.org/wiki/File:JohannesBrahms_%28cropped%29.jpg) | 퍼블릭 도메인 |
+| mozart.jpg | [Barbara Krafft, 1819](https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg) | 퍼블릭 도메인 |
+| tchaikovsky.jpg | [Émile Reutlinger, 1888](https://commons.wikimedia.org/wiki/File:Tchaikovsky_by_Reutlinger_%28cropped%29.jpg) | 퍼블릭 도메인 |
