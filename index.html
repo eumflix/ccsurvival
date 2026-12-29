@@ -1305,12 +1305,13 @@ const FEET={
 for(const k in FEET.p){const f=FEET.p[k];if(f){f[1]-=2;if(k!=='chopin'&&k!=='liszt')f[4]+=4;}}
 for(const t of [0,1])for(const f of FEET.m[t]){f[1]-=2;if(f[4]>f[3])f[4]+=2;}
 /* 연출 설정: 피해 숫자, 이펙트 줄이기(흔들림·멈춤 없음, 파편·불꽃 최소). 기기에 저장된다 */
-const FXO={num:true,low:false};
-try{FXO.num=localStorage.getItem('musician-survival-num')!=='0';const l=localStorage.getItem('musician-survival-fxlow');FXO.low=l==null?!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches):l==='1';}catch(e){}
-function fxoBtns(){return `<div class="row" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 0"><button class="btn ghost" data-a="fxnum" aria-pressed="${FXO.num}" style="margin:0;padding:6px 12px;font-size:13px">피해 숫자: ${FXO.num?'켬':'끔'}</button><button class="btn ghost" data-a="fxlow" aria-pressed="${FXO.low}" style="margin:0;padding:6px 12px;font-size:13px">이펙트 줄이기: ${FXO.low?'켬':'끔'}</button></div>`;}
+const FXO={num:true,low:false,amb:true};/* num 피해 숫자, low 이펙트 줄이기, amb 배경 반짝이(서로 따로 켜고 끈다) */
+const FXN={num:['피해 숫자','musician-survival-num'],amb:['배경 반짝이','musician-survival-amb'],low:['이펙트 줄이기','musician-survival-fxlow']};
+try{FXO.num=localStorage.getItem('musician-survival-num')!=='0';const l=localStorage.getItem('musician-survival-fxlow');FXO.low=l==null?!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches):l==='1';const m=localStorage.getItem('musician-survival-amb');FXO.amb=m==null?!FXO.low:m==='1';}catch(e){}
+function fxoBtns(){return `<div class="row" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 0">${Object.keys(FXN).map(k=>`<button class="btn ghost" data-a="fx${k}" aria-pressed="${FXO[k]}" style="margin:0;padding:6px 12px;font-size:13px">${FXN[k][0]}: ${FXO[k]?'켬':'끔'}</button>`).join('')}</div>`;}
 function fxoSet(k,b){
-  FXO[k]=!FXO[k];try{localStorage.setItem(k==='num'?'musician-survival-num':'musician-survival-fxlow',FXO[k]?'1':'0');}catch(e){}
-  b.textContent=(k==='num'?'피해 숫자: ':'이펙트 줄이기: ')+(FXO[k]?'켬':'끔');b.setAttribute('aria-pressed',FXO[k]);
+  FXO[k]=!FXO[k];try{localStorage.setItem(FXN[k][1],FXO[k]?'1':'0');}catch(e){}
+  b.textContent=FXN[k][0]+': '+(FXO[k]?'켬':'끔');b.setAttribute('aria-pressed',FXO[k]);
 }
 function shake(v){if(!FXO.low)G.shk=Math.max(G.shk||0,v);}
 function stopFor(s){if(!FXO.low&&!G.demo)G.stp=Math.max(G.stp||0,s);}
@@ -1524,7 +1525,7 @@ function drawGlow(f,camX,camY){
 /* 배경 입자: 0 촛불 불티, 1 꽃잎, 2 금가루, 3 나뭇잎·꽃잎, 4 반딧불. 위치를 시간으로 계산해 따로 저장하지 않는다 */
 const AMB=[['#ffb347','#ffd98a'],['#f4c6d6','#ffffff'],['#ffd76a','#fff3c0'],['#ffc2d6','#d9f0a0'],['#cfe88a','#c9b8f0']];
 function drawAmbient(era,camX,camY){
-  if(FXO.low)return;
+  if(!FXO.amb)return;
   const T=G.t,n=Math.min(26,Math.round(W*H/20000)+6),up=era===0||era===2||era===4,mw=W+60,mh=H+60;
   ctx.save();
   for(let i=0;i<n;i++){
@@ -4583,7 +4584,7 @@ modal.addEventListener('click',ev=>{auInit();
     else if(a.startsWith('start:'))startGame(a.slice(6));
     else if(a==='next')closeResult();
     else if(a==='begin')pickStart();
-    else if(a==='fxnum'||a==='fxlow')fxoSet(a.slice(2),b);
+    else if(a==='fxnum'||a==='fxlow'||a==='fxamb')fxoSet(a.slice(2),b);
     else if(a==='resume')resumeGame();
     else if(a==='quit'){stopSong();saveBest(false);titleScreen();}
     else if(a==='dex')openDex();else if(a==='qr')openQR();else if(a==='fb'){if(window.__devFb)window.__devFb.open();}
