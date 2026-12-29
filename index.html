@@ -49,13 +49,14 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width:520px){#lg{width:58px;right:6px;bottom:5px;opacity:.3}}
 @media (max-height:480px){#lg{width:46px;opacity:.28}}
 #pz{position:absolute;top:6px;right:6px;z-index:3;padding:1px 8px;font-size:11px;line-height:18px;background:#000a;border:1px solid var(--rule);color:var(--vellum2);border-radius:2px}
-#ult{--p:0%;position:absolute;right:10px;bottom:44px;z-index:3;border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#ult{--p:0%;position:absolute;right:10px;bottom:44px;z-index:3;width:min(250px,56vw);min-height:64px;padding:8px 12px 10px;border:2px solid #ffffff59;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(90deg,#9a5a10 var(--p),#120c16 0) border-box;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 #ult[hidden]{display:none}
-#ultt{max-width:min(240px,62vw);padding:4px 10px;border-radius:9px;background:#0c0710e6;border:1px solid #ffffff40;color:#fff;font-size:15px;font-weight:800;line-height:1.3;word-break:keep-all;text-align:right}
-#ults{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;color:#fff;text-shadow:0 0 4px #000,0 1px 2px #000;background:radial-gradient(circle,#17110d 0 58%,transparent 59%),conic-gradient(#ffc53d var(--p),#000c 0)}
-#ult.rdy #ultt{background:#ffd75e;border-color:#fff;color:#1d0f02;font-size:17px;font-weight:900}
-#ult.rdy #ults{color:#1d0f02;text-shadow:none;font-size:25px;background:radial-gradient(circle,#ffe9a0,#ffc53d 62%,#fff 64% 70%,#ff9d2e 71%);animation:ultp .9s ease-in-out infinite}
-@keyframes ultp{50%{transform:scale(1.09);box-shadow:0 0 22px #ffc53d}}@media (prefers-reduced-motion:reduce){#ult.rdy #ults{animation:none}}
+#ultt{font-size:20px;font-weight:900;line-height:1.22;word-break:keep-all;text-shadow:0 0 3px #000,0 1px 3px #000,0 0 6px #000}
+#ult.lng #ultt{font-size:17px}
+#ults{position:absolute;right:6px;top:-19px;padding:1px 7px;border-radius:8px;background:#120c16;border:1px solid #ffffff59;font-size:12px;font-weight:700;line-height:1.4}
+#ult.rdy{color:#1d0f02;border-color:#fff;background:linear-gradient(180deg,#ffe9a0,#ffc53d);animation:ultp .9s ease-in-out infinite}
+#ult.rdy #ultt{text-shadow:none}#ult.rdy #ults{display:none}
+@keyframes ultp{50%{transform:scale(1.04);box-shadow:0 0 22px #ffc53d}}@media (prefers-reduced-motion:reduce){#ult.rdy{animation:none}}
 #mu{position:absolute;top:6px;left:6px;z-index:3;padding:1px 8px;font-size:11px;line-height:18px;background:#000a;border:1px solid var(--rule);color:var(--vellum2);border-radius:2px}
 #modal{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:12px;background:#0d0a09d9;overflow:auto;touch-action:pan-y}
 #modal.on{display:flex}
@@ -1650,7 +1651,7 @@ function drawCut(b){
 }
 function ultHud(){
   const b=$('ult'),on=G.mode==='play'&&!G.demo&&!G.tut;if(b.hidden===on)b.hidden=!on;if(!on)return;
-  const p=G.uc?0:Math.floor(G.ug*100),sg=p+G.cid;if(cache.ug!==sg){cache.ug=sg;const nm=ULT[G.cid].n,rd=p>=100;b.style.setProperty('--p',p+'%');b.classList.toggle('rdy',rd);b.setAttribute('aria-label',nm+' '+(rd?'연주하기':p+'%'));$('ultt').textContent=nm;$('ults').textContent=rd?'연주!':p+'%';}
+  const p=G.uc?0:Math.floor(G.ug*100),sg=p+G.cid;if(cache.ug!==sg){cache.ug=sg;const nm=ULT[G.cid].n,rd=p>=100;b.style.setProperty('--p',p+'%');b.classList.toggle('rdy',rd);b.classList.toggle('lng',nm.length>11);b.setAttribute('aria-label',nm+' '+(rd?'연주하기':p+'%'));$('ultt').textContent=nm;$('ults').textContent=rd?'연주!':p+'%';}
 }
 /* 플레이어가 맞았을 때: 맞은 방향을 기억해 움찔하고 화면 가장자리를 붉힌다 */
 function pHit(sx,sy){G.hz=G.t;G.ha=Math.atan2(sy-G.y,sx-G.x);shards(G.x+Math.cos(G.ha)*12,G.y+Math.sin(G.ha)*12,9,'#ff4a4a',210,G.ha+Math.PI,1.1,4,.4);}
@@ -2436,7 +2437,7 @@ function titleScreen(){
       <li><b>레벨업</b> 카드 3장 중 음악가의 대표곡을 고르세요. 정답이면 강해지고, 오답이면 해설만 보여요.</li>
       <li><b>진화</b> 대표곡을 다 모으면 다음 시대로 진화해요. 판마다 무작위로 나오는 음악가 둘 중 하나를 고르세요.</li>
       <li><b>공격 쌓기</b> 진화해도 이전 음악가의 공격은 그대로 남아, 새 공격이 더해져요.</li>
-      <li><b>대표곡 연주</b> 게이지가 차면 오른쪽 아래 곡 이름 단추나 스페이스를 누르세요. 그 곡이 울려 퍼지며 강한 공격이 나가요.</li>
+      <li><b>대표곡 연주</b> 곡 이름 단추가 금빛으로 차면 단추나 스페이스를 누르세요. 그 곡이 울려 퍼지며 강한 공격이 나가요.</li>
       <li><b>클리어</b> 낭만 시대 음악가로 120초를 버티면 살아남게 돼요.<br>(바로크의 몬테베르디로는 180초를 버텨야 해요)</li>
     </ul>
     <p class="eyebrow">난이도</p>
