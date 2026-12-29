@@ -499,7 +499,7 @@ const pm=()=>(1+.1*G.power)*(1+.05*(G.atkB||0))*(G.hown?[.2,.4,.6,.8,1][C[G.cid]
 const dfm=()=>1/(1+.05*(G.defB||0));
 const NOPJ=['hand','fan','ring','shadow','orbit','zone','summon'];
 const eraRed=()=>G.diff<3&&!G.demo?1-[.02,.04,.06][G.diff]*C[G.cid].era-(G.diff<2&&C[G.cid].era===4?.1:0):1;/* 시대당 몹이 받는 피해 감소. 쉬움·보통은 낭만에서 10% 더 단단해진다 */
-const eraSp=()=>G.diff<3&&C[G.cid].era>=3?1.2:1;/* 고전부터 적이 20% 더 자주 나온다(불가능 제외) */
+const eraSp=()=>G.diff<2?(C[G.cid].era>=3?1.2:1):G.diff===2?(C[G.cid].era<3?1.2:1):1;/* 적 등장 속도: 쉬움·보통은 고전부터 +20%, 어려움은 반대로 고전 전까지 +20% */
 const cdm=()=>Math.max(.25,Math.max(.45,Math.pow(.96,G.power))/(1+.05*(G.asB||0)));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
