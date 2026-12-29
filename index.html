@@ -363,7 +363,7 @@ const C={
  brahms:{n:'브람스',era:4,yr:'1833~1897',em:'브',col:'#b48ae6',pool:'brahms',
   tr:'고전의 형식미에 낭만의 깊은 화성을 더한 묵직한 음향.',
   ab:'크고 묵직한 화음의 물결이 몸 주위로 퍼져 닿는 모두를 친다.',
-  w:{t:'ring',cd:2,dmg:45,R:200,disc:true}}
+  w:{t:'ring',cd:2.4,dmg:45,R:200,disc:true,lull:true}}
 };
 
 /* 진화 트리: 시대 순서만 정해져 있고, 다음 시대의 누구로든 이어질 수 있다. 진화 때마다 무작위 2명을 보여 준다.
@@ -443,7 +443,7 @@ const TXT={
  wagner:{an:'악극의 물결',ad:'나란히 선 여섯 발이 한 줄로 돌진하며 적을 모두 뚫는다. 〈발퀴레의 기행〉의 돌격이다.',
   tr:'음악·시·연극을 합친 악극이 등장했고, 인물이나 사물을 상징하는 선율 ‘라이트모티프’가 쓰였다.',
   bio:'19세기 독일 작곡가. 대본도 직접 쓰고, 바이로이트에 자신의 작품을 위한 극장을 세웠다. 〈니벨룽의 반지〉, 〈탄호이저〉, 〈로엔그린〉을 남겼다.'},
- brahms:{an:'묵직한 화음',ad:'2초마다 발밑에서 묵직한 충격파가 퍼져, 닿는 적에게 큰 피해를 준다. 두꺼운 화음을 닮았다.',
+ brahms:{an:'묵직한 화음',ad:'발밑에서 묵직한 충격파가 퍼져, 닿는 적에게 큰 피해를 준다. 첫 번째는 〈자장가〉의 ‘잘 자라’, 두 번째는 ‘내 아기’ 가락에 맞춰 번갈아 친다.',
   tr:'감정을 중시하면서도, 고전의 형식미를 지키려는 흐름이 함께 있었다.',
   bio:'19세기 독일 작곡가. 함부르크에서 태어나 빈에서 활동했다. 교향곡 4곡, 〈독일 레퀴엠〉, 〈헝가리 무곡〉을 남겼다. 슈만 부부와 가까웠고 베토벤의 전통을 잇는다고 평가받았다.'}
 };
@@ -987,14 +987,14 @@ function weaponStep(dt){
       const w=C[wp.id].w;
       if(w.t==='orbit'||w.t==='shadow'||w.t==='fan'){wp.cd=99;continue;}
       const n0=G.shots.length,ex=fire(wp);if(!G.hsw&&!(ex<0))sfx('fire',wp.id,wp.cnt%4);extraShots(n0);
-      wp.cd=w.cdr?rnd(w.cdr[0],w.cdr[1])*cdm():w.cd*cdm()+(ex||0);
+      wp.cd=w.cdr?rnd(w.cdr[0],w.cdr[1])*cdm():w.cd*cdm()*(w.lull?(wp.cnt%2?2.5:3.5)/3:1)+(ex||0);/* 브람스: 자장가 두 마디(6박)를 2.5박 + 3.5박으로 나눠 친다 */
     }
   }
 
   /* 주위를 도는 음표 */
   G.orbA+=dt*1.9;
   hnStep(dt);
-  G.fanA=(G.fanA||0)+dt*1.1;
+  G.fanA=(G.fanA||0)+dt*1.32;
   for(const f of fanArcs()){
     const fp=[];for(let k=0;k<=8;k++)fp.push(fanPt(f,k/8));/* 날개 위 9점은 프레임당 한 번만 계산 */
     const reach=f.r0+f.len+9;
@@ -2308,6 +2308,12 @@ const SFXW={beam:['square',1100,1700,.07,.05],hand:['square',260,110,.12,.07],ec
  blast:['square',180,50,.18,.08],heavy:['square',120,60,.18,.09],virtuoso:['square',1800,2300,.03,.03],tent:['triangle',300,900,.1,.07],tent1:['triangle',160,240,.04,.025],zone:['sawtooth',260,90,.5,.07],spiral:['triangle',900,1300,.05,.05],
  giant:['square',140,40,.25,.1],wave:['triangle',260,520,.22,.1],summon:['triangle',200,500,.12,.07],shadow:null,row:['square',380,760,.09,.05],orbit:null};
 /* 〈운명〉 첫 네 음(midi/3-classical/beethoven/Symphony5_1.mid): 솔솔솔-미♭ = 계이름 미미미-도. 현악 합주처럼 세 옥타브를 겹친다 */
+/* 〈자장가〉 첫 소절(midi/4-romantic/brahms/LullabyBrahms-C.mid): 첫 공격 '잘 자라' 미미솔, 둘째 공격 '내 아기' 미미솔. 공격이 빨라지면 노래도 같은 박자로 빨라진다 */
+function lullNote(a){
+  const b=C.brahms.w.cd*cdm()/3,N=a?[[0,76,.5],[.5,76,.5],[1,79,1.5]]:[[0,76,.5],[.5,76,1],[1.5,79,2]],f=m=>440*2**((m-69)/12);
+  for(const [t,m,d] of N){const L=Math.max(.3,d*b*1.25);tone(f(m),f(m),L,'triangle',.13,t*b);tone(f(m-12),f(m-12),L,'triangle',.07,t*b);tone(f(m+12),f(m+12),L*.6,'sine',.025,t*b);}
+  for(const m of [48,55,60])tone(f(m),f(m),b*1.8,'triangle',.05,(a?1:1.5)*b);
+}
 function fateNote(k){
   const L=k===0,d=L?.95:.2;
   for(const [m,t,v] of L?[[63,'square',.055],[63,'sawtooth',.04],[51,'sawtooth',.06],[39,'triangle',.1]]:[[67,'square',.055],[67,'sawtooth',.04],[55,'sawtooth',.06],[43,'triangle',.1]]){const f=440*2**((m-69)/12);tone(f,f,d,t,v);}
@@ -2317,6 +2323,7 @@ function sfx(n,arg,mot){
   const now=performance.now();
   if(n==='fire'){
     if(AU.ult)return;/* 대표곡이 흐르는 동안 */
+    if(arg==='brahms'&&mot!=null){lullNote(mot%2);return;}
     if(arg==='beethoven'&&mot!=null){fateNote(mot);return;}/* 네 음이 빠지지 않게 간격 제한을 받지 않는다 */
     const w=C[arg].w,d=SFXW[w.t];if(!d)return;
     if(now-AU.t<45||now-(AU.lf[arg]||0)<(arg==='liszt'?280:110))return;
