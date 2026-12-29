@@ -1591,7 +1591,7 @@ function drawCharge(x,y){
   ctx.restore();
 }
 /* 초상화 컷인: 기를 모으는 동안 비스듬한 판에 실제 초상화와 곡명이 지나간다. 그림은 img/portraits/ 에서 필요할 때만 받고, 못 받으면 기존 띠를 쓴다 */
-const HASPORT={bach:1,chopin:1,gregorio:1,guido:1,haydn:1,josquin:1,liszt:1,mahler:1,palestrina:1,schubert:1,vivaldi:1,wagner:1},PORT={},CUT_T=1.75;/* 초상화를 넣은 작곡가는 HASPORT에 적는다 */
+const HASPORT={bach:1,chopin:1,gregorio:1,guido:1,handel:1,haydn:1,josquin:1,liszt:1,mahler:1,palestrina:1,schubert:1,vivaldi:1,wagner:1},PORT={},CUT_T=1.75;/* 초상화를 넣은 작곡가는 HASPORT에 적는다 */
 function portrait(id){
   if(id==='monteverdi2')id='monteverdi';if(!HASPORT[id])return null;let p=PORT[id];
   if(!p){p=PORT[id]=new Image();if(id==='guido')p.vy=0;/* 원본이 이마까지만 있어 위쪽을 살린다 */p.onerror=()=>{delete PORT[id];};p.src='img/portraits/'+id+'.jpg';}

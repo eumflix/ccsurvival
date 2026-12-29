@@ -16,3 +16,4 @@
 | liszt.jpg | [Herman Biow, 1843](https://commons.wikimedia.org/wiki/File:Franz_Liszt_by_Herman_Biow-_1843.png) | 퍼블릭 도메인 |
 | mahler.jpg | [Moritz Nähr, 1907](https://commons.wikimedia.org/wiki/File:Photo_of_Gustav_Mahler_by_Moritz_Nähr_01.jpg) | 퍼블릭 도메인 |
 | wagner.jpg | [Franz Hanfstaengl, 1871](https://commons.wikimedia.org/wiki/File:RichardWagner.jpg) | 퍼블릭 도메인 |
+| handel.jpg | [Balthasar Denner로 전함, 1726~1728년경](https://commons.wikimedia.org/wiki/File:George_Frideric_Handel_by_Balthasar_Denner.jpg) | 퍼블릭 도메인 |
