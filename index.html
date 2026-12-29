@@ -1842,10 +1842,14 @@ function drawEnding(){
 }
 function drawMsg(){
   if(!G.msg)return;
-  const a=Math.min(1,G.msg.t*2);ctx.save();ctx.globalAlpha=a;ctx.font='700 17px sans-serif';ctx.textAlign='center';
-  const tw=ctx.measureText(G.msg.s).width+28;
-  ctx.fillStyle='rgba(20,14,8,.82)';ctx.fillRect(W/2-tw/2,H-120,tw,34);ctx.strokeStyle='#e8b93c';ctx.lineWidth=1.5;ctx.strokeRect(W/2-tw/2,H-120,tw,34);
-  ctx.fillStyle='#ffe9a8';ctx.fillText(G.msg.s,W/2,H-98);ctx.restore();
+  /* 대표곡 단추와 왼쪽 무기 목록 위에 띄우고, 화면보다 길면 두 줄로 나눈다 */
+  const a=Math.min(1,G.msg.t*2),u=$('ult'),l=$('wl');ctx.save();ctx.globalAlpha=a;ctx.font='700 17px sans-serif';ctx.textAlign='center';
+  const mw=W-44,ln=[''];for(const w of G.msg.s.split(' ')){const c=ln[ln.length-1],n=c?c+' '+w:w;if(c&&ctx.measureText(n).width>mw)ln.push(w);else ln[ln.length-1]=n;}
+  const tw=Math.max(...ln.map(t=>ctx.measureText(t).width))+28,h=12+22*ln.length;
+  let b=H-86;if(!u.hidden)b=Math.min(b,u.offsetTop-26);if(l.offsetHeight&&W/2-tw/2<l.offsetLeft+l.offsetWidth)b=Math.min(b,l.offsetTop-8);
+  const y=b-h<H*.6?42:b-h;/* 가로로 눕힌 휴대폰처럼 아래에 자리가 없으면 위쪽에 */
+  ctx.fillStyle='rgba(20,14,8,.82)';ctx.fillRect(W/2-tw/2,y,tw,h);ctx.strokeStyle='#e8b93c';ctx.lineWidth=1.5;ctx.strokeRect(W/2-tw/2,y,tw,h);
+  ctx.fillStyle='#ffe9a8';ln.forEach((t,k)=>ctx.fillText(t,W/2,y+22+k*22));ctx.restore();
 }
 
 /* ===== 시대별 8비트 픽셀아트 바닥 (64x64 타일을 6배 확대해 반복) ===== */
