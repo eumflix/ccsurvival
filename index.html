@@ -1676,9 +1676,9 @@ function drawPose(x,y){
   const u=G.up;if(!u||u.id!==G.cid)return false;const T=G.t-u.t,P=POSE[u.id],tb=P&&P.t||ULT_T,te=tb+PSE_T-ULT_T;if(!P||T<0||T>=te){G.up=null;return false;}
   const b=T>=tb,I=poseImg(u.id,b?'b':'a');if(!I)return false;
   const q=Math.min(1,T/ULT_T),bq=b?Math.min(1,(T-tb)/(te-tb)):0,o=Math.max(0,(T-te+.2)/.2),k=1-o,m=P.m(q,bq,T),v=(a,d=0)=>(m[a]??d)*k;
-  const z=66/96*(1+.75*Math.min(1,T/.18)*k),pop=b&&bq<.16?1+.2*(1-bq/.16):1,fl=(m.fl??1)*(G.face?-1:1),sx=(1+((m.sx??1)-1)*k)*pop,sy=(1+((m.sy??1)-1)*k)*pop;
+  const z=66/96*(1+.15*Math.min(1,T/.18)*k),pop=b&&bq<.16?1+.04*(1-bq/.16):1,fl=(m.fl??1)*(G.face?-1:1),sx=(1+((m.sx??1)-1)*k)*pop,sy=(1+((m.sy??1)-1)*k)*pop;
   ctx.save();ctx.translate(x,y+29);/* 발밑 기준 */
-  if(b&&!FXO.low){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(1-bq)*.7;const R=95,g=ctx.createRadialGradient(0,-50,0,0,-50,R);g.addColorStop(0,C[u.id].col);g.addColorStop(1,C[u.id].col+'00');ctx.fillStyle=g;ctx.fillRect(-R,-50-R,R*2,R*2);ctx.restore();}
+  if(b&&!FXO.low){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(1-bq)*.7;const R=72,g=ctx.createRadialGradient(0,-36,0,0,-36,R);g.addColorStop(0,C[u.id].col);g.addColorStop(1,C[u.id].col+'00');ctx.fillStyle=g;ctx.fillRect(-R,-36-R,R*2,R*2);ctx.restore();}
   ctx.scale(z,z);ctx.translate(v('x')*(G.face?-1:1),v('y'));ctx.scale(Math.abs(fl)<.12?.12*(fl<0?-1:1):fl,1);ctx.rotate(v('r'));ctx.scale(sx,sy);ctx.imageSmoothingEnabled=false;
   const cx=I.w/2;
   ctx.translate(-cx,-I.h);ctx.drawImage(I.body,0,0);
@@ -1686,7 +1686,7 @@ function drawPose(x,y){
   const nx=(P.f[0]+P.f[1])/2;ctx.save();ctx.translate(nx,P.n+v('hy'));ctx.rotate(v('hr'));ctx.drawImage(I.head,-nx,-P.n);ctx.restore();
   ctx.restore();
   /* 머리 위로 떠오르는 기호 */
-  if(b&&!o){const ey=y+29-96*z-6-bq*16+Math.min(0,v('y'))*z;ctx.save();ctx.globalAlpha=1-bq*bq;ctx.font='900 '+(24+8*Math.sin(Math.min(1,bq*4)*1.57))+'px sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#120810';ctx.fillStyle='#ffe27a';for(const i of P.e==='Z'||P.e==='♪'||P.e==='♫'||P.e==='♬'||P.e==='★'||P.e==='♥'?[-1,0,1]:[0]){const ex=x+i*30+Math.sin(T*6+i)*4,e2=ey+Math.abs(i)*12;ctx.strokeText(P.e,ex,e2);ctx.fillText(P.e,ex,e2);}ctx.restore();}
+  if(b&&!o){const ey=y+29-96*z-6-bq*16+Math.min(0,v('y'))*z;ctx.save();ctx.globalAlpha=1-bq*bq;ctx.font='900 '+(17+6*Math.sin(Math.min(1,bq*4)*1.57))+'px sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='#120810';ctx.fillStyle='#ffe27a';for(const i of P.e==='Z'||P.e==='♪'||P.e==='♫'||P.e==='♬'||P.e==='★'||P.e==='♥'?[-1,0,1]:[0]){const ex=x+i*22+Math.sin(T*6+i)*4,e2=ey+Math.abs(i)*12;ctx.strokeText(P.e,ex,e2);ctx.fillText(P.e,ex,e2);}ctx.restore();}
   return true;
 }
 /* 초상화 컷인: 기를 모으는 동안 비스듬한 판에 실제 초상화와 곡명이 지나간다. 그림은 img/portraits/ 에서 필요할 때만 받고, 못 받으면 기존 띠를 쓴다 */
