@@ -4,7 +4,7 @@ from songmap import MIDI
 aud8, rec, out = sys.argv[1], sys.argv[2], sys.argv[3]   # out = repo root
 info = json.load(open(f'{aud8}/info8.json'))
 REC = {  # 제목 -> (파일키, 출처 설명)
-'아베 마리아, 조용한 처녀': ('josquin', 'Josquin des Prez, Ave Maria… virgo serena (Bruno Turner) — Internet Archive'),
+'모테트 〈아베 마리아, 조용한 처녀〉': ('josquin', 'Josquin des Prez, Ave Maria… virgo serena (Bruno Turner) — Internet Archive'),
 '교황 마르첼리 미사': ('marcelli', 'Palestrina, Missa Papae Marcelli (Tallis Scholars) — Internet Archive'),
 '마드리갈 〈언덕 위를 거닐며〉': ('vestiva', 'Palestrina, Vestiva i colli (Regensburg) — Internet Archive'),
 '협주곡 〈조화의 영감〉': ('estro', 'Vivaldi, L\'estro armonico — Internet Archive'),
@@ -17,16 +17,16 @@ REC = {  # 제목 -> (파일키, 출처 설명)
 '악극 〈신들의 황혼〉': ('gotter', 'Wagner, Siegfried's Funeral March (Furtwängler, 1950s LP) — Internet Archive'),
 '오페라 〈방황하는 네덜란드인〉': ('dutchman', 'Wagner, Flying Dutchman Overture (Library of Congress jukebox) — Internet Archive, Public Domain Mark'),
 '오페라 〈피가로의 결혼〉': ('figaro', 'Mozart, Le nozze di Figaro: Non più andrai (van Dam, Marriner) — Internet Archive'),
-'레퀴엠 중 라크리모사': ('lacrimosa', 'Mozart, Requiem, Lacrimosa (Fritz Münch, Strasbourg 1928) — Internet Archive'),
+'레퀴엠 d단조 (1791년 미완성) 중 ‘라크리모사’': ('lacrimosa', 'Mozart, Requiem, Lacrimosa (Fritz Münch, Strasbourg 1928) — Internet Archive'),
 '오페라 〈마술피리〉': ('queen', 'Mozart, Der Hölle Rache (Irene Eden, 78rpm) — Internet Archive, Public Domain Mark'),
 '그레고리오 성가': ('gregorian', 'Gregorian Chant Mass — Internet Archive, Public Domain'),
 '성 요한 찬가 (Ut queant laxis)': ('johannes', 'Himno a San Juan Bautista (Johannes. Hymnus) — Internet Archive, Public Domain Mark'),
-'오페라 〈오르페오〉': ('orfeo', 'Monteverdi, L'Orfeo Toccata (LP) — Internet Archive'),
-'돈이 없으면': ('faulte', 'Josquin, Faulte d'argent (Pro Musica Antiqua, Safford) — Internet Archive'),
-'토카타와 푸가 d단조': ('toccata', 'Bach, Toccata und Fuge d-Moll BWV 565 (Helmut Walcha, 1947) — Internet Archive'),
-'독일 레퀴엠': ('requiem', 'Brahms, Ein deutsches Requiem, IV. Wie lieblich sind deine Wohnungen (RETN) — Internet Archive, CC BY-NC-ND 3.0'),
-'교향곡 1번': ('brahms1', 'Brahms, Symphony 1, I — Internet Archive, CC BY-NC-SA 3.0'),
-'바이올린 협주곡 D장조': ('brahmsvc', 'Brahms, Violin Concerto, I (Heifetz) — Internet Archive, CC BY-NC-SA 3.0'),
+'오페라 〈오르페오〉 (1607년)': ('orfeo', 'Monteverdi, L'Orfeo Toccata (LP) — Internet Archive'),
+'샹송 〈돈이 없으면〉': ('faulte', 'Josquin, Faulte d'argent (Pro Musica Antiqua, Safford) — Internet Archive'),
+'바로크 오르간곡 ‘토카타와 푸가’ d단조': ('toccata', 'Bach, Toccata und Fuge d-Moll BWV 565 (Helmut Walcha, 1947) — Internet Archive'),
+'〈독일 레퀴엠〉 (독일어 성경 가사)': ('requiem', 'Brahms, Ein deutsches Requiem, IV. Wie lieblich sind deine Wohnungen (RETN) — Internet Archive, CC BY-NC-ND 3.0'),
+'교향곡 1번 c단조 (1876년 초연)': ('brahms1', 'Brahms, Symphony 1, I — Internet Archive, CC BY-NC-SA 3.0'),
+'바이올린 협주곡 D장조 Op.77': ('brahmsvc', 'Brahms, Violin Concerto, I (Heifetz) — Internet Archive, CC BY-NC-SA 3.0'),
 }
 os.makedirs(f'{out}/audio', exist_ok=True)
 man, lines = {}, []
