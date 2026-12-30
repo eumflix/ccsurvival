@@ -1552,6 +1552,79 @@ function uPick(n){
 }
 function uNova(R0,d){boomAt(G.x,G.y,Math.min(R0,590),d);shake(14);}
 function uFire(p,R0,d,tick){G.fxs.push({k:'zone',x:p.x,y:p.y,R:R0,t:0,d:1.05,tk:.1,dmg:tick,col:C.verdi.col});for(const e of G.enemies)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(R0+e.r*.5)**2)hurtBy(e,d,C.verdi.col,'b');}
+/* 슈베르트 대표곡 〈마왕〉: 왕관을 쓴 마왕이 뒤에서 솟아올라 큰 낫을 한 바퀴 휘두른다 */
+const EK={up:.35,sw:.75,d:1.75,R:390,a0:-2.2};
+let _ek=null;
+function erlkImg(){
+  if(_ek)return _ek;
+  const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');return [c,(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(x,y,w,h);},g];};
+  const [king,p]=mk(72,88),K='#0b0713',m=36;
+  /* 망토: 어깨에서 넓게 퍼지고 끝은 너덜너덜하다 */
+  for(let y=20;y<88;y++){
+    const w=y<30?9+(y-20)*1.3:y<60?22+(y-30)*.14:26+(y-60)*.25,W0=Math.round(w);
+    for(let x=-W0;x<=W0;x++){
+      const hem=88-(Math.abs((x*5+400)%13-6)*1.7|0)-(Math.abs((x*3+99)%7-3));if(y>=hem)continue;
+      const e=Math.abs(x)>=W0-1||y>=hem-2,f=Math.sin(x*.62+Math.sin(y*.11)*1.6);
+      p(m+x,y,1,1,e?K:f>.72?'#6a4a9c':f>.1?'#452d70':f>-.6?'#33205a':'#1f1239');
+    }
+  }
+  for(let y=34;y<84;y++){const w=3+(y-34)*.12|0;p(m-w,y,w*2+1,1,'#150b28');}/* 앞섶 */
+  /* 두건과 해골 얼굴 */
+  for(let y=6;y<34;y++){const r=Math.sqrt(Math.max(0,1-((y-20)/14.5)**2))*14|0;p(m-r-1,y,r*2+3,1,K);p(m-r,y,r*2+1,1,y<11?'#5b3f8c':'#38235f');}
+  for(let y=11;y<32;y++){const r=Math.sqrt(Math.max(0,1-((y-21)/11)**2))*10|0;p(m-r,y,r*2+1,1,'#0d0718');}
+  for(let y=12;y<31;y++){const r=y<23?8:Math.max(4,8-(y-22)*.6|0);p(m-r,y,r*2+1,1,y<15?'#f4eeda':'#dcd3bd');p(m+r-1,y,2,1,'#a99f8e');}
+  for(const s of [-1,1]){p(m+s*4-2,17,5,5,K);p(m+s*4-1,18,3,3,'#37e6ff');p(m+s*4,19,1,1,'#fff');p(m+s*4-2+(s<0?0:1),15,4,1,'#8d8371');}
+  p(m-1,23,3,2,'#5d5346');p(m-5,26,11,3,K);for(let i=-4;i<=4;i+=2)p(m+i,26,1,3,'#f4eeda');
+  /* 왕관 */
+  p(m-10,8,21,5,K);p(m-9,8,19,4,'#e0a92e');p(m-9,8,19,1,'#ffe88a');
+  for(let i=-2;i<=2;i++){const h=i===0?8:i%2?5:6;p(m+i*4-1,8-h,4,h,K);p(m+i*4,8-h+1,2,h,i%2?'#e0a92e':'#ffd34d');p(m+i*4,9,2,2,i%2?'#ff4d6d':'#7ee8ff');}
+  /* 어깨 장식과 소매, 뼈 손 */
+  for(const s of [-1,1]){for(let i=0;i<9;i++)p(m+s*(13+i)-1,30+(i>>1),3,4,i<2?'#e0a92e':'#7b59b0');
+    for(let i=0;i<17;i++)p(m+s*(21-i)-3,36+(i*.62|0),7,7,i%5===4?'#241540':'#523683');
+    p(m+s*4-3,45,6,6,K);p(m+s*4-2,46,4,4,'#efe7d2');p(m+s*4-2,47,4,1,'#a99f8e');}
+  /* 낫: 자루는 +x, 날은 도는 쪽(+y)으로 휜다 */
+  const [scy,q]=mk(100,56),oy=12;
+  q(0,oy-2,82,5,K);q(0,oy-1,81,3,'#7a4f2a');q(0,oy-1,81,1,'#b07c45');for(let x=6;x<80;x+=15)q(x,oy-2,3,5,'#d9a63a');
+  for(let y=0;y<56;y++)for(let x=30;x<100;x++){const a=Math.hypot(x-62,y-13),b=Math.hypot(x-52,y-5);if(a<37&&b>=36.5&&y>4){const e=a>35.4||b<37.6;q(x,y,1,1,e?K:a>33?'#ffffff':b<40?'#7f8fb5':'#c9d6f2');}}
+  q(76,oy-5,8,11,K);q(77,oy-4,6,9,'#d9a63a');q(79,oy-2,2,4,'#ff4d6d');
+  return _ek={king,scy,oy};
+}
+function erlkSweep(id){
+  G.fxs.push({k:'erlk',t:0,d:EK.d});
+  uAt(id,EK.up*.4,()=>{tone(55,82,.7,'sawtooth',.09);tone(110,165,.6,'square',.03);});
+  uAt(id,EK.up,()=>{tone(1300,90,.75,'sawtooth',.07);tone(420,60,.8,'triangle',.14);});
+  const hit=new Set(),N=22;
+  for(let i=1;i<=N;i++)uAt(id,EK.up+EK.sw*i/N,()=>{
+    let n=0;const lim=6.2832*i/N;
+    for(const e of G.enemies){if(e.dead||hit.has(e))continue;const dx=e.x-G.x,dy=e.y-G.y,rr=EK.R+e.r;if(dx*dx+dy*dy>rr*rr)continue;
+      const a=(((Math.atan2(dy,dx)-EK.a0)%6.2832)+6.2832)%6.2832;if(a>lim&&i<N)continue;
+      hit.add(e);n++;hurtBy(e,ud()*3.6,'#b58aff','s',EK.a0+lim+1.57);}
+    if(n)shake(Math.min(16,6+n*.5));
+    G.hp=Math.min(G.maxhp,G.hp+30/N);
+  });
+  uAt(id,EK.up+EK.sw,()=>stopFor(.07));
+}
+function drawErlk(f,camX,camY){
+  const I=erlkImg(),t=f.t,x=G.x-camX,y=G.y-camY,up=Math.min(1,t/EK.up),out=Math.max(0,(t-EK.up-EK.sw-.2)/(EK.d-EK.up-EK.sw-.2)),al=(1-out)*Math.min(1,up*1.4),e=1-(1-up)*(1-up);
+  const p=Math.max(0,Math.min(1,(t-EK.up)/EK.sw)),ang=EK.a0+(p>0?p*6.2832:-.45*e),z=2.3;
+  ctx.save();
+  ctx.globalAlpha=.42*al;ctx.fillStyle='#0a0418';ctx.fillRect(0,0,W,H);
+  /* 낫이 지나간 자국: 날 뒤로 옅어지는 띠 */
+  if(p>0){const n=FXO.low?8:18,len=Math.min(p*6.2832,2.6),fd=p>=1?Math.max(0,1-(t-EK.up-EK.sw)/.35):1;ctx.globalCompositeOperation='lighter';
+    /* 모든 띠를 날 끝에서 시작해 겹쳐, 부챗살 같은 줄무늬가 생기지 않게 한다 */
+    for(let i=0;i<n;i++){const a0=ang-len*((i+1)/n)**1.4,q=fd/n;
+      ctx.globalAlpha=1.1*q;ctx.fillStyle='#8a5cff';ctx.beginPath();ctx.arc(x,y,EK.R,a0,ang);ctx.arc(x,y,150,ang,a0,true);ctx.closePath();ctx.fill();
+      ctx.globalAlpha=Math.min(1,3*q);ctx.strokeStyle='#e6d6ff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(x,y,EK.R-4,a0,ang);ctx.stroke();
+      ctx.globalAlpha=2*q;ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,205,a0,ang);ctx.stroke();}
+    ctx.globalCompositeOperation='source-over';}
+  /* 마왕 */
+  const kx=x+(p>0&&p<1?Math.cos(ang)*9:0),ky=y+(1-e)*70+Math.sin(t*5)*3;
+  ctx.globalAlpha=al*.8;const g=ctx.createRadialGradient(kx,ky-20,10,kx,ky-20,135);g.addColorStop(0,'#7a45d8');g.addColorStop(1,'#7a45d800');ctx.fillStyle=g;ctx.fillRect(kx-135,ky-155,270,270);
+  ctx.imageSmoothingEnabled=false;ctx.globalAlpha=al;
+  ctx.save();ctx.translate(kx,ky);ctx.rotate(p>0&&p<1?Math.cos(ang)*.1:0);ctx.drawImage(I.king,-36*z,-48*z,72*z,88*z);ctx.restore();
+  ctx.translate(kx,ky);ctx.rotate(ang);ctx.drawImage(I.scy,-14*z,-I.oy*z,100*z,56*z);
+  ctx.restore();
+}
 const ULT={
  gregorio:{n:'그레고리오 성가',d:'금빛 빛줄기 열여섯 개가 사방으로 뻗어 적을 쫓아간다',f:id=>{for(let k=0;k<2;k++)uAt(id,k*.35,()=>{for(let i=0;i<8;i++)proj(i*.7854+k*.39,520,{dmg:ud()*.8,r:15,life:1.7,pierce:14,hom:3,kind:'beam',tr:[]});});}},
  guido:{n:'성 요한 찬가 (Ut queant laxis)',d:'우트·레·미·파·솔·라, 커다란 손 여섯 개가 차례로 내리친다',f:id=>{[0,1,2,3,4,5].forEach(i=>uAt(id,i*.2,()=>{const p=uPick(1)[0],HR=135,a=rnd(0,6.283),r=HR/.42;
@@ -1568,7 +1641,7 @@ const ULT={
  beethoven:{n:'교향곡 5번 〈운명〉',d:'망치가 짧게 세 번, 마지막에 온 힘을 다해 한 번 내리친다',f:id=>{[1,2,3,0].forEach((k,i)=>uAt(id,i*.27,()=>{
    const big=k===0,p=big?G:uPick(1)[0],r=big?430:150;G.fxs.push({k:'hammer',x:p.x,y:p.y,R:r,t:0,d:big?.8:.5,col:C.beethoven.col,ox:p.x-50,oy:p.y+10,a:-.2,L:big?64:50,pt:[]});
    boomAt(p.x,p.y,r,ud()*(big?2.2:1));shake(big?24:14);stopFor(big?.12:.03);}));}},
- schubert:{n:'마왕',d:'어둠의 물결이 2초 동안 주위 적의 생명을 빼앗아 체력을 30 회복한다',f:id=>{for(let k=0;k<8;k++)uAt(id,k*.25,()=>{G.hp=Math.min(G.maxhp,G.hp+3.75);G.fxs.push({k:'ring',r:20,maxR:360,hit:new Set(),dmg:ud()*.45,col:'#a06bff',ox:G.x,oy:G.y});});}},
+ schubert:{n:'마왕',d:'왕관을 쓴 마왕이 나타나 큰 낫으로 주위를 한 바퀴 쓸어버리고, 빼앗은 생명으로 체력을 30 회복한다',f:id=>erlkSweep(id)},
  tchaikovsky:{n:'발레 〈백조의 호수〉 중 ‘정경’',d:'두 방향으로 도는 큰 소용돌이가 사방을 꿰뚫는다',f:id=>{for(let k=0;k<18;k++)uAt(id,k*.11,()=>{uSpread(4,k*.24,400,{dmg:ud()*.45,r:8,vs:1.2});uSpread(4,-k*.24,400,{dmg:ud()*.45,r:8,vs:1.2,col:'#ffffff'});});}},
  chopin:{n:'에튀드 〈혁명〉',d:'부메랑 탄 스물네 발이 넓게 나갔다가 되돌아온다',f:id=>{for(let k=0;k<2;k++)uAt(id,k*.4,()=>{for(let i=0;i<12;i++){const a=i*.5236+k*.26;G.shots.push({kind:'boom',x:G.x,y:G.y,ca:Math.cos(a),sa:Math.sin(a),R:430,tt:0,life:1.5,dmg:ud()*.8,r:13,pierce:999,hit:new Set(),col:C.chopin.col,fl:1});}});}},
  verdi:{n:'오페라 〈나부코〉',d:'아홉 곳에서 불기둥이 솟고, 불길이 남아 계속 태운다',f:id=>{for(let k=0;k<3;k++)uAt(id,k*.35,()=>{for(const p of uPick(3))uFire(p,125,ud(),ud()*.08);shake(12);});}},
@@ -2161,6 +2234,7 @@ function draw(){
       ctx.restore();}
     else if(f.k==='ring'){ctx.globalAlpha=Math.max(.15,1-f.r/f.maxR);ctx.strokeStyle=f.col;ctx.lineWidth=6;ctx.beginPath();ctx.arc(f.ox-camX,f.oy-camY,f.r,0,6.283);ctx.stroke();ctx.globalAlpha=1;}
     else if(f.k==='glow')drawGlow(f,camX,camY);
+    else if(f.k==='erlk')drawErlk(f,camX,camY);
     else if(f.k==='hammer')drawHammer(f,camX,camY);
     else if(f.k==='zone')drawZone(f,camX,camY,fa);
     else if(f.k==='holy'){const p=f.t/f.d,r=26+34*p,g=ctx.createRadialGradient((f.ox??G.x)-camX,(f.oy??G.y)-camY,0,(f.ox??G.x)-camX,(f.oy??G.y)-camY,r);ctx.save();ctx.globalCompositeOperation='lighter';g.addColorStop(0,'rgba(255,240,170,'+(.45*(1-p))+')');g.addColorStop(1,'rgba(255,200,60,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc((f.ox??G.x)-camX,(f.oy??G.y)-camY,r,0,6.283);ctx.fill();ctx.restore();}
