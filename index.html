@@ -2,7 +2,7 @@
 <title>클래식 작곡가 서바이벌</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Great+Vibes&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Great+Vibes&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@500;700&display=swap">
 <style>
 /* 레이아웃: 필사본 한 장처럼 이중 괘선 틀 안에 오선지 전장이 놓이고, 위쪽에 현재 음악가와 계보, 대표곡 수집 표시가 있다. */
 :root{
@@ -165,6 +165,26 @@ h2{font-size:22px}
 @media (max-width:520px){#tut{padding:8px 10px}#tut #tt{font-size:13.5px}}
 #tut #tt{flex:1;min-width:0;font-size:15px;line-height:1.45;color:#fff3d0;word-break:keep-all}
 #tut #ts{white-space:nowrap;pointer-events:auto;flex:none;background:transparent;border:1px solid #8a7a5a;color:#cdbf9a;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}
+/* 선택창·도감: 바탕, 카드, 글자가 또렷이 갈리게 한다 */
+#modal .panel:not(.dead){--vellum:#fbf3e2;--vellum2:#e0d3b9;--rule:#8d7443;--gold:#e9c063;--ink2:#2a2019;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:500;color:var(--vellum)}
+#modal .eyebrow{font-size:13.5px;font-weight:700;letter-spacing:.08em}#modal .panel h2{font-size:25px;color:#fff8e8}
+#modal .card{background:#46362a;border:2px solid #9a7f49;border-radius:6px;padding:13px 14px;box-shadow:0 2px 0 #14100d}
+#modal .card:hover,#modal .card:focus-visible{background:#5a4533;border-color:#ffd97a}#modal .card:active{background:#6b5239;transform:translateY(1px)}
+#modal .card .t{font-size:20px;color:#fff8e8;padding-left:38px}#modal .card b{font-size:21px;color:#fff8e8}
+#modal .card kbd{left:11px;top:12px;width:27px;height:27px;line-height:27px;border:0;border-radius:50%;background:#e9c063;color:#1f1712;font-size:15px;font-weight:700}
+#modal .card .t,#modal .card .era{min-height:27px}#modal .card .era{font-size:14px;font-weight:700;letter-spacing:.06em;line-height:27px}#modal .card [style*="padding-left:30px"]{padding-left:38px!important}
+#modal .card p{font-size:14.5px;line-height:1.6;color:#f3e8d2}#modal .card p b{font-size:15.5px}#modal .card p span,.dl span{display:inline-block;margin-right:5px;padding:0 7px;border-radius:3px;background:#e9c06326;color:#ffd97a;font-size:13px;font-weight:700;line-height:1.6}
+#modal .card small{font-size:13px;color:#e0d3b9}
+#modal .timer{height:9px;border-color:#8d7443;border-radius:5px;overflow:hidden}#modal .timer i{background:#e9c063}
+.mug{flex:none;width:46px;height:54px;background:center bottom/contain no-repeat}.card>.mug{float:right;margin-left:8px}
+#modal .dxc{display:flex;align-items:center;gap:11px;padding:7px 12px}#modal .dxc>span{min-width:0}#modal .dxc small{display:block;margin:0}#modal .dxc b{font-size:19px;line-height:1.3}
+.dxh{margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid #6a5636;font:700 18px/1.4 var(--f-display);color:#ffd97a}
+.bio{margin:4px 0 12px;font-size:15.5px;line-height:1.65}.dl{margin:0 0 10px;font-size:15px;line-height:1.65}
+.dxn{position:sticky;bottom:-18px;display:flex;gap:8px;flex-wrap:wrap;margin:0 -20px -18px;padding:10px 20px 14px;background:#2a2019;border-top:1px solid #8d7443}
+@media (max-width:520px){.dxn{bottom:-16px;margin:0 -14px -16px;padding:9px 14px 12px;gap:6px}.dxn .btn{padding-left:10px;padding-right:10px;font-size:14px}}
+#modal .panel{word-break:keep-all;overflow-wrap:anywhere}#modal .verdict.sm{font-size:20px;font-weight:700}#modal .ok{--ok:#a9e0a0}#modal .bad{--bad:#ff9d8a}#modal .note{font-size:14px}#modal .note.buff{font-size:14px;opacity:1}#modal .small,#modal .other{font-size:14px}#modal .panel .expl{margin-top:8px}
+#modal .ev{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}#modal .ev>.mug{position:absolute;right:12px;top:10px;margin:0;width:54px;height:64px}#modal .ev>small{margin:0;padding-left:38px}
+@media (min-width:521px){#modal .ev p{margin-top:9px}}
 </style>
 
 <div id="app">
@@ -3333,11 +3353,12 @@ function celebrate(list){
   </div>`);
 }
 function closeCele(){if(G.mode!=='cele'||locked())return;evoChoices(G.evoList);}
+const mug=id=>`<i class="mug" style="background-image:url(${IMG.p[id]})"></i>`;/* 단추에 넣는 작은 음악가 그림 */
 function evoCard(id,i){
   const c=C[id];
-  if(G.tut)return `<button class="card" data-e="${id}"><kbd>${i+1}</kbd><b style="padding-left:30px">${c.n}</b><p><span>공격</span> ${c.ad}</p></button>`;
-  return `<button class="card" data-e="${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[c.era].tx};padding-left:30px">${ERA[c.era].n}</span>
-    <b style="padding-left:30px">${c.n}</b><small>${c.yr}</small>
+  if(G.tut)return `<button class="card ev" data-e="${id}"><kbd>${i+1}</kbd><b style="padding-left:30px">${c.n}</b><p><span>공격</span> ${c.ad}</p></button>`;
+  return `<button class="card ev" data-e="${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[c.era].tx};padding-left:30px">${ERA[c.era].n}</span>
+    ${mug(id)}<b style="padding-left:30px">${c.n}</b><small>${c.yr}</small>
     <p><span>공격</span> <b>${c.an}</b> · ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>${id==='monteverdi2'?'<p><b style="color:var(--gold)">30초마다 랜덤 작곡가로 바꿀 기회 · 그대로 180초를 버티면 클리어</b></p>':''}<p><span>대표곡 연주</span> <b>${ULT[id].n}</b> · ${ULT[id].d}</p><p><span>시대 특징</span> ${c.tr}</p></button>`;
 }
 function openEvo(){
@@ -5208,8 +5229,8 @@ function openDex(){
     <p class="eyebrow">도감</p>
     <h2>음악가 도감</h2>
     <p class="lead">음악가를 누르면 공격 모습과 인물 소개를 볼 수 있어요.</p>
-    ${groups.map(g=>`<p class="eyebrow" style="margin:14px 0 6px;color:${g.e.tx}">${g.e.n}</p><div class="cards two">${g.ids.map(id=>`<button class="card" data-a="dex:${id}" style="padding:10px 12px"><b style="color:${g.e.tx}">${C[id].n}</b><small>${C[id].yr}</small></button>`).join('')}</div>`).join('')}
-    <p class="eyebrow" style="margin:14px 0 6px;color:var(--gold)">보조</p><div class="cards two"><button class="card" data-a="dex:helper" style="padding:10px 12px"><b style="color:var(--gold)">보조 작곡가</b><small>상자에서 등장</small></button></div>
+    ${groups.map(g=>`<p class="dxh" style="color:${g.e.tx}">${g.e.n}</p><div class="cards two">${g.ids.map(id=>`<button class="card dxc" data-a="dex:${id}">${mug(id)}<span><b>${C[id].n}</b><small>${C[id].yr}</small></span></button>`).join('')}</div>`).join('')}
+    <p class="dxh">보조</p><div class="cards two"><button class="card dxc" data-a="dex:helper">${mug('vivaldi')}<span><b>보조 작곡가</b><small>상자에서 등장</small></span></button></div>
     <button class="btn ghost" data-a="dexx" style="margin-top:16px">닫기</button>
   </div>`);
 }
@@ -5226,13 +5247,12 @@ function startDemo(id){
   <div class="panel">
     <p class="eyebrow" style="color:${era.tx}">${era.n} 시대 · ${c.yr}</p>
     <h2>${c.n}</h2>
-    <p class="lead" style="margin:2px 0 8px;font-size:14.5px;line-height:1.5">${c.bio}</p>
-    <p class="small" style="margin:0 0 8px"><span style="color:var(--gold)">시대 특징</span> ${c.tr}</p>
-    <p class="small" style="margin:0 0 8px"><span style="color:var(--gold)">대표곡</span> ${pool.map(x=>tq(x[0])).join(' · ')}</p>
-    <p class="small" style="margin:0 0 8px"><span style="color:var(--gold)">공격</span> ${c.an} · ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>
-    <p class="small" style="margin:0 0 8px"><span style="color:var(--gold)">대표곡 연주</span> ${ULT[id].n} · ${ULT[id].d}</p>
-    <p class="small" style="margin:0 0 12px"><span style="color:var(--gold)">진화</span> ${from?from+' → ':''}<b>${c.n}</b>${last?' (최종 단계)':' → '+ERA[er+1].n+' 시대 음악가 중 무작위 2명에서 선택'}</p>
-    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+    <p class="bio">${c.bio}</p>
+    <p class="dl"><span>시대 특징</span> ${c.tr}</p>
+    <p class="dl"><span>대표곡</span> ${pool.map(x=>tq(x[0])).join(' · ')}</p>
+    <p class="dl"><span>공격</span> ${c.an} · ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>
+    <p class="dl"><span>진화</span> ${from?from+' → ':''}<b>${c.n}</b>${last?' (최종 단계)':' → '+ERA[er+1].n+' 시대 음악가 중 무작위 2명에서 선택'}</p>
+    <div class="row dxn">
       <button class="btn ghost" style="margin:0" data-a="dex:${pv}">◀ ${C[pv].n}</button>
       <button class="btn ghost" style="margin:0" data-a="dexl">목록</button>
       <button class="btn ghost" style="margin:0" data-a="dex:${nx}">${C[nx].n} ▶</button>
@@ -5252,11 +5272,11 @@ function startHelperDemo(){
   <div class="panel">
     <p class="eyebrow" style="color:var(--gold)">상자에서 등장</p>
     <h2>보조 작곡가</h2>
-    <p class="lead" style="margin:2px 0 8px;font-size:14.5px;line-height:1.5">보물상자를 열면 5% 확률로 도와주러 오는 작곡가예요. 인원 제한 없이 함께 싸우고, 누가 나올지는 무작위예요.</p>
-    <p class="small" style="margin:0 0 8px"><span style="color:var(--gold)">공격</span> 그 작곡가의 고유 공격을 자기 위치에서 그대로 써요. 체력은 100이고, 적에게 맞으면 쓰러져요.</p>
-    <p class="small" style="margin:0 0 8px"><span style="color:var(--gold)">강함</span> 얻은 때나 그 작곡가의 시대와 상관없이, 플레이어가 도달한 시대에 따라 원래 공격력의 중세 20% · 르네상스 40% · 바로크 60% · 고전 80% · 낭만 100%로 강해져요.</p>
-    <p class="small" style="margin:0 0 12px"><span style="color:var(--gold)">움직임</span> 플레이어에게서 가까운 범위(노란 점선) 안에서는 제자리에서 싸워요. 그 선을 넘으면 플레이어 이동속도의 110%로 쭉 따라와서, 안쪽 범위(파란 선)까지 붙으면 멈춰요. (지금 데모: 비발디)</p>
-    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+    <p class="bio">보물상자를 열면 5% 확률로 도와주러 오는 작곡가예요. 인원 제한 없이 함께 싸우고, 누가 나올지는 무작위예요.</p>
+    <p class="dl"><span>공격</span> 그 작곡가의 고유 공격을 자기 위치에서 그대로 써요. 체력은 100이고, 적에게 맞으면 쓰러져요.</p>
+    <p class="dl"><span>강함</span> 얻은 때나 그 작곡가의 시대와 상관없이, 플레이어가 도달한 시대에 따라 원래 공격력의 중세 20% · 르네상스 40% · 바로크 60% · 고전 80% · 낭만 100%로 강해져요.</p>
+    <p class="dl"><span>움직임</span> 플레이어에게서 가까운 범위(노란 점선) 안에서는 제자리에서 싸워요. 그 선을 넘으면 플레이어 이동속도의 110%로 쭉 따라와서, 안쪽 범위(파란 선)까지 붙으면 멈춰요. (지금 데모: 비발디)</p>
+    <div class="row dxn">
       <button class="btn ghost" style="margin:0" data-a="dexl">목록</button>
       <button class="btn" style="margin:0 0 0 auto" data-a="dexx">닫기</button>
     </div>
