@@ -1601,19 +1601,18 @@ function drawErlk(f,camX,camY){
   put(EKI.h);
   ctx.restore();
 }
-/* 쇼팽 대표곡 〈혁명〉: 한 발씩 돌며 나가 암모나이트 같은 나선이 되었다가, 루바토처럼 느려지고는 부메랑답게 그대로 되감겨 돌아온다 */
-const AMM={n:48,dt:.028,da:6.2832/20,life:1.46,R:450,g:1.9,tn:.6,bk:1.6};
-/* 나선의 시간: 다 나올 때까지는 그대로 흐르고, tn초 동안 멈췄다가 거꾸로(bk배 빠르게) 흐른다 */
-const ammTime=t=>{const A=AMM.n*AMM.dt,x=t-A,k=(1+AMM.bk)/AMM.tn;return x<=0?t:x<AMM.tn?A+x-k*x*x/2:A+AMM.tn-k*AMM.tn*AMM.tn/2-AMM.bk*(x-AMM.tn);};
-const AMMD=(()=>{let t=AMM.n*AMM.dt;while(ammTime(t)>0)t+=.02;return t;})();
+/* 쇼팽 대표곡 〈혁명〉: 한 발씩 돌며 나가 암모나이트 같은 나선이 되고, 루바토처럼 느려져 멈춘 뒤, 먼저 나간 탄부터 한 발씩 부메랑답게 돌아온다 */
+const AMM={n:48,dt:.028,da:6.2832/20,life:1.5,R:450,g:1.9,slow:.32,back:.55,bdt:.024};
+const AMMA=AMM.n*AMM.dt,AMMH=AMMA+AMM.slow,AMMD=AMMH+AMM.n*AMM.bdt+AMM.back;/* 다 나온 때, 멈춘 때, 모두 돌아온 때 */
 function ammMove(s,dt){
-  const t=G.t-s.t0;s.tt=ammTime(t)-s.e;if(!s.rs&&t>AMM.n*AMM.dt+AMM.tn/(1+AMM.bk)){s.hit.clear();s.rs=true;}/* 돌아올 때 한 번 더 맞는다 */
-  const p=Math.max(0,Math.min(1,s.tt/s.life)),r=18+AMM.R*(Math.exp(AMM.g*p)-1)/(Math.exp(AMM.g)-1),a=s.a+Math.max(0,s.tt)*.9,x=G.x+Math.cos(a)*r,y=G.y+Math.sin(a)*r;
-  if(dt>0){s.vx=(x-s.x)/dt;s.vy=(y-s.y)/dt;}
-  s.x=x;s.y=y;s.r=6+11*p;if(s.rs&&s.tt<=0||t>AMMD+.1)s.dead=true;
+  const t=G.t-s.t0,x=Math.max(0,Math.min(AMM.slow,t-AMMA)),S=Math.min(t,AMMA)+x-x*x/(2*AMM.slow),tt=Math.max(0,S-s.e),p=Math.min(1,tt/s.life),q=Math.max(0,Math.min(1,(t-AMMH-s.i*AMM.bdt)/AMM.back));
+  if(q>0&&!s.rs){s.hit.clear();s.rs=true;if(s.i%6===0){const f=523*2**([7,3,0,-5,0,3,7,12][s.i/6]/12);tone(f,f,.14,'triangle',.06);}}/* 돌아올 때 한 번 더 맞는다 */
+  const r=(18+AMM.R*(Math.exp(AMM.g*p)-1)/(Math.exp(AMM.g)-1))*(1-q*q),a=s.a+tt*.9+q*q*1.5,X=G.x+Math.cos(a)*r,Y=G.y+Math.sin(a)*r;
+  if(dt>0&&Math.hypot(X-s.x,Y-s.y)>.6){s.vx=(X-s.x)/dt;s.vy=(Y-s.y)/dt;}
+  s.x=X;s.y=Y;s.r=(6+11*p)*(1-.35*q);if(q>=1)s.dead=true;
 }
 function drawAmm(f,camX,camY){
-  const L=f.L.filter(s=>!s.dead);if(L.length<3)return;
+  const L=f.L.filter(s=>!s.dead&&!s.rs);if(L.length<3)return;
   ctx.save();ctx.lineCap='round';
   for(const [w,al,col] of FXO.low?[[1,.5,'#e9b3d6']]:[[2.6,.22,'#e9b3d6'],[.9,.7,'#fff']])for(let i=1;i<L.length;i++){
     const a=L[i-1],b=L[i];ctx.globalAlpha=al;ctx.strokeStyle=col;ctx.lineWidth=b.r*w*.6;ctx.beginPath();ctx.moveTo(a.x-camX,a.y-camY);ctx.lineTo(b.x-camX,b.y-camY);ctx.stroke();}
@@ -1637,8 +1636,8 @@ const ULT={
    boomAt(p.x,p.y,r,ud()*(big?2.2:1));shake(big?24:14);stopFor(big?.12:.03);}));}},
  schubert:{n:'마왕',d:'왕관을 쓴 마왕이 나타나 큰 낫으로 주위를 한 바퀴 쓸어버리고, 빼앗은 생명으로 체력을 30 회복한다',f:id=>erlkSweep(id)},
  tchaikovsky:{n:'발레 〈백조의 호수〉 중 ‘정경’',d:'두 방향으로 도는 큰 소용돌이가 사방을 꿰뚫는다',f:id=>{for(let k=0;k<18;k++)uAt(id,k*.11,()=>{uSpread(4,k*.24,400,{dmg:ud()*.45,r:8,vs:1.2});uSpread(4,-k*.24,400,{dmg:ud()*.45,r:8,vs:1.2,col:'#ffffff'});});}},
- chopin:{n:'에튀드 〈혁명〉',d:'탄 마흔여덟 발이 원을 돌며 차례로 나가, 암모나이트 같은 나선으로 퍼졌다가 부메랑처럼 되감겨 돌아온다',f:id=>{const L=[],t0=G.t;G.fxs.push({k:'amm',t:0,d:AMMD,L});
-  for(let i=0;i<AMM.n;i++)uAt(id,i*AMM.dt,()=>{const s={kind:'amm',x:G.x,y:G.y,vx:0,vy:0,a:-1.57+i*AMM.da,t0,e:i*AMM.dt,tt:0,life:AMM.life,dmg:ud()*.78,r:6,pierce:999,hit:new Set(),col:i%2?'#ffffff':C.chopin.col,fl:1};G.shots.push(s);L.push(s);if(i%6===0)tone(262*2**([0,3,7,12,7,3,0,-5][i/6]/12),262*2**([0,3,7,12,7,3,0,-5][i/6]/12),.16,'triangle',.07);});}},
+ chopin:{n:'에튀드 〈혁명〉',d:'탄 마흔여덟 발이 원을 돌며 차례로 나가, 암모나이트 같은 나선으로 퍼졌다가 먼저 나간 탄부터 한 발씩 부메랑처럼 돌아온다',f:id=>{const L=[],t0=G.t;G.fxs.push({k:'amm',t:0,d:AMMD,L});
+  for(let i=0;i<AMM.n;i++)uAt(id,i*AMM.dt,()=>{const s={kind:'amm',x:G.x,y:G.y,vx:0,vy:0,a:-1.57+i*AMM.da,t0,i,e:i*AMM.dt,life:AMM.life,dmg:ud()*.63,r:6,pierce:999,hit:new Set(),col:i%2?'#ffffff':C.chopin.col,fl:1};G.shots.push(s);L.push(s);if(i%6===0)tone(262*2**([0,3,7,12,7,3,0,-5][i/6]/12),262*2**([0,3,7,12,7,3,0,-5][i/6]/12),.16,'triangle',.07);});}},
  verdi:{n:'오페라 〈나부코〉',d:'아홉 곳에서 불기둥이 솟고, 불길이 남아 계속 태운다',f:id=>{for(let k=0;k<3;k++)uAt(id,k*.35,()=>{for(const p of uPick(3))uFire(p,125,ud(),ud()*.08);shake(12);});}},
  liszt:{n:'라 캄파넬라',d:'금빛 종소리가 서른 번 번개처럼 적들 위에 떨어진다',f:id=>{for(let k=0;k<30;k++)uAt(id,k*.06,()=>{const p=uPick(1)[0];boomAt(p.x,p.y,95,ud()*.8);});}},
  mahler:{n:'교향곡 1번 〈거인〉 4악장',d:'거대한 충격파와 함께 큰 악기 열 대를 한꺼번에 불러낸다',f:id=>{uNova(400,ud()*1.8);for(let i=0;i<10;i++)uAt(id,.1+i*.05,()=>spawnAlly(2));}},
