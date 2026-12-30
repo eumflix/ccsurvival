@@ -1166,7 +1166,8 @@ function step(dt){
 
   /* 투사체 */
   for(const s of G.shots){
-    if(s.kind==='boom'){
+    if(s.kind==='amm')ammMove(s,dt);
+    else if(s.kind==='boom'){
       s.tt+=dt;const q=Math.sin(Math.PI*Math.min(1,s.tt/s.life));
       s.x=G.x+s.ca*s.R*q;s.y=G.y+s.sa*s.R*q;
       if(!s.rs&&s.tt>s.life/2){s.hit.clear();s.rs=true;}
@@ -1625,6 +1626,20 @@ function drawErlk(f,camX,camY){
   ctx.translate(kx,ky);ctx.rotate(ang);ctx.drawImage(I.scy,-14*z,-I.oy*z,100*z,56*z);
   ctx.restore();
 }
+/* 쇼팽 대표곡 〈혁명〉: 한 발씩 돌며 나가고 멀어질수록 빨라져서, 이어 보면 암모나이트 같은 나선이 된다 */
+const AMM={n:48,dt:.028,da:6.2832/20,life:1.7,R:470,g:1.9};
+function ammMove(s,dt){
+  s.tt+=dt;const p=Math.min(1,s.tt/s.life),r=18+AMM.R*(Math.exp(AMM.g*p)-1)/(Math.exp(AMM.g)-1),a=s.a+s.tt*.9,x=G.x+Math.cos(a)*r,y=G.y+Math.sin(a)*r;
+  if(dt>0){s.vx=(x-s.x)/dt;s.vy=(y-s.y)/dt;}
+  s.x=x;s.y=y;s.r=6+11*p;if(s.tt>=s.life)s.dead=true;
+}
+function drawAmm(f,camX,camY){
+  const L=f.L.filter(s=>!s.dead);if(L.length<3)return;
+  ctx.save();ctx.lineCap='round';
+  for(const [w,al,col] of FXO.low?[[1,.5,'#e9b3d6']]:[[2.6,.22,'#e9b3d6'],[.9,.7,'#fff']])for(let i=1;i<L.length;i++){
+    const a=L[i-1],b=L[i],q=1-a.tt/a.life;ctx.globalAlpha=al*Math.min(1,q*4);ctx.strokeStyle=col;ctx.lineWidth=b.r*w*.6;ctx.beginPath();ctx.moveTo(a.x-camX,a.y-camY);ctx.lineTo(b.x-camX,b.y-camY);ctx.stroke();}
+  ctx.restore();
+}
 const ULT={
  gregorio:{n:'그레고리오 성가',d:'금빛 빛줄기 열여섯 개가 사방으로 뻗어 적을 쫓아간다',f:id=>{for(let k=0;k<2;k++)uAt(id,k*.35,()=>{for(let i=0;i<8;i++)proj(i*.7854+k*.39,520,{dmg:ud()*.8,r:15,life:1.7,pierce:14,hom:3,kind:'beam',tr:[]});});}},
  guido:{n:'성 요한 찬가 (Ut queant laxis)',d:'우트·레·미·파·솔·라, 커다란 손 여섯 개가 차례로 내리친다',f:id=>{[0,1,2,3,4,5].forEach(i=>uAt(id,i*.2,()=>{const p=uPick(1)[0],HR=135,a=rnd(0,6.283),r=HR/.42;
@@ -1643,7 +1658,8 @@ const ULT={
    boomAt(p.x,p.y,r,ud()*(big?2.2:1));shake(big?24:14);stopFor(big?.12:.03);}));}},
  schubert:{n:'마왕',d:'왕관을 쓴 마왕이 나타나 큰 낫으로 주위를 한 바퀴 쓸어버리고, 빼앗은 생명으로 체력을 30 회복한다',f:id=>erlkSweep(id)},
  tchaikovsky:{n:'발레 〈백조의 호수〉 중 ‘정경’',d:'두 방향으로 도는 큰 소용돌이가 사방을 꿰뚫는다',f:id=>{for(let k=0;k<18;k++)uAt(id,k*.11,()=>{uSpread(4,k*.24,400,{dmg:ud()*.45,r:8,vs:1.2});uSpread(4,-k*.24,400,{dmg:ud()*.45,r:8,vs:1.2,col:'#ffffff'});});}},
- chopin:{n:'에튀드 〈혁명〉',d:'부메랑 탄 스물네 발이 넓게 나갔다가 되돌아온다',f:id=>{for(let k=0;k<2;k++)uAt(id,k*.4,()=>{for(let i=0;i<12;i++){const a=i*.5236+k*.26;G.shots.push({kind:'boom',x:G.x,y:G.y,ca:Math.cos(a),sa:Math.sin(a),R:430,tt:0,life:1.5,dmg:ud()*.8,r:13,pierce:999,hit:new Set(),col:C.chopin.col,fl:1});}});}},
+ chopin:{n:'에튀드 〈혁명〉',d:'탄 마흔여덟 발이 원을 돌며 차례로 나가, 암모나이트 껍데기 같은 나선으로 커지며 퍼진다',f:id=>{const L=[];G.fxs.push({k:'amm',t:0,d:AMM.n*AMM.dt+AMM.life,L});
+  for(let i=0;i<AMM.n;i++)uAt(id,i*AMM.dt,()=>{const s={kind:'amm',x:G.x,y:G.y,vx:0,vy:0,a:-1.57+i*AMM.da,tt:0,life:AMM.life,dmg:ud()*.8,r:6,pierce:999,hit:new Set(),col:i%2?'#ffffff':C.chopin.col,fl:1};G.shots.push(s);L.push(s);if(i%6===0)tone(262*2**([0,3,7,12,7,3,0,-5][i/6]/12),262*2**([0,3,7,12,7,3,0,-5][i/6]/12),.16,'triangle',.07);});}},
  verdi:{n:'오페라 〈나부코〉',d:'아홉 곳에서 불기둥이 솟고, 불길이 남아 계속 태운다',f:id=>{for(let k=0;k<3;k++)uAt(id,k*.35,()=>{for(const p of uPick(3))uFire(p,125,ud(),ud()*.08);shake(12);});}},
  liszt:{n:'라 캄파넬라',d:'금빛 종소리가 서른 번 번개처럼 적들 위에 떨어진다',f:id=>{for(let k=0;k<30;k++)uAt(id,k*.06,()=>{const p=uPick(1)[0];boomAt(p.x,p.y,95,ud()*.8);});}},
  mahler:{n:'교향곡 1번 〈거인〉 4악장',d:'거대한 충격파와 함께 큰 악기 열 대를 한꺼번에 불러낸다',f:id=>{uNova(400,ud()*1.8);for(let i=0;i<10;i++)uAt(id,.1+i*.05,()=>spawnAlly(2));}},
@@ -2235,6 +2251,7 @@ function draw(){
     else if(f.k==='ring'){ctx.globalAlpha=Math.max(.15,1-f.r/f.maxR);ctx.strokeStyle=f.col;ctx.lineWidth=6;ctx.beginPath();ctx.arc(f.ox-camX,f.oy-camY,f.r,0,6.283);ctx.stroke();ctx.globalAlpha=1;}
     else if(f.k==='glow')drawGlow(f,camX,camY);
     else if(f.k==='erlk')drawErlk(f,camX,camY);
+    else if(f.k==='amm')drawAmm(f,camX,camY);
     else if(f.k==='hammer')drawHammer(f,camX,camY);
     else if(f.k==='zone')drawZone(f,camX,camY,fa);
     else if(f.k==='holy'){const p=f.t/f.d,r=26+34*p,g=ctx.createRadialGradient((f.ox??G.x)-camX,(f.oy??G.y)-camY,0,(f.ox??G.x)-camX,(f.oy??G.y)-camY,r);ctx.save();ctx.globalCompositeOperation='lighter';g.addColorStop(0,'rgba(255,240,170,'+(.45*(1-p))+')');g.addColorStop(1,'rgba(255,200,60,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc((f.ox??G.x)-camX,(f.oy??G.y)-camY,r,0,6.283);ctx.fill();ctx.restore();}
