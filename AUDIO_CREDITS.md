@@ -16,7 +16,7 @@
 | 〈수상 음악〉 | 8비트 | `2-baroque/handel/cc-by/water_music_alla_hornpipe.mid` | CC BY |
 | 오페라 〈리날도〉 중 ‘울게 하소서’ | 8비트 | `2-baroque/handel/lascia_chio_pianga.mid` | PD/CC0 |
 | 마태 수난곡 (1727년) | 8비트 | `2-baroque/bach/O_Haupt_voll_Blut.mid` | PD/CC0 |
-| 무반주 첼로 모음곡 (전 6곡) | 8비트 | `2-baroque/bach/bwv-1007-1.mid` (1번 전주곡) | 퍼블릭 도메인 |
+| 무반주 첼로 모음곡 (전 6곡) | 실제 녹음 | Bach, Cello Suite No. 1 BWV 1007, Prélude — Lud and Schlatt's Musical Emporium (Conducted by Philip Milman, https://pmmusic.pro/), https://archive.org/details/lud-and-schlatts-musical-emporium — 앞 11초로 자르고 음량 조절 | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) |
 | G선상의 아리아 | 8비트 | `2-baroque/bach/bach_air_bmv_1068.mid` | PD/CC0 |
 | 바로크 오르간곡 ‘토카타와 푸가’ d단조 | 실제 녹음 | Bach, Toccata und Fuge d-Moll BWV 565 (Helmut Walcha, 1947) — Internet Archive | 위 출처 참조 |
 | 골드베르크 변주곡 | 8비트 | `2-baroque/bach/cc-by-sa/bwv-988-aria.mid` | CC BY-SA |
