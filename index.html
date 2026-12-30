@@ -191,6 +191,7 @@ h2{font-size:22px}
 #modal .ev{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}#modal .ev>.mug{position:absolute;right:12px;top:10px;margin:0;width:54px;height:64px}#modal .ev>small{margin:0;padding-left:38px}
 @media (min-width:521px){#modal .ev p{margin-top:9px}}
 .pi b{color:#1f447d}.gfb{margin-top:12px;padding:14px;border:3px double #c79a2e;border-radius:6px;background:#fff3cf;text-align:center;color:#2b2419}.gfb[hidden]{display:none}.gfb p{margin:0;font-size:15.5px;line-height:1.55}.gfb p b{display:block;font:700 22px/1.4 var(--f-display);color:#9a5b00}.gfb>div{display:flex;justify-content:center;gap:10px;margin:10px 0}.gfb>div>span{flex:0 1 100px;display:flex;flex-direction:column;align-items:center;gap:3px}.gfb small{font-size:13.5px;font-weight:700}.gfe{display:block;font-style:normal;font-size:13px;font-weight:700}.gfb button{width:100%;padding:12px;border:0;border-radius:6px;background:#1f447d;color:#fff;font:700 17px var(--f-display);cursor:pointer}
+.gft{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 16px;padding:11px 13px;border:2px solid #c79a2e;border-radius:6px;background:#fff3cf;color:#2b2419;text-align:left;font:15px/1.45 var(--f-body,inherit);cursor:pointer}.gft b{display:block;font:700 18.5px/1.35 var(--f-display);color:#9a5b00;white-space:nowrap}.gft i{flex:none;padding:8px 10px;border-radius:5px;background:#1f447d;color:#fff;font-style:normal;font-size:14px;font-weight:700}#sth{scroll-margin-top:14px}
 </style>
 
 <div id="app">
@@ -3631,6 +3632,7 @@ function sheet(won){
   g.st=shTest(ids);g.stn=0;g.sto=0;
   const big=ids.length>7,num=['①','②','③'];let le=-1;
   return `<div class="paper">
+    <button class="gft" data-a="gost"><span>${GFT?'<b>받아 둔 보상이 있어요!</b>다음 게임에서 보조 작곡가를 고를 수 있어요':'<b>복습 문제 맞히면 보상!</b>모두 맞히면 다음 게임을 보조 작곡가와 함께 시작해요'}</span><i>문제 풀기 ▼</i></button>
     <div class="ph"><p class="pk">클래식 작곡가 서바이벌 · 결과 보고서</p><h1>음악사 학습지</h1>
       <div class="pg"><b>${Q.length?`${ok}<i>/${Q.length}</i>`:'♪'}</b></div><p class="pc">${cm}</p></div>
     <table class="pt"><tr><th>${won?'살아남은 음악가':'마지막 음악가'}</th><td>${C[g.cid].n}</td><th>도달 시대</th><td>${ERA[C[g.cid].era].n}</td></tr><tr><th>버틴 시간</th><td>${fmt(g.t)}</td><th>물리친 단원</th><td>${g.kills}명</td></tr><tr><th>난이도</th><td>${DIFFS[g.diff].n}</td><th>모은 대표곡</th><td>${g.learned.length}곡</td></tr></table>
@@ -3638,7 +3640,7 @@ function sheet(won){
     <h2><i>${Q.length?2:1}</i>내가 만난 음악가</h2><p class="pi">${big?'이름을 누르면 자세한 내용이 펼쳐져요.':'시대 순서대로 따라가며 읽어 보세요. ▶를 누르면 곡을 들을 수 있어요.'}</p>
     <div class="ln">${ids.map(id=>{const c=C[id],hd=c.era!==le?`<h3 class="e${c.era}">${ERA[c.era].n} 시대</h3>`:'';le=c.era;const po=POOL[c.pool],got=po.map((x,i)=>[x,i]).filter(([x])=>g.learned.some(l=>l[1]===x[0])),no=po.map((x,i)=>[x,i]).filter(([x])=>!g.learned.some(l=>l[1]===x[0])),pid=id==='monteverdi2'?'monteverdi':id,pl=i=>`<button class="pp" data-a="ply:${c.pool}:${i}" aria-label="곡 듣기">▶ 듣기</button>`;
       return `${hd}<details class="cm" ${big?'':'open'}><summary>${PORTD[pid]?`<img src="${PORTD[pid]}" alt="">`:''}<span><b>${c.n}</b><small>${c.yr}</small></span></summary><p class="ct">${c.tr}</p>${got.map(([x,i])=>`<div class="sg"><p><b>${shT(x[0])}</b>${pl(i)}</p><p class="sx">${x[1]}</p></div>`).join('')}${no.length?`<p class="mo">${got.length?'더 알아 둘 대표곡':'대표곡'}</p><ul class="ms">${no.map(([x,i])=>`<li>${shT(x[0])}${pl(i)}</li>`).join('')}</ul>`:''}${c.note?`<p class="nt">${c.note.replace(/^주석: /,'※ ')}</p>`:''}</details>`;}).join('')}</div>
-    <h2><i>${Q.length?3:2}</i>스스로 확인하기</h2><p class="pi">답을 누르면 바로 채점돼요. <b>${GFT?"이미 받아 둔 보상이 있어요. 다음 게임에서 보조 작곡가를 고를 수 있어요.":"모두 맞히면 다음 게임에서 보조 작곡가와 함께 시작할 수 있어요!"}</b></p>
+    <h2 id="sth"><i>${Q.length?3:2}</i>스스로 확인하기</h2><p class="pi">답을 누르면 바로 채점돼요. <b>${GFT?"이미 받아 둔 보상이 있어요. 다음 게임에서 보조 작곡가를 고를 수 있어요.":"모두 맞히면 다음 게임에서 보조 작곡가와 함께 시작할 수 있어요!"}</b></p>
     <ol class="st">${g.st.map((x,n)=>`<li id="st${n}"><div class="sq">${x.q}</div><div class="so">${x.o.map((o,i)=>`<button data-a="st:${n}:${i}"><i>${num[i]}</i>${o.t}</button>`).join('')}</div><p class="se" hidden></p></li>`).join('')}</ol><p class="sr" id="sres" role="status"></p><div class="gfb" id="gfb" hidden></div>
   </div>`;
 }
@@ -5384,6 +5386,7 @@ modal.addEventListener('click',ev=>{auInit();
     else if(a==='cele')closeCele();
     else if(a==='title'){if(G.mode==='over'||G.mode==='win')stopSong();titleScreen();}
     else if(a==='again'){stopSong();pickStart();}
+    else if(a==='gost')$('sth').scrollIntoView({block:'start',behavior:FXO.low?'auto':'smooth'});
     else if(a==='gork'){$('rkf').scrollIntoView({block:'center'});if($('rkn'))$('rkn').focus({preventScroll:true});}
     else if(a.startsWith('st:')){const q=a.split(':');shAnswer(+q[1],+q[2]);}
     else if(a.startsWith('ply:')){const q=a.split(':');shPlay(b,q[1],+q[2]);}
