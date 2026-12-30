@@ -3190,7 +3190,7 @@ function giftSet(n){/* n: 0=비우기, 1~3=보상 등급 */
 function giftSay(){
   const h=gftRank(GFT),n=gftNow();
   if(h>=n)return ['받아 둔 보상이 있어요!',`다음 게임 보상: ${GFN[h]}`];
-  return ['복습 문제 맞히면 보상!',`모두 맞히면 다음 게임에서 ${['','이동속도가 5% 빨라져요','자석을 갖고 시작해요','보조 작곡가와 함께 시작해요'][n]}`];
+  return ['복습 문제 맞히면 보상!',`${G.st.length>1?G.st.length+'문제를 모두':'한 문제만'} 맞히면 다음 게임에서 ${['','이동속도가 5% 빨라져요','자석을 갖고 시작해요','보조 작곡가와 함께 시작해요'][n]}`];
 }
 function openGift(id){
   G.mode='sel';G.selOpts=[];G.gst=id;
@@ -3633,10 +3633,11 @@ function shTest(ids){
   /* 한 학습지에 같은 곡이 되도록 겹치지 않게 고르고, 해설 속 작곡가 이름은 답이 드러나지 않게 가린다 */
   const used=new Set(),ps=a=>{const f=a.filter(x=>!used.has(x[0])),x=pk(f.length?f:a);used.add(x[0]);return x;};
   const hide1=(t,p)=>t.split(owner(p).split(' ')[0]).join('○○○');
-  const mk1=id=>{const c=C[id],so=ps(POOL[c.pool]);return {q:`다음 곡과 관련 깊은 음악가는 누구일까요?<b class="qs">${shT(so[0])}</b><span class="qx">${hide1(so[1],c.pool)}</span>`,o:shuffle([{t:c.n,ok:1},...other(c.pool,2).map(k=>({t:owner(k)}))]),ex:`정답은 ${josa(owner(c.pool),'이에요','예요')}. ${c.tr}`};};
+  const mk1=id=>{if(id==='gregorio')return mk2(id);/* 곡 이름에 답이 들어 있어 시대를 묻는다 */const c=C[id],so=ps(POOL[c.pool]);return {q:`다음 곡과 관련 깊은 음악가는 누구일까요?<b class="qs">${shT(so[0])}</b><span class="qx">${hide1(so[1],c.pool)}</span>`,o:shuffle([{t:c.n,ok:1},...other(c.pool,2).map(k=>({t:owner(k)}))]),ex:`정답은 ${josa(owner(c.pool),'이에요','예요')}. ${c.tr}`};};
   const mk2=id=>{const c=C[id];if(c.pool==='monteverdi')return mk1(id);return {q:`${josa(c.n,'은','는')} 어느 시대의 음악가일까요?`,o:[c.era,...shuffle([0,1,2,3,4].filter(e=>e!==c.era)).slice(0,2)].sort((a,b)=>a-b).map(e=>({t:ERA[e].n+' 시대',ok:e===c.era})),ex:c.tr};};
   const mk3=id=>{const c=C[id],ok=POOL[c.pool].filter(x=>!x[0].replace(/[^가-힣 ]/g,' ').split(/\s+/).some(w=>w.length>1&&x[1].includes(w)));if(!ok.length)return mk1(id);const so=ps(ok);return {q:`설명을 읽고 알맞은 곡을 고르세요.<span class="qx">${so[1]}</span>`,o:shuffle([{t:shT(so[0]),ok:1},...other(c.pool,2).map(k=>({t:shT(pk(POOL[k])[0])}))]),ex:c.n+'의 대표곡이에요.'};};
-  const F=[mk1,mk2,mk3];for(let i=0;i<4;i++)out.push(F[i%3](L[i%L.length]));return out;
+  /* 만난 음악가 한 명에 한 문제, 많아도 네 문제 */
+  const F=[mk1,mk2,mk3],n=Math.min(4,L.length),k=n===1?Math.random()*2|0:0;for(let i=0;i<n;i++)out.push(F[(i+k)%3](L[i]));return out;
 }
 function sheet(won){
   const g=G,Q=g.qlog,ok=Q.filter(x=>x.ok).length,bad=[];for(const x of Q)if(!x.ok&&!bad.some(y=>y.q===x.q&&y.ans===x.ans))bad.push(x);
@@ -3661,7 +3662,7 @@ function shAnswer(n,i){
   const x=G.st&&G.st[n],li=$('st'+n);if(!x||x.done||!li)return;x.done=true;G.stn++;const ok=!!x.o[i].ok;if(ok)G.sto++;sfx(ok?'ok':'bad');li.classList.add(ok?'o':'x');
   li.querySelectorAll('button').forEach((b,k)=>{b.disabled=true;if(x.o[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('no');});
   const e=li.querySelector('.se');e.hidden=false;e.textContent=(ok?'맞았어요! ':'아쉬워요. ')+x.ex;
-  if(G.stn===G.st.length)$('sres').textContent=`${G.st.length}문제 중 ${G.sto}문제 정답! `+(G.sto===G.st.length?'참 잘했어요!':'틀린 문제를 한 번 더 읽어 보세요.');
+  if(G.stn===G.st.length)$('sres').textContent=(G.st.length>1?`${G.st.length}문제 중 ${G.sto}문제 정답! `:G.sto?'정답! ':'아쉬워요! ')+(G.sto===G.st.length?'참 잘했어요!':'틀린 문제를 한 번 더 읽어 보세요.');
   if(G.stn===G.st.length&&G.sto===G.st.length){
     giftSet(gftNow());sfx('win');const f=$('gfb');f.hidden=false;
     const gr=gftRank(GFT);
