@@ -199,6 +199,7 @@ h2{font-size:22px}
 .stb.v{background:#2a1220;color:#ffe3dc;border-color:#f0a0a0}.stb.v::after{background:#f0a0a0}.stb.c0{left:50%;top:27%;translate:-50% 0}.stb.c1{right:4%;top:auto;bottom:38%}.stb.c2{left:5%;top:25%}
 .stf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.stf button{min-width:112px;padding:12px 16px;border:1px solid #a98d5c;border-radius:6px;background:none;color:#e9dcc2;font:700 16px var(--f-body);cursor:pointer}.stf .go{background:var(--gold);border-color:var(--gold);color:#241a12}.stf i{display:inline-block;width:9px;height:9px;margin:0 4px;border-radius:50%;background:#6b5a40}.stf i.on{background:var(--gold)}
 @keyframes stn{from{opacity:0;transform:translateX(-24px)}}@keyframes stb{from{opacity:0;transform:scale(.4)}}@media (prefers-reduced-motion:reduce){.stn,.stb{animation:none}}@media (max-height:480px){.stry{padding:6px;gap:5px}.stf button{padding:6px 14px}.stn{font-size:14.5px;padding:6px 10px;max-width:46%}.stb{font-size:15px;padding:9px 16px}.stb.c0{top:22%;left:66%}.stb.c1{bottom:52%}.stb.c2{top:32%}}
+#modal{word-break:keep-all;overflow-wrap:break-word}/* 낱말(어절) 가운데에서 줄이 바뀌지 않게 */
 </style>
 
 <div id="app">
@@ -521,7 +522,7 @@ const TXT={
   tr:'감정을 중시하면서도, 고전의 형식미를 지키려는 흐름이 함께 있었다.',
   bio:'19세기 독일 작곡가. 함부르크에서 태어나 빈에서 활동했다. 교향곡 4곡, 〈독일 레퀴엠〉, 〈헝가리 무곡〉을 남겼다. 슈만 부부와 가까웠고 베토벤의 전통을 잇는다고 평가받았다.'}
 };
-for(const k in TXT){Object.assign(C[k],TXT[k]);WN[k]=TXT[k].an;}
+for(const k in TXT){Object.assign(C[k],TXT[k]);for(const q of ['ad','tr'])if(C[k][q])C[k][q]=C[k][q].replace(/([〉’)])(?=[가-힣])/g,'$1\u2060');/* 〈곡명〉과 조사 사이에서 줄이 바뀌지 않게 붙인다 */WN[k]=TXT[k].an;}
 
 /* 곡 제목을 〈〉로 묶되, 제목 안에 이미 〈〉가 있으면 겹치지 않게 그대로 쓴다. nbT는 〈〉 안에서 줄이 끊기지 않게 한다 */
 const nbT=t=>t.replace(/〈[^〉]*〉/g,m=>m.replace(/ /g,'\u00a0')),tq=t=>t.includes('〈')?nbT(t):'〈'+t+'〉';
@@ -3537,7 +3538,7 @@ function evoCard(id,i){
   if(G.tut)return `<button class="card ev" data-e="${id}"><kbd>${i+1}</kbd><b style="padding-left:30px">${c.n}</b><p><span>공격</span> ${c.ad}</p></button>`;
   return `<button class="card ev" data-e="${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[c.era].tx};padding-left:30px">${ERA[c.era].n}</span>
     ${mug(id)}<b style="padding-left:30px">${c.n}</b><small>${c.yr}</small>
-    <p><span>공격</span> ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>${id==='monteverdi2'?'<p><b style="color:var(--gold)">30초마다 랜덤 작곡가로 바꿀 기회 · 그대로 180초를 버티면 클리어</b></p>':''}<p><span>대표곡</span> ${sNm(ULT[id].n)}</p><p><span>시대 특징</span> ${c.tr}</p></button>`;
+    <p><span>공격</span> ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>${id==='monteverdi2'?'<p><b style="color:var(--gold)">30초마다 랜덤 작곡가로 바꿀 기회 · 그대로 180초를 버티면 클리어</b></p>':''}<p><span>대표곡</span> ${POOL[C[id].pool].map(x=>sNm(x[0])).join(' · ')}</p><p><span>시대 특징</span> ${c.tr}</p></button>`;
 }
 function openEvo(){
   G.evoList=evoPick(G.cid);
