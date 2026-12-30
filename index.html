@@ -210,6 +210,11 @@ h2{font-size:22px}
 @media (max-height:690px){.hic{height:30px}.hti button{padding:7px 2px 6px;gap:4px}.hgo{padding:6px}.hgo img{height:32px}}
 @media (max-height:520px) and (min-width:560px){.hic{height:22px}.hti button{padding:5px 1px 4px;gap:3px}.hgo{padding:4px}.hgo img{height:26px}}
 @media (prefers-reduced-motion:reduce){.hic,.hti button,.hgo{transition:none}}
+/* 상점 */
+#modal .shp{max-width:760px}.spg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.spi{display:flex;gap:12px;align-items:stretch;padding:11px;background:#46362a;border:2px solid #9a7f49;border-radius:6px}.spi.on{border-color:#ffd97a;background:#5a4423}.spi.own{border-color:#7fa58f}.spp{flex:none;width:72px;display:flex;align-items:center;justify-content:center;background:#241a14;border-radius:4px}.spp .hic{height:auto;width:46px}.spt{flex:1;min-width:0;display:flex;flex-direction:column}.spt>b{font:700 18px/1.35 var(--f-display);color:#fff3d6}.spt small{display:block;margin:2px 0 6px;font-size:14px;line-height:1.45;color:#eadfc8}
+.spc{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;margin:auto 0 7px}.spc s{font-size:19px;font-weight:700;color:#f3e6c8;text-decoration:line-through;text-decoration-color:#ff5b4d;text-decoration-thickness:3px}.spc strong{padding:2px 9px;background:#c8372d;color:#fff;font-size:15.5px;border-radius:3px;white-space:nowrap;transform:rotate(-2deg)}.spt button{margin-top:auto;padding:9px 6px;border:1px solid #7fa58f;border-radius:4px;background:#22362f;color:#e6f5ea;font-size:15px;font-weight:700}.spt .spc+button{margin-top:0}.spt .buy{background:var(--gold);border-color:var(--gold);color:#241a12}.spi.on button{background:none;border-color:#ffd97a;color:#ffd97a}
+.sph{display:flex;align-items:center;gap:14px;margin-bottom:12px}.sph .hic{height:48px}.sph.win .hic{height:76px;animation:stb .5s cubic-bezier(.2,1.5,.5,1)}.sph p{margin:0}.sph span{display:block;font-size:15px;color:#e6d3a5}.sph b{font:700 23px/1.3 var(--f-display);color:#fff8e8}.sph i{font-style:normal;font-size:16px;color:#c9b795}.spz{font-size:17px;line-height:1.55}.spz .qs{display:block;margin:6px 0;font:700 20px/1.4 var(--f-display);color:var(--gold)}.spz .qx{display:block;margin-top:8px;padding:9px 12px;border-left:4px solid #6f9fe0;background:#6f9fe01f;font-size:16px}
+@media (max-width:620px){.spg{grid-template-columns:1fr}}@media (max-width:370px){.hli{gap:0}.hli button{padding:7px 6px;font-size:12.5px}}@media (prefers-reduced-motion:reduce){.sph.win .hic{animation:none}}
 </style>
 
 <div id="app">
@@ -3076,8 +3081,8 @@ function saveBest(won){
 
 /* --- 처음 화면: 중세부터 낭만까지 음악가들이 시대 순서대로 한 줄로 천천히 걸어간다 --- */
 const HM={t:0,W:0,H:0};
-/* 대문 단추 그림: 글자 하나가 점 하나인 도트 그림(트로피·악보책·두루마리·학사모). 캐릭터와 같은 도트 느낌을 낸다 */
-const HIC={'rank': ['...kkkkkkkkkk...', '...kwyyyyyygk...', '.kkkwyyyyyygkkk.', 'kgkkwyyyyyygkkgk', 'kgk.kyyyyygk.kgk', 'kgkkkyyyyygkkkgk', '.kggkkyyyygkggk.', '..kkk.kyygk.kkk.', '.......kgk......', '.......kgk......', '......kyygk.....', '.....kkkkkkk....', '....kbbbbbbbk...', '....kbbbbbbbk...', '....kkkkkkkkk...'], 'dex': ['.kkkkkkk..kkkkkkk.', 'kpppppppkkpppppppk', 'kpllllppkkppnnnnpk', 'kpppppppkkppnppnpk', 'kplllllpkkppnppnpk', 'kpppppppkkpnnpnnpk', 'kpllllppkkpnnpnnpk', 'kpppppppkkpppppppk', 'kttttttpkkpttttttk', 'krrrrrrrttrrrrrrrk', '.kkkkkkkrrkkkkkkk.', '........kk........'], 'help': ['.kkkkkkkkkkkk.', 'kttttttttttttk', '.kkppppppppkk.', '..kpprrrrppk..', '..kprrpprrpk..', '..kppppprrpk..', '..kppprrrppk..', '..kppprrpppk..', '..kppppppppk..', '..kppprrpppk..', '.kkppppppppkk.', 'kttttttttttttk', '.kkkkkkkkkkkk.'], 'tut': ['........kk........', '......kkmmkk......', '....kkmmmmmmkk....', '..kkmmmmmmmmmmkk..', 'kkmmmmmmmmmmmmmmkk', '..kkmmmmmmmmmmkky.', '....kkmmmmmmkk..y.', '....kvkkmmkkvk..y.', '....kvvvkkvvvk..y.', '....kvvvvvvvvk.yyy', '.....kkvvvvkk..yyy', '.......kkkk....y.y']},HICC={k:'#170e0a',w:'#fff6cf',y:'#f4c64e',g:'#b9801f',b:'#7a4a26',p:'#f7ecd0',l:'#b9a67f',n:'#2c4f86',t:'#d3b076',r:'#b5342f',m:'#ff8fc4',v:'#c4558e'},hicU={};
+/* 대문 단추 그림: 글자 하나가 점 하나인 도트 그림(트로피·악보책·상점·학사모와 상점 물건). 캐릭터와 같은 도트 느낌을 낸다 */
+const HIC={'shop': ['..kkkkkkkkkkkk..', '.krrpprrpprrppk.', 'krrppprrpprrpppk', 'krrppprrpprrpppk', 'kkkkkkkkkkkkkkkk', '.kb..........bk.', '.kb.kk....kk.bk.', '.kbkmmk..kyykbk.', '.kbkmmk.kyggybk.', '.kkkkkkkkkkkkkk.', '.kttttttttttttk.', '.ktbttynnyttbtk.', '.ktbttttttttbtk.', '.kkkkkkkkkkkkkk.'], 'spd': ['....kkkk......', '....krrk......', '....krrk..ppp.', '....krrk.pppk.', '....krrrkpppk.', '....krrrrkkk..', '....krrrrrkkk.', '....krryyrrrrk', '....kttttttttk', '....kkkkkkkkkk'], 'atk': ['...........kk.', '..........kppk', '.........kppk.', '........kppk..', '.......kppk...', '......kppk....', '...k.kppk.....', '..kykppk......', '..kyyyk.......', '.kbkyk........', 'kbbk..........', 'kkk...........'], 'def': ['kkkkkkkkkkkk', 'kyyyyyyyyyyk', 'kynnnnnnnnyk', 'kynnnpppnnyk', 'kynnnpnpnnyk', 'kynnnpnpnnyk', 'kynppnppnnyk', '.kynnnnnnyk.', '.kynnnnnnyk.', '..kynnnnyk..', '...kyyyyk...', '....kkkk....'], 'mag': ['.kkkk..kkkk.', 'krrrk..krrrk', 'krrrk..krrrk', 'kpppk..kpppk', 'kkkkk..kkkkk', 'krrrk..krrrk', 'krrrk..krrrk', 'krrrrkkrrrrk', '.krrrrrrrrk.', '..krrrrrrk..', '...kkkkkk...'], 'ally': ['..kkk....kkk..', '.kpppk..kpppk.', '.kpppk..kpppk.', '.kpppk..kpppk.', '..kkk....kkk..', '.knnnk..krrrk.', 'knnnnnkkrrrrrk', 'knnnnnyyrrrrrk', 'knnnnnkkrrrrrk', 'kkkkkkkkkkkkkk'], 'start': ['kkkkkkkkkk', 'kyyyyyyyyk', '.kppppppk.', '.kpttttpk.', '..kpttpk..', '...kttk...', '..kpttpk..', '.kpppttpk.', '.kpttttpk.', 'kyyyyyyyyk', 'kkkkkkkkkk'], 'rank': ['...kkkkkkkkkk...', '...kwyyyyyygk...', '.kkkwyyyyyygkkk.', 'kgkkwyyyyyygkkgk', 'kgk.kyyyyygk.kgk', 'kgkkkyyyyygkkkgk', '.kggkkyyyygkggk.', '..kkk.kyygk.kkk.', '.......kgk......', '.......kgk......', '......kyygk.....', '.....kkkkkkk....', '....kbbbbbbbk...', '....kbbbbbbbk...', '....kkkkkkkkk...'], 'dex': ['.kkkkkkk..kkkkkkk.', 'kpppppppkkpppppppk', 'kpllllppkkppnnnnpk', 'kpppppppkkppnppnpk', 'kplllllpkkppnppnpk', 'kpppppppkkpnnpnnpk', 'kpllllppkkpnnpnnpk', 'kpppppppkkpppppppk', 'kttttttpkkpttttttk', 'krrrrrrrttrrrrrrrk', '.kkkkkkkrrkkkkkkk.', '........kk........'], 'tut': ['........kk........', '......kkmmkk......', '....kkmmmmmmkk....', '..kkmmmmmmmmmmkk..', 'kkmmmmmmmmmmmmmmkk', '..kkmmmmmmmmmmkky.', '....kkmmmmmmkk..y.', '....kvkkmmkkvk..y.', '....kvvvkkvvvk..y.', '....kvvvvvvvvk.yyy', '.....kkvvvvkk..yyy', '.......kkkk....y.y']},HICC={k:'#170e0a',w:'#fff6cf',y:'#f4c64e',g:'#b9801f',b:'#7a4a26',p:'#f7ecd0',l:'#b9a67f',n:'#2c4f86',t:'#d3b076',r:'#b5342f',m:'#ff8fc4',v:'#c4558e'},hicU={};
 function hic(k){/* 도트 그림을 한 번만 만들어 둔다 */
   if(!hicU[k]){const a=HIC[k],c=document.createElement('canvas');c.width=a[0].length;c.height=a.length;const g=c.getContext('2d');a.forEach((w,y)=>[...w].forEach((q,x)=>{if(q!=='.'){g.fillStyle=HICC[q];g.fillRect(x,y,1,1);}}));hicU[k]=c.toDataURL();}
   return `<img class="hic" alt="" src="${hicU[k]}">`;
@@ -3093,10 +3098,62 @@ function titleScreen(){
       <div class="hdf" role="group" aria-label="난이도">${DIFFS.map((d,i)=>`<button class="dif${i===3?' imp':''}${i===DI?' on':''}" aria-pressed="${i===DI}" data-a="diff:${i}">${d.n}</button>`).join('')}</div>
       <p class="hds">${DIFFS[DI].d}${b?`<br><b>최고 기록</b> ${b.won?'클리어 · ':''}${b.era} 시대 ${b.n} · ${fmt(b.t)}`:''}</p>
       <button class="hgo" data-a="begin"><img alt="" src="${IMG.e[0][0]}"><span>시작하기</span><img alt="" src="${IMG.e[1][4]}"></button>
-      <div class="hti"><button class="rk" data-a="rank:${DI}">${hic("rank")}랭킹</button><button class="dx" data-a="dex">${hic("dex")}도감</button><button class="hp" data-a="help">${hic("help")}게임 방법</button><button class="tu" data-a="tut">${hic("tut")}튜토리얼</button></div>
-      <div class="hli"><button data-a="opt">화면 설정</button><button data-a="qr">QR 코드</button><button data-a="fb">개발자에게 보내기</button></div>
+      <div class="hti"><button class="rk" data-a="rank:${DI}">${hic("rank")}랭킹</button><button class="dx" data-a="dex">${hic("dex")}도감</button><button class="hp" data-a="shop">${hic("shop")}상점</button><button class="tu" data-a="tut">${hic("tut")}튜토리얼</button></div>
+      <div class="hli"><button data-a="help">게임 방법</button><button data-a="opt">화면 설정</button><button data-a="qr">QR 코드</button><button data-a="fb">개발자에게 보내기</button></div>
     </div></div>`);
   homeSize();homeDraw(0);
+}
+/* --- 상점: 물건마다 정해진 시대의 문제 두 개를 맞히면 해금된다. 한 번 해금하면 계속 쓰고, 한 게임에 하나만 가져간다 --- */
+const SPK='musician-survival-shop',SHOP=[
+  {k:'spd',n:'날쌘 부츠',d:'이동속도 +10%',e:[3]},
+  {k:'atk',n:'힘찬 지휘봉',d:'공격력 +10%',e:[4]},
+  {k:'def',n:'음표 방패',d:'받는 피해 약 10% 감소',e:[2]},
+  {k:'mag',n:'악보 자석',d:'경험치 수집 범위 +40%',e:[0,1]},
+  {k:'ally',n:'친구 초대장',d:'보조 작곡가 한 명과 함께 시작 (누가 올지는 무작위)',e:[0,1,2,3,4]},
+  {k:'start',n:'시간 여행 모래시계',d:'르네상스 음악가로 시작할 수 있음 (불가능 모드 제외)',e:[1]}],
+  spI=k=>SHOP.find(x=>x.k===k),spE=x=>x.e.length>2?'모든 시대':x.e.map(i=>ERA[i].n).join('·')+' 시대';
+let SPO=[],SPU='',SPQ=null;/* 해금한 물건들, 지금 가져가는 물건, 푸는 중인 문제 */
+try{const v=JSON.parse(localStorage.getItem(SPK)||'{}');SPO=(Array.isArray(v.o)?v.o:[]).filter(spI);SPU=SPO.includes(v.u)?v.u:'';}catch(e){}
+function spSave(){try{localStorage.setItem(SPK,JSON.stringify({o:SPO,u:SPU}));}catch(e){}}
+function openShop(){
+  SPQ=null;
+  show(`<div class="panel shp"><p class="eyebrow">음악 상점</p><h2>돈은 필요 없어요. 퀴즈로 사세요!</h2><p class="lead">두 문제를 모두 맞히면 물건을 얻어요. 한 번 얻으면 계속 내 것이고, 한 게임에 하나만 가져갈 수 있어요.</p>
+    <div class="spg">${SHOP.map(x=>{const o=SPO.includes(x.k),u=SPU===x.k;return `<div class="spi${u?' on':o?' own':''}"><div class="spp">${hic(x.k)}</div><div class="spt"><b>${x.n}</b><small>${x.d}</small>${o?`<button data-a="spu:${x.k}" aria-pressed="${u}">${u?'✔ 가져가는 중':'가져가기'}</button>`:`<p class="spc"><s>99만원</s><strong>퀴즈 2문제!!</strong></p><button class="buy" data-a="spq:${x.k}">${spE(x)} 문제 풀기</button>`}</div></div>`;}).join('')}</div>
+    <button class="btn ghost" data-a="title" style="margin-top:14px">◀ 처음으로</button></div>`);
+}
+/* 문제 두 개: 곡 설명 보고 음악가 맞히기, 설명 보고 곡 맞히기. 보기는 되도록 같은 시대에서 골라 시대만으로 답이 드러나지 않게 한다 */
+function spMake(x){
+  const pk=a=>a[Math.random()*a.length|0],eo=p=>C[Object.keys(C).find(k=>C[k].pool===p)].era,P=Object.keys(POOL),near=P.filter(p=>x.e.includes(eo(p))),used=new Set();
+  const oth=(p,n)=>{const w=x.e.length>2?P.filter(q=>eo(q)===eo(p)):near,a=shuffle(w.filter(q=>q!==p));return a.concat(shuffle(P.filter(q=>q!==p&&!a.includes(q)))).slice(0,n);};
+  const ws=t=>t.replace(/[^가-힣 ]/g,' ').split(/\s+/).filter(w=>w.length>1),fst=p=>owner(p).split(' ')[0],hide=(t,p)=>t.split(fst(p)).join('○○○');
+  const A=near.flatMap(p=>POOL[p].filter(y=>!y[0].includes(fst(p))).map(y=>[p,y])),B=near.flatMap(p=>POOL[p].filter(y=>!ws(y[0]).some(w=>y[1].includes(w))).map(y=>[p,y]));
+  const b=pk(B);used.add(b[1][0]);const a=pk(A.filter(z=>!used.has(z[1][0])).length?A.filter(z=>!used.has(z[1][0])):A);
+  return shuffle([
+    {q:`다음 곡과 관련 깊은 음악가는 누구일까요?<b class="qs">${shT(a[1][0])}</b><span class="qx">${hide(a[1][1],a[0])}</span>`,o:shuffle([{t:owner(a[0]),ok:1},...oth(a[0],2).map(k=>({t:owner(k)}))]),s:owner(a[0]),ex:a[1][1]},
+    {q:`설명을 읽고 알맞은 곡을 고르세요.<span class="qx">${hide(b[1][1],b[0])}</span>`,o:shuffle([{t:shT(b[1][0]),ok:1},...oth(b[0],2).map(k=>({t:shT(pk(POOL[k])[0])}))]),s:shT(b[1][0]),ex:owner(b[0])+'의 대표곡이에요. '+b[1][1]}]);
+}
+function spStart(k){const x=spI(k);if(!x||SPO.includes(k))return;SPQ={x,i:0,Q:spMake(x),done:false};spShow();}
+function spShow(){
+  const z=SPQ,q=z.Q[z.i];z.done=false;
+  show(`<div class="panel shp"><div class="sph">${hic(z.x.k)}<p><span>${z.x.n}</span><b>${z.i+1}번째 문제 <i>/ 2</i></b></p></div><div class="spz">${q.q}</div>
+    <div class="cards">${q.o.map((o,i)=>`<button class="card" data-a="spa:${i}"><kbd>${i+1}</kbd><span class="t">${o.t}</span></button>`).join('')}</div>
+    <button class="btn ghost" data-a="shop" style="margin-top:14px">◀ 상점으로</button></div>`);
+}
+function spAns(i){
+  const z=SPQ;if(!z||z.done)return;const q=z.Q[z.i];if(!q.o[i])return;z.done=true;const ok=!!q.o[i].ok,win=ok&&z.i===1;
+  if(win){SPO.push(z.x.k);SPU=z.x.k;spSave();}sfx(win?'win':ok?'ok':'bad');
+  show(`<div class="panel shp"><div class="sph${win?' win':''}">${hic(z.x.k)}<p><span>${z.x.n}</span><b>${win?'해금했어요!':ok?'정답! 이제 한 문제 남았어요':'아쉬워요'}</b></p></div>
+    <p class="verdict ${ok?'ok':'bad'} sm">정답은 ${q.s}</p><p class="expl">${q.ex}</p>
+    ${win?`<p class="hnl"><span>${z.x.d}</span>다음 게임부터 가져가요. 상점에서 언제든 바꿀 수 있어요.</p>`:ok?'':'<p class="hnl">설명을 잘 읽고 다시 도전해 보세요. 문제는 새로 나와요.</p>'}
+    ${win?'<button class="btn" data-a="shop">상점 더 보기</button><button class="btn ghost" data-a="title" style="margin-left:8px">◀ 처음으로</button>':ok?'<button class="btn" data-a="spn">다음 문제</button>':`<button class="btn" data-a="spq:${z.x.k}">다시 도전</button><button class="btn ghost" data-a="shop" style="margin-left:8px">◀ 상점으로</button>`}</div>`);
+}
+function spNext(){const z=SPQ;if(!z||!z.done||z.i)return;z.i=1;spShow();}
+function spUse(k){if(!SPO.includes(k))return;SPU=SPU===k?'':k;spSave();sfx('tick');openShop();}
+/* 게임을 시작할 때 가져온 물건을 적용한다. 돌려주는 값은 화면에 띄울 안내 */
+function spApply(){
+  const x=SPU&&spI(SPU);if(!x||x.k==='start')return '';
+  if(x.k==='ally')return x.n+': '+josa(C[spawnHelper()].n,'이','가')+' 함께 싸워요';
+  const f={spd:'spdB',atk:'atkB',def:'defB',mag:'magB'}[x.k];G[f]=(G[f]||0)+2;return x.n+': '+x.d;
 }
 function helpScreen(){show(`<div class="panel"><p class="eyebrow">게임 방법</p><h2>대표곡을 맞혀 진화하라</h2>
     <p class="lead">클래식 음악의 발전을 막으려는 어둠의 음악단이 대가들을 암살하러 몰려와요. 단원들을 물리치며 음악사를 거슬러 오르내리는 서바이벌 게임이에요.</p>
@@ -3106,6 +3163,7 @@ function helpScreen(){show(`<div class="panel"><p class="eyebrow">게임 방법<
       <li><b>진화</b> 대표곡을 다 모으면 다음 시대로 진화해요. 판마다 무작위로 나오는 음악가 둘 중 하나를 고르세요.</li>
       <li><b>공격 쌓기</b> 진화해도 이전 음악가의 공격은 그대로 남아, 새 공격이 더해져요.</li>
       <li><b>대표곡 연주</b> 곡 이름 단추가 금빛으로 차면 단추나 스페이스를 누르세요. 그 곡이 울려 퍼지며 강한 공격이 나가요.</li>
+      <li><b>상점</b> 처음 화면의 상점에서 퀴즈 두 문제를 맞히면 게임에 가져갈 물건을 얻어요.</li>
       <li><b>클리어</b> 낭만 시대 음악가로 120초를 버티면 살아남게 돼요.<br>(바로크의 몬테베르디로는 180초를 버텨야 해요)</li>
     </ul>
     <button class="btn" data-a="tut" style="margin:0 8px 0 0">🎓 튜토리얼 해 보기</button><button class="btn ghost" data-a="sto" style="margin:0 8px 0 0">이야기 보기</button><button class="btn ghost" data-a="title" style="margin-top:0">◀ 처음으로</button></div>`);}
@@ -3280,11 +3338,11 @@ function pickStart(){
   if(DI===3)return impIntro();
   auInit();G=mk('guido');G.diff=DI;G.mode='sel';
   bgCur.bg=hex(ERA[0].bg);bgCur.ln=hex(ERA[0].ln);
-  G.selOpts=['guido','gregorio'];
+  G.selOpts=['guido','gregorio',...(SPU==='start'?ERAIDS[1]:[])];
   show(`<div class="panel">
-    <p class="eyebrow">중세 시대 · ${DIFFS[DI].n}</p>
-    <h2>시작할 음악가를 고르세요</h2>${GFT?'<p class="hnl"><span>만점 보상</span>'+(gftRank(GFT)===3?'시작할 음악가를 고르면, 함께할 보조 작곡가도 고를 수 있어요.':GFN[gftRank(GFT)]+' 상태로 시작해요.')+'</p>':''}
-    <div class="cards two">${G.selOpts.map((id,i)=>`<button class="card" data-a="start:${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[0].tx};padding-left:30px">${ERA[C[id].era].n}</span>
+    <p class="eyebrow">${SPU==='start'?'중세·르네상스':'중세'} 시대 · ${DIFFS[DI].n}</p>
+    <h2>시작할 음악가를 고르세요</h2>${GFT?'<p class="hnl"><span>만점 보상</span>'+(gftRank(GFT)===3?'시작할 음악가를 고르면, 함께할 보조 작곡가도 고를 수 있어요.':GFN[gftRank(GFT)]+' 상태로 시작해요.')+'</p>':''}${SPU?`<p class="hnl"><span>${spI(SPU).n}</span>${spI(SPU).d}</p>`:''}
+    <div class="cards two">${G.selOpts.map((id,i)=>`<button class="card" data-a="start:${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[C[id].era].tx};padding-left:30px">${ERA[C[id].era].n}</span>
       <b style="padding-left:30px">${C[id].n}</b><small>${C[id].yr}</small>
       <p><span>공격</span> ${C[id].ad}${C[id].fx?` <i>(${C[id].fx})</i>`:''}</p><p><span>시대 특징</span> ${C[id].tr}</p></button>`).join('')}</div>
     <button class="btn ghost" data-a="title" style="margin-top:12px">◀ 처음으로</button>
@@ -3330,8 +3388,9 @@ function startGame(id,gf){
   if(SONGPLAY||MELPLAY)stopSong();
   auInit();
   setEvo(DI===3);if(DI===3)id=IMPSEQ[0];G=mk(id);G.diff=DI;G.mode='play';hide();
-  bgCur.bg=hex(ERA[0].bg);bgCur.ln=hex(ERA[0].ln);
+  bgCur.bg=hex(ERA[C[id].era].bg);bgCur.ln=hex(ERA[C[id].era].ln);
   if(gr){if(gr===1)G.spdB=1;else G.magB=1;giftSet(0);toast('만점 보상! '+(gr===1?'이동속도 +5%':'자석: 경험치 수집 범위 +20%'));}
+  const it=spApply();if(it)toast((G.msg&&gr?G.msg.s+' · ':'')+it);
 }
 
 /* --- 튜토리얼: 이동 → 레벨업 → 진화 → 대표곡 연주, 네 단계를 빠르게 해 본다 --- */
@@ -5533,6 +5592,8 @@ modal.addEventListener('click',ev=>{auInit();
     else if(a.startsWith('ply:')){const q=a.split(':');shPlay(b,q[1],+q[2]);}
     else if(a==='giveup')over();
     else if(a==='help')helpScreen();
+    else if(a==='shop')openShop();else if(a==='spn')spNext();
+    else if(a.startsWith('spq:'))spStart(a.slice(4));else if(a.startsWith('spa:'))spAns(+a.slice(4));else if(a.startsWith('spu:'))spUse(a.slice(4));
     else if(a==='opt')optScreen();
     else if(a==='hmu'){$('mu').click();b.textContent=AU.mute?'소리 끔':'소리 켬';}
     else if(a==='rksend')rkSend();
@@ -5555,6 +5616,7 @@ addEventListener('keydown',e=>{auInit();
   if(G.mode==='quiz'&&'123'.includes(k)&&k)answer(+k-1);
   if(G.mode==='iq'&&'123'.includes(k)&&k)answer(+k-1);
   else if(G.mode==='nq'&&'123'.includes(k)&&k)nukeAnswer(+k-1);
+  else if(SPQ&&!SPQ.done&&G.mode==='title'&&$('modal').querySelector('[data-a^="spa:"]'))spAns(+k-1);
   else if(G.mode==='sel'&&G.selOpts[+k-1])startGame(G.selOpts[+k-1]);
   else if(G.mode==='cele'&&(k==='enter'||k===' '))closeCele();
   else if(G.mode==='cq'&&'123'.includes(k)&&k)cqAnswer(+k-1);
