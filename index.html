@@ -678,13 +678,13 @@ function boomAt(x,y,R,d){
   G.fxs.push({k:'boom',x,y,R,t:0,d:.42,col});shards(x,y,10,col,R*2.6,null,0,4.5,.5);
   for(const e of G.enemies){const dx=e.x-x,dy=e.y-y,rr=R+e.r;if(dx*dx+dy*dy<rr*rr)hurtBy(e,d,col,'b');}
 }
-/* 팔레스트리나: 주위를 천천히 도는 4개의 곡선 날 */
+/* 팔레스트리나: 주위를 도는 4개의 곡선 날 */
 function fanArcs(){
   const out=[];
   for(const wp of G.weapons){
     const w=C[wp.id].w;if(w.t!=='fan')continue;
     const sc=1+.03*G.power;
-    for(let i=0;i<4;i++)out.push({b:G.fanA+i*Math.PI/2,r0:18*sc,len:75*sc,sw:.55,dmg:w.dmg*pm(),col:C[wp.id].col});
+    for(let i=0;i<4;i++)out.push({b:G.fanA+i*Math.PI/2,r0:18*sc,len:75*sc,sw:.55,dmg:w.dmg*pm(),col:'#b44dff'});/* 파란 바닥과 구분되는 보라 */
   }
   return out;
 }
@@ -1128,7 +1128,7 @@ function weaponStep(dt){
   /* 주위를 도는 음표 */
   G.orbA+=dt*1.9;
   hnStep(dt);
-  G.fanA=(G.fanA||0)+dt*1.32;
+  G.fanA=(G.fanA||0)+dt*1.716;
   for(const f of fanArcs()){
     const fp=[];for(let k=0;k<=8;k++)fp.push(fanPt(f,k/8));/* 날개 위 9점은 프레임당 한 번만 계산 */
     const reach=f.r0+f.len+9;
@@ -1137,7 +1137,7 @@ function weaponStep(dt){
       const ex=e.x-G.x,ey=e.y-G.y,rm=reach+e.r;if(ex*ex+ey*ey>rm*rm)continue;/* 날개가 닿을 수 없는 먼 적은 건너뜀 */
       let hit=false;
       for(let k=0;k<=8&&!hit;k++){const q=fp[k],dx=e.x-q[0],dy=e.y-q[1],rr=e.r+9;if(dx*dx+dy*dy<rr*rr)hit=true;}
-      if(hit){hurtBy(e,f.dmg,f.col,'s',Math.atan2(e.y-G.y,e.x-G.x)+Math.PI/2);e.fn=.5;}
+      if(hit){hurtBy(e,f.dmg,f.col,'s',Math.atan2(e.y-G.y,e.x-G.x)+Math.PI/2);e.fn=.385;/* 도는 속도에 맞춘 간격. 더 길면 두 번째로 때리기 전에 날개가 지나가 버린다 */}
     }
   }
   for(const p of orbs()){
@@ -2607,8 +2607,8 @@ function drawFx(camX,camY){
   for(const f of fanArcs()){
     if(!FXO.low)for(let j=3;j>0;j--){const h=Object.assign({},f,{b:f.b-.1*j});ctx.globalAlpha=.24-.06*j;ctx.strokeStyle=f.col;ctx.lineWidth=12;ctx.lineCap='round';ctx.beginPath();for(let k=0;k<=8;k++){const q=fanPt(h,k/8);ctx.lineTo(q[0]-camX,q[1]-camY);}ctx.stroke();}
     const pts=[];for(let k=0;k<=12;k++){const q=fanPt(f,k/12);pts.push([q[0]-camX,q[1]-camY]);}
-    ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=f.col;
-    for(const [al,lw] of [[.35,17],[.95,9]]){ctx.globalAlpha=al;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.stroke();}
+    ctx.lineCap='round';ctx.lineJoin='round';
+    for(const [al,lw,cl] of [[.75,14,'#1f0638'],[1,9,f.col]]){ctx.globalAlpha=al;ctx.strokeStyle=cl;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.stroke();}
     ctx.strokeStyle='#fff';ctx.globalAlpha=.95;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(pts[1][0],pts[1][1]);for(let k=2;k<pts.length-1;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.stroke();
     ctx.globalAlpha=1;ctx.lineCap='butt';
   }
