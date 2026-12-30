@@ -111,7 +111,7 @@ h2{font-size:22px}
 .hdf{display:flex;gap:7px}.hdf button{flex:1;padding:7px 2px;border:1px solid #7a6540;border-radius:2px;background:none;color:#eadfc8;font-weight:700;font-size:15px;white-space:nowrap}.hdf .imp{color:#f09a8e}.hdf .on{color:#f0cc74;border-color:var(--gold);background:#c9a24a1f}.hdf .imp.on{color:#ff9a8e;border-color:#c0503f;background:#c0503f1f}
 .hds{margin:8px 0 10px;font-size:13px;line-height:1.5;color:#e2d5bd;word-break:keep-all;text-shadow:0 1px 3px #000}.hds b{color:#e6bf62;font-weight:400}
 .hgo{display:block;width:100%;padding:14px;border:1px solid var(--gold);border-radius:2px;font:700 23px/1.35 var(--f-display);letter-spacing:.24em;text-indent:.24em;color:var(--ink);background:var(--gold)}.hgo:active{background:#e6bf62}
-.hti{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 0}.hti button{padding:11px 2px;font-size:15px;font-weight:700;color:#f6ecd8;background:#3a2c20;border:1px solid #8d7443;border-radius:2px;white-space:nowrap}.hti button:active{border-color:var(--gold)}
+.hti{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 0}.hti button{padding:11px 2px;font-size:15px;font-weight:700;color:#f6ecd8;background:#3a2c20;border:1px solid #8d7443;border-radius:2px;white-space:nowrap}.hti .tu{color:#ff9ccb}.hti button:active{border-color:var(--gold)}
 .hli{margin:8px 0 0;display:flex;justify-content:center;gap:4px}.hli button{padding:7px 9px;background:none;border:0;font-size:13.5px;color:#ddd0b6;text-decoration:underline;text-decoration-color:#8d7443;text-underline-offset:4px}
 @media (max-height:690px){.htop{padding-top:42px}.home h1 span{font-size:23px}.home h1 .big{font-size:44px}.hk{margin-top:2px;font-size:12.5px}.hmid{min-height:140px}.hgo{padding:9px;font-size:20px}.hti{margin-top:8px}}
 @media (min-width:900px) and (min-height:600px){.htop{padding-top:32px}.home h1 span,.home h1 .big{font-size:58px}.home h1 .big{margin-left:.1em}.hk{font-size:15px}.hbot{padding-bottom:20px}}
@@ -3034,7 +3034,7 @@ function titleScreen(){
       <div class="hdf" role="group" aria-label="난이도">${DIFFS.map((d,i)=>`<button class="dif${i===3?' imp':''}${i===DI?' on':''}" aria-pressed="${i===DI}" data-a="diff:${i}">${d.n}</button>`).join('')}</div>
       <p class="hds">${DIFFS[DI].d}${b?`<br><b>최고 기록</b> ${b.won?'클리어 · ':''}${b.era} 시대 ${b.n} · ${fmt(b.t)}`:''}</p>
       <button class="hgo" data-a="begin">시작하기</button>
-      <div class="hti"><button data-a="rank:${DI}">랭킹</button><button data-a="dex">도감</button><button data-a="tut">튜토리얼</button><button data-a="help">게임 방법</button></div>
+      <div class="hti"><button data-a="rank:${DI}">랭킹</button><button data-a="dex">도감</button><button data-a="help">게임 방법</button><button class="tu" data-a="tut">튜토리얼</button></div>
       <div class="hli"><button data-a="opt">화면 설정</button><button data-a="qr">QR 코드</button><button data-a="fb">개발자에게 보내기</button></div>
     </div></div>`);
   homeSize();homeDraw(0);
