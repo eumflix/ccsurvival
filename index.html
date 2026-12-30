@@ -190,6 +190,7 @@ h2{font-size:22px}
 @media (max-width:520px){.hnp{grid-template-columns:118px 1fr;gap:0 13px}.hnf{width:112px;height:140px}.hnh{font-size:17.5px}.hnw{font-size:13.5px}}
 #modal .ev{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}#modal .ev>.mug{position:absolute;right:12px;top:10px;margin:0;width:54px;height:64px}#modal .ev>small{margin:0;padding-left:38px}
 @media (min-width:521px){#modal .ev p{margin-top:9px}}
+.pi b{color:#1f447d}.gfb{margin-top:12px;padding:14px;border:3px double #c79a2e;border-radius:6px;background:#fff3cf;text-align:center;color:#2b2419}.gfb[hidden]{display:none}.gfb p{margin:0;font-size:15.5px;line-height:1.55}.gfb p b{display:block;font:700 22px/1.4 var(--f-display);color:#9a5b00}.gfb>div{display:flex;justify-content:center;gap:4px;margin:8px 0}.gfb button{width:100%;padding:12px;border:0;border-radius:6px;background:#1f447d;color:#fff;font:700 17px var(--f-display);cursor:pointer}
 </style>
 
 <div id="app">
@@ -3159,7 +3160,7 @@ function pickStart(){
   G.selOpts=['guido','gregorio'];
   show(`<div class="panel">
     <p class="eyebrow">중세 시대 · ${DIFFS[DI].n}</p>
-    <h2>시작할 음악가를 고르세요</h2>
+    <h2>시작할 음악가를 고르세요</h2>${GFT?'<p class="hnl"><span>만점 보상</span>시작할 음악가를 고르면, 함께할 보조 작곡가도 고를 수 있어요.</p>':''}
     <div class="cards two">${G.selOpts.map((id,i)=>`<button class="card" data-a="start:${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[0].tx};padding-left:30px">${ERA[C[id].era].n}</span>
       <b style="padding-left:30px">${C[id].n}</b><small>${C[id].yr}</small>
       <p><span>공격</span> ${C[id].ad}${C[id].fx?` <i>(${C[id].fx})</i>`:''}</p><p><span>시대 특징</span> ${C[id].tr}</p></button>`).join('')}</div>
@@ -3173,7 +3174,24 @@ function pauseGame(){
     <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px"><button class="btn" data-a="resume" style="margin:0">계속하기</button><button class="btn ghost" data-a="quit" style="margin:0">메인으로 나가기</button><button class="btn ghost" data-a="fb" style="margin:0">개발자에게 보내기</button></div>${fxoBtns()}</div>`);
 }
 function resumeGame(){if(G.mode!=='pause')return;G.mode='play';hide();}
-function startGame(id){
+/* --- 학습지 보상: 복습 문제를 모두 맞히면 다음 게임을 함께할 보조 작곡가를 고른다(한 번에 한 장만 가진다) --- */
+const GFK='musician-survival-gift';let GFT=false;
+try{GFT=localStorage.getItem(GFK)==='1';}catch(e){}
+function giftSet(v){GFT=v;try{if(v)localStorage.setItem(GFK,'1');else localStorage.removeItem(GFK);}catch(e){}}
+function openGift(id){
+  G.mode='sel';G.selOpts=[];G.gst=id;
+  const gs=ERA.map((e,i)=>({e,ids:DEXIDS.filter(k=>k!=='monteverdi2'&&C[k].era===i)}));
+  show(`<div class="panel"><p class="eyebrow">학습지 만점 보상</p><h2>함께할 보조 작곡가를 고르세요</h2><p class="lead">고른 음악가가 처음부터 곁에서 함께 싸워요.</p>
+    <button class="btn ghost" data-a="gift:" style="margin:4px 0 6px">이번에는 혼자 시작 (보상은 남겨 두기)</button>
+    ${gs.map(g=>`<p class="dxh" style="color:${g.e.tx}">${g.e.n}</p><div class="cards two">${g.ids.map(k=>`<button class="card dxc" data-a="gift:${k}">${mug(k)}<span><b>${C[k].n}</b><small>${C[k].ad}</small></span></button>`).join('')}</div>`).join('')}
+  </div>`);
+}
+function giftGo(h){
+  if(G.mode!=='sel'||!G.gst)return;const id=G.gst;startGame(id,h);
+  if(h&&GFT){giftSet(false);spawnHelper(h);G.msg={s:'보조 작곡가 '+josa(C[h].n,'과','와')+' 함께 시작해요',t:3};}
+}
+function startGame(id,gf){
+  if(gf==null&&GFT){openGift(id);return;}/* 보상이 있으면 먼저 보조 작곡가를 고르게 한다 */
   if(SONGPLAY||MELPLAY)stopSong();
   auInit();
   setEvo(DI===3);if(DI===3)id=IMPSEQ[0];G=mk(id);G.diff=DI;G.mode='play';hide();
@@ -3620,8 +3638,8 @@ function sheet(won){
     <h2><i>${Q.length?2:1}</i>내가 만난 음악가</h2><p class="pi">${big?'이름을 누르면 자세한 내용이 펼쳐져요.':'시대 순서대로 따라가며 읽어 보세요. ▶를 누르면 곡을 들을 수 있어요.'}</p>
     <div class="ln">${ids.map(id=>{const c=C[id],hd=c.era!==le?`<h3 class="e${c.era}">${ERA[c.era].n} 시대</h3>`:'';le=c.era;const po=POOL[c.pool],got=po.map((x,i)=>[x,i]).filter(([x])=>g.learned.some(l=>l[1]===x[0])),no=po.map((x,i)=>[x,i]).filter(([x])=>!g.learned.some(l=>l[1]===x[0])),pid=id==='monteverdi2'?'monteverdi':id,pl=i=>`<button class="pp" data-a="ply:${c.pool}:${i}" aria-label="곡 듣기">▶ 듣기</button>`;
       return `${hd}<details class="cm" ${big?'':'open'}><summary>${PORTD[pid]?`<img src="${PORTD[pid]}" alt="">`:''}<span><b>${c.n}</b><small>${c.yr}</small></span></summary><p class="ct">${c.tr}</p>${got.map(([x,i])=>`<div class="sg"><p><b>${shT(x[0])}</b>${pl(i)}</p><p class="sx">${x[1]}</p></div>`).join('')}${no.length?`<p class="mo">${got.length?'더 알아 둘 대표곡':'대표곡'}</p><ul class="ms">${no.map(([x,i])=>`<li>${shT(x[0])}${pl(i)}</li>`).join('')}</ul>`:''}${c.note?`<p class="nt">${c.note.replace(/^주석: /,'※ ')}</p>`:''}</details>`;}).join('')}</div>
-    <h2><i>${Q.length?3:2}</i>스스로 확인하기</h2><p class="pi">답을 누르면 바로 채점돼요.</p>
-    <ol class="st">${g.st.map((x,n)=>`<li id="st${n}"><div class="sq">${x.q}</div><div class="so">${x.o.map((o,i)=>`<button data-a="st:${n}:${i}"><i>${num[i]}</i>${o.t}</button>`).join('')}</div><p class="se" hidden></p></li>`).join('')}</ol><p class="sr" id="sres" role="status"></p>
+    <h2><i>${Q.length?3:2}</i>스스로 확인하기</h2><p class="pi">답을 누르면 바로 채점돼요. <b>${GFT?"이미 받아 둔 보상이 있어요. 다음 게임에서 보조 작곡가를 고를 수 있어요.":"모두 맞히면 다음 게임에서 원하는 보조 작곡가를 고를 수 있어요!"}</b></p>
+    <ol class="st">${g.st.map((x,n)=>`<li id="st${n}"><div class="sq">${x.q}</div><div class="so">${x.o.map((o,i)=>`<button data-a="st:${n}:${i}"><i>${num[i]}</i>${o.t}</button>`).join('')}</div><p class="se" hidden></p></li>`).join('')}</ol><p class="sr" id="sres" role="status"></p><div class="gfb" id="gfb" hidden></div>
   </div>`;
 }
 function shAnswer(n,i){
@@ -3629,6 +3647,11 @@ function shAnswer(n,i){
   li.querySelectorAll('button').forEach((b,k)=>{b.disabled=true;if(x.o[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('no');});
   const e=li.querySelector('.se');e.hidden=false;e.textContent=(ok?'맞았어요! ':'아쉬워요. ')+x.ex;
   if(G.stn===G.st.length)$('sres').textContent=`${G.st.length}문제 중 ${G.sto}문제 정답! `+(G.sto===G.st.length?'참 잘했어요!':'틀린 문제를 한 번 더 읽어 보세요.');
+  if(G.stn===G.st.length&&G.sto===G.st.length){
+    giftSet(true);sfx('win');const f=$('gfb');f.hidden=false;
+    f.innerHTML=`<p><b>만점 보상!</b>다음 게임에서 원하는 보조 작곡가를 골라 함께 시작할 수 있어요.</p><div>${shuffle(DEXIDS.filter(k=>k!=='monteverdi2')).slice(0,5).map(mug).join('')}</div><button data-a="again">보조 작곡가 고르러 가기</button>`;
+    f.scrollIntoView({block:'center',behavior:FXO.low?'auto':'smooth'});
+  }
 }
 let PLB=null;
 function shPlay(b,pool,i){
@@ -5347,6 +5370,7 @@ modal.addEventListener('click',ev=>{auInit();
     const a=b.dataset.a;
     if(a==='impq')impQuiz();
     else if(a==='tut'||a==='tutagain')startTut();
+    else if(a.startsWith('gift:'))giftGo(a.slice(5));
     else if(a.startsWith('start:'))startGame(a.slice(6));
     else if(a==='next')closeResult();
     else if(a==='begin')pickStart();
