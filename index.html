@@ -221,6 +221,8 @@ h2{font-size:22px}
 .drs>i{position:absolute;left:50%;bottom:8px;width:9px;height:9px;background:#f4c64e;opacity:0;animation:drb .7s .52s ease-out}.drs>i:nth-of-type(1){--x:-120px;--y:-70px}.drs>i:nth-of-type(2){--x:-75px;--y:-120px;background:#f7ecd0}.drs>i:nth-of-type(3){--x:-25px;--y:-95px;background:#b5342f}.drs>i:nth-of-type(4){--x:35px;--y:-130px}.drs>i:nth-of-type(5){--x:85px;--y:-85px;background:#f7ecd0}.drs>i:nth-of-type(6){--x:125px;--y:-55px;background:#b5342f}.drp p{margin:14px 0 2px;font:700 24px/1.4 var(--f-display);color:#ff9d8a;opacity:0;animation:drv .2s .6s forwards}
 @keyframes drf{0%{transform:translateY(-190px) rotate(0)}96%{opacity:1;transform:translateY(0) rotate(38deg)}100%{opacity:0;transform:translateY(0) rotate(38deg)}}@keyframes drv{to{opacity:1}}@keyframes drl{to{transform:translate(-34px,8px) rotate(-38deg)}}@keyframes drr{to{transform:translate(34px,8px) rotate(42deg)}}@keyframes drb{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}}@keyframes drq{25%{transform:translateY(7px)}50%{transform:translateY(-4px)}75%{transform:translateY(2px)}}
 @media (prefers-reduced-motion:reduce){.drp{animation:none}}@media (max-height:480px){.drs{height:150px}}
+.hdf button{flex:1 1 auto;padding-left:5px;padding-right:5px}.rkt .btn{flex:1 1 auto}@media (max-width:420px){.rkt{gap:4px}.rkt .btn{font-size:14px;padding-left:3px;padding-right:3px}.hdf{gap:5px}}
+@media (max-width:350px){.rkt .btn{font-size:12px;letter-spacing:-.03em}}
 </style>
 
 <div id="app">
@@ -573,8 +575,11 @@ const DIFFS=[
   {n:'쉬움',sp:1.7,hp:.8,dm:.75,cap:360,d:'약한 적이 우르르 몰려와 시원하게 터져요.'},
   {n:'보통',sp:2.4,hp:1.2,dm:1.2,cap:480,d:'적이 조금 더 많고 단단해요.'},
   {n:'어려움',sp:3,hp:1.6,dm:1.5,cap:560,d:'적이 더 많고, 훨씬 단단하고 아파요.'},
-  {n:'불가능',sp:3.5,xs:2.5,hp:2,dm:1.8,cap:640,d:'시대 순서대로 모든 작곡가를 거쳐야 하고(순서는 판마다 무작위), 보스가 쉴 새 없이 몰려와요.'}
+  {n:'불가능',sp:3.5,xs:2.5,hp:2,dm:1.8,cap:640,d:'시대 순서대로 모든 작곡가를 거쳐야 하고(순서는 판마다 무작위), 보스가 쉴 새 없이 몰려와요.'},
+  {n:'매우 어려움',sp:3.25,hp:1.8,dm:1.65,cap:600,d:'어려움을 이겨 낸 사람을 위한 도전이에요. 적이 쉴 틈 없이 몰려오고 더 단단해요.'}
 ];
+/* 번호 3은 불가능, 4는 매우 어려움. 이미 쌓인 기록이 번호로 저장돼 있어 번호는 그대로 두고 보이는 순서만 정한다 */
+const DORD=[0,1,2,4,3];
 let DI=0;
 const dif=()=>DIFFS[G?G.diff:DI];
 /* 그림 자리: 나중에 이미지(data URI)를 넣으면 벡터 그림 대신 쓰인다. e[0..3]=적 종류, p[음악가 id]=캐릭터 */
@@ -597,8 +602,8 @@ const xpNeed=l=>G.tut?(G.tut.s===7?1e9:3):(8+3*l)*(G.diff===3&&impK()===0?2:(dif
 const pm=()=>(1+.1*G.power)*(1+.05*(G.atkB||0))*(G.hown?[.2,.4,.6,.8,1][C[G.cid].era]:1);/* 보조 작곡가는 플레이어가 도달한 시대에 따라 강해진다 */
 const dfm=()=>1/(1+.05*(G.defB||0));
 const NOPJ=['hand','fan','ring','shadow','orbit','zone','summon'];
-const eraRed=()=>G.diff<3&&!G.demo?1-[.02,.04,.06][G.diff]*C[G.cid].era-(G.diff<2&&C[G.cid].era===4?.1:0):1;/* 시대당 몹이 받는 피해 감소. 쉬움·보통은 낭만에서 10% 더 단단해진다 */
-const eraSp=()=>G.diff<2?(C[G.cid].era>=3?1.2:1):G.diff===2?(C[G.cid].era<3?1.2:1):1;/* 적 등장 속도: 쉬움·보통은 고전부터 +20%, 어려움은 반대로 고전 전까지 +20% */
+const eraRed=()=>G.diff!==3&&!G.demo?1-[.02,.04,.06,0,.07][G.diff]*C[G.cid].era-(G.diff<2&&C[G.cid].era===4?.1:0):1;/* 시대당 몹이 받는 피해 감소. 쉬움·보통은 낭만에서 10% 더 단단해진다 */
+const eraSp=()=>G.diff<2?(C[G.cid].era>=3?1.2:1):G.diff!==3?(C[G.cid].era<3?1.2:1):1;/* 적 등장 속도: 쉬움·보통은 고전부터 +20%, 어려움은 반대로 고전 전까지 +20% */
 const cdm=()=>Math.max(.25,Math.max(.45,Math.pow(.96,G.power))/(1+.05*(G.asB||0)));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -806,7 +811,7 @@ function drawEliteTent(camX,camY){
 function bossUpdate(dt){
   if(!inBoss()&&!(G.boss&&G.boss.pan)){if(G.boss){G.boss=null;G.eb=[];G.enemies=G.enemies.filter(e=>e.boss==null);}return;}
   ensureBoss();
-  const left=G.romT!=null?G.winT-(G.t-G.romT):1e9,D=dif(),sc=[1.25,1,.85][G.diff]||1;
+  const left=G.romT!=null?G.winT-(G.t-G.romT):1e9,D=dif(),sc=[1.25,1,.85,1,.78][G.diff]||1;
   for(let i=0;i<G.boss.bs.length;i++){
     const bs=G.boss.bs[i],kind=bs.kind??i,col=BOSSES[kind].col;
     const slot=i<3?(FB[G.diff]||FB[0]).indexOf(i):-1;
@@ -835,7 +840,7 @@ function bossUpdate(dt){
   }
 }
 /* --- 중간보스: 어려움 · 낭만 시대 진입 후 4·24·44·64초에 한 마리씩 (체력 1000, 3초마다 부채꼴 4발) --- */
-const MBS=[[0],[0,1],[0,1,2,3]],FB=[[1],[1,2],[0,1,2]],MB_COL=['#ff6b8a','#c8d0ff','#ffb347','#ff4d6d'],MB_NM=['반가면','전면가면','가면 부채','가면 카드'];
+const MBS=[[0],[0,1],[0,1,2,3],,[0,1,2,3]],FB=[[1],[1,2],[0,1,2],,[0,1,2]],MB_COL=['#ff6b8a','#c8d0ff','#ffb347','#ff4d6d'],MB_NM=['반가면','전면가면','가면 부채','가면 카드'];
 function spawnMid(j,fa){
   const D=dif(),ang=fa!=null?fa:j*1.5708+rnd(-.4,.4),d=Math.hypot(W,H)/2+60,T=ETYPE[4],hp=T.hp*(D.hp||1)*(1+.08*impK());
   G.enemies.push({x:G.x+Math.cos(ang)*d,y:G.y+Math.sin(ang)*d,type:4,v:j,mid:j,hp,mhp:hp,r:T.r,sp:T.sp,dmg:T.dmg*D.dm,xp:0,orb:0,flash:0,ph:rnd(0,6.283),dead:false,ac:0,sh:0,fn:0,bt:0,bc:0,bn:0});
@@ -1192,11 +1197,11 @@ function step(dt){
   }else if(G.tut){tutStep(dt);
   }else if(G.spawnT<=0){
     const D=dif();
-    G.spawnT=Math.max(.07,Math.max(.26,1-G.t*.0035)/(D.sp*eraSp()*(fin()?1.5:1)*(G.diff===3?1+Math.max(0,1-G.t/240)*1.2:1)*(G.diff<3&&G.t<120?1+[.3,.35,.6][G.diff]*(1-G.t/120):1)));/* 120초 전 초반 가속: 쉬움 +30%·보통 +35%·어려움 +60%에서 120초에 0으로 줄어든다 */
+    G.spawnT=Math.max(.07,Math.max(.26,1-G.t*.0035)/(D.sp*eraSp()*(fin()?1.5:1)*(G.diff===3?1+Math.max(0,1-G.t/240)*1.2:1)*(G.diff!==3&&G.t<120?1+[.3,.35,.6,0,.7][G.diff]*(1-G.t/120):1)));/* 120초 전 초반 가속: 쉬움 +30%·보통 +35%·어려움 +60%에서 120초에 0으로 줄어든다 */
     const n=G.t>150?2:1;
     for(let i=0;i<n&&G.enemies.length<D.cap;i++)spawn();
   }
-  if(G.diff===2&&!fin()&&!G.demo&&C[G.cid].era>=3){/* 어려움: 고전부터 정예를 한 마리씩(동시에 3마리까지) 섞어 준다 */
+  if((G.diff===2&&C[G.cid].era>=3||G.diff===4&&C[G.cid].era>=2)&&!fin()&&!G.demo){/* 어려움은 고전부터, 매우 어려움은 바로크부터 정예를 한 마리씩(동시에 3마리까지) 섞어 준다 */
     G.eT3=(G.eT3==null?8:G.eT3)-dt;
     if(G.eT3<=0){G.eT3=18;if(G.enemies.filter(e=>e.type===3&&!e.dead&&e.mid==null&&e.boss==null).length<3)spawn(3);}
   }
@@ -3088,7 +3093,7 @@ function saveBest(won){
 /* --- 처음 화면: 중세부터 낭만까지 음악가들이 시대 순서대로 한 줄로 천천히 걸어간다 --- */
 const HM={t:0,W:0,H:0};
 /* 대문 단추 그림: 글자 하나가 점 하나인 도트 그림(트로피·악보책·상점·학사모와 상점 물건). 캐릭터와 같은 도트 느낌을 낸다 */
-const HIC={'shop': ['..kkkkkkkkkkkk..', '.krrpprrpprrppk.', 'krrppprrpprrpppk', 'krrppprrpprrpppk', 'kkkkkkkkkkkkkkkk', '.kb..........bk.', '.kb.kk....kk.bk.', '.kbkmmk..kyykbk.', '.kbkmmk.kyggybk.', '.kkkkkkkkkkkkkk.', '.kttttttttttttk.', '.ktbttynnyttbtk.', '.ktbttttttttbtk.', '.kkkkkkkkkkkkkk.'], 'spd': ['....kkkk......', '....krrk......', '....krrk..ppp.', '....krrk.pppk.', '....krrrkpppk.', '....krrrrkkk..', '....krrrrrkkk.', '....krryyrrrrk', '....kttttttttk', '....kkkkkkkkkk'], 'atk': ['...kkk...kkk', '..kyyyk.kyyk', '..kykyk.kykk', '..kykk..kyk.', '.kkykkkkkykk', 'kyyyyyyyyyyk', '.kkykkkkkykk', '..kyk...kyk.', '..kyk...kyk.', 'kkkyk.kkkyk.', 'kykyk.kykyk.', '.kyyk..kyyk.', '..kk....kk..'], 'def': ['kkkkkkkkkkkk', 'kyyyyyyyyyyk', 'kynnnnnnnnyk', 'kynnnpppnnyk', 'kynnnpnpnnyk', 'kynnnpnpnnyk', 'kynppnppnnyk', '.kynnnnnnyk.', '.kynnnnnnyk.', '..kynnnnyk..', '...kyyyyk...', '....kkkk....'], 'mag': ['.kkkk..kkkk.', 'krrrk..krrrk', 'krrrk..krrrk', 'kpppk..kpppk', 'kkkkk..kkkkk', 'krrrk..krrrk', 'krrrk..krrrk', 'krrrrkkrrrrk', '.krrrrrrrrk.', '..krrrrrrk..', '...kkkkkk...'], 'ally': ['..kkk....kkk..', '.kpppk..kpppk.', '.kpppk..kpppk.', '.kpppk..kpppk.', '..kkk....kkk..', '.knnnk..krrrk.', 'knnnnnkkrrrrrk', 'knnnnnyyrrrrrk', 'knnnnnkkrrrrrk', 'kkkkkkkkkkkkkk'], 'start': ['kkkkkkkkkk', 'kyyyyyyyyk', '.kppppppk.', '.kpttttpk.', '..kpttpk..', '...kttk...', '..kpttpk..', '.kpppttpk.', '.kpttttpk.', 'kyyyyyyyyk', 'kkkkkkkkkk'], 'rank': ['...kkkkkkkkkk...', '...kwyyyyyygk...', '.kkkwyyyyyygkkk.', 'kgkkwyyyyyygkkgk', 'kgk.kyyyyygk.kgk', 'kgkkkyyyyygkkkgk', '.kggkkyyyygkggk.', '..kkk.kyygk.kkk.', '.......kgk......', '.......kgk......', '......kyygk.....', '.....kkkkkkk....', '....kbbbbbbbk...', '....kbbbbbbbk...', '....kkkkkkkkk...'], 'dex': ['.kkkkkkk..kkkkkkk.', 'kpppppppkkpppppppk', 'kpllllppkkppnnnnpk', 'kpppppppkkppnppnpk', 'kplllllpkkppnppnpk', 'kpppppppkkpnnpnnpk', 'kpllllppkkpnnpnnpk', 'kpppppppkkpppppppk', 'kttttttpkkpttttttk', 'krrrrrrrttrrrrrrrk', '.kkkkkkkrrkkkkkkk.', '........kk........'], 'tut': ['........kk........', '......kkmmkk......', '....kkmmmmmmkk....', '..kkmmmmmmmmmmkk..', 'kkmmmmmmmmmmmmmmkk', '..kkmmmmmmmmmmkky.', '....kkmmmmmmkk..y.', '....kvkkmmkkvk..y.', '....kvvvkkvvvk..y.', '....kvvvvvvvvk.yyy', '.....kkvvvvkk..yyy', '.......kkkk....y.y']},HICC={k:'#170e0a',w:'#fff6cf',y:'#f4c64e',g:'#b9801f',b:'#7a4a26',p:'#f7ecd0',l:'#b9a67f',n:'#2c4f86',t:'#d3b076',r:'#b5342f',m:'#ff8fc4',v:'#c4558e'},hicU={};
+const HIC={'shop': ['..kkkkkkkkkkkk..', '.krrpprrpprrppk.', 'krrppprrpprrpppk', 'krrppprrpprrpppk', 'kkkkkkkkkkkkkkkk', '.kb..........bk.', '.kb.kk....kk.bk.', '.kbkmmk..kyykbk.', '.kbkmmk.kyggybk.', '.kkkkkkkkkkkkkk.', '.kttttttttttttk.', '.ktbttynnyttbtk.', '.ktbttttttttbtk.', '.kkkkkkkkkkkkkk.'], 'spd': ['....kkkk......', '....krrk......', '....krrk..ppp.', '....krrk.pppk.', '....krrrkpppk.', '....krrrrkkk..', '....krrrrrkkk.', '....krryyrrrrk', '....kttttttttk', '....kkkkkkkkkk'], 'atk': ['....kkk..kkk', '...kyyk.kyyk', '...kykk.kykk', '..kkyk.kkyk.', '.kyyyykyyyyk', '.kkykkkkykk.', '..kyk..kyk..', '..kyk..kyk..', '.kkyk.kkyk..', 'kyyk.kyyk...', 'kkk..kkk....'], 'def': ['kkkkkkkkkkkk', 'kyyyyyyyyyyk', 'kynnnnnnnnyk', 'kynnnpppnnyk', 'kynnnpnpnnyk', 'kynnnpnpnnyk', 'kynppnppnnyk', '.kynnnnnnyk.', '.kynnnnnnyk.', '..kynnnnyk..', '...kyyyyk...', '....kkkk....'], 'mag': ['.kkkk..kkkk.', 'krrrk..krrrk', 'krrrk..krrrk', 'kpppk..kpppk', 'kkkkk..kkkkk', 'krrrk..krrrk', 'krrrk..krrrk', 'krrrrkkrrrrk', '.krrrrrrrrk.', '..krrrrrrk..', '...kkkkkk...'], 'ally': ['..kkk....kkk..', '.kpppk..kpppk.', '.kpppk..kpppk.', '.kpppk..kpppk.', '..kkk....kkk..', '.knnnk..krrrk.', 'knnnnnkkrrrrrk', 'knnnnnyyrrrrrk', 'knnnnnkkrrrrrk', 'kkkkkkkkkkkkkk'], 'start': ['kkkkkkkkkk', 'kyyyyyyyyk', '.kppppppk.', '.kpttttpk.', '..kpttpk..', '...kttk...', '..kpttpk..', '.kpppttpk.', '.kpttttpk.', 'kyyyyyyyyk', 'kkkkkkkkkk'], 'rank': ['...kkkkkkkkkk...', '...kwyyyyyygk...', '.kkkwyyyyyygkkk.', 'kgkkwyyyyyygkkgk', 'kgk.kyyyyygk.kgk', 'kgkkkyyyyygkkkgk', '.kggkkyyyygkggk.', '..kkk.kyygk.kkk.', '.......kgk......', '.......kgk......', '......kyygk.....', '.....kkkkkkk....', '....kbbbbbbbk...', '....kbbbbbbbk...', '....kkkkkkkkk...'], 'dex': ['.kkkkkkk..kkkkkkk.', 'kpppppppkkpppppppk', 'kpllllppkkppnnnnpk', 'kpppppppkkppnppnpk', 'kplllllpkkppnppnpk', 'kpppppppkkpnnpnnpk', 'kpllllppkkpnnpnnpk', 'kpppppppkkpppppppk', 'kttttttpkkpttttttk', 'krrrrrrrttrrrrrrrk', '.kkkkkkkrrkkkkkkk.', '........kk........'], 'tut': ['........kk........', '......kkmmkk......', '....kkmmmmmmkk....', '..kkmmmmmmmmmmkk..', 'kkmmmmmmmmmmmmmmkk', '..kkmmmmmmmmmmkky.', '....kkmmmmmmkk..y.', '....kvkkmmkkvk..y.', '....kvvvkkvvvk..y.', '....kvvvvvvvvk.yyy', '.....kkvvvvkk..yyy', '.......kkkk....y.y']},HICC={k:'#170e0a',w:'#fff6cf',y:'#f4c64e',g:'#b9801f',b:'#7a4a26',p:'#f7ecd0',l:'#b9a67f',n:'#2c4f86',t:'#d3b076',r:'#b5342f',m:'#ff8fc4',v:'#c4558e'},hicU={};
 function hic(k){/* 도트 그림을 한 번만 만들어 둔다 */
   if(!hicU[k]){const a=HIC[k],c=document.createElement('canvas');c.width=a[0].length;c.height=a.length;const g=c.getContext('2d');a.forEach((w,y)=>[...w].forEach((q,x)=>{if(q!=='.'){g.fillStyle=HICC[q];g.fillRect(x,y,1,1);}}));hicU[k]=c.toDataURL();}
   return `<img class="hic" alt="" src="${hicU[k]}">`;
@@ -3101,7 +3106,7 @@ function titleScreen(){
     <div class="htop"><h1><span>클래식 작곡가</span> <span class="big">서바이벌</span></h1><p class="hk">대표곡을 맞혀 진화하라</p></div>
     <div class="hmid"></div>
     <div class="hbot" id="hbot">
-      <div class="hdf" role="group" aria-label="난이도">${DIFFS.map((d,i)=>`<button class="dif${i===3?' imp':''}${i===DI?' on':''}" aria-pressed="${i===DI}" data-a="diff:${i}">${d.n}</button>`).join('')}</div>
+      <div class="hdf" role="group" aria-label="난이도">${DORD.map(i=>[DIFFS[i],i]).map(([d,i])=>`<button class="dif${i===3?' imp':''}${i===DI?' on':''}" aria-pressed="${i===DI}" data-a="diff:${i}">${d.n}</button>`).join('')}</div>
       <p class="hds">${DIFFS[DI].d}${b?`<br><b>최고 기록</b> ${b.won?'클리어 · ':''}${b.era} 시대 ${b.n} · ${fmt(b.t)}`:''}</p>
       <button class="hgo" data-a="begin"><img alt="" src="${IMG.e[0][0]}"><span>시작하기</span><img alt="" src="${IMG.e[1][4]}"></button>
       <div class="hti"><button class="rk" data-a="rank:${DI}">${hic("rank")}랭킹</button><button class="dx" data-a="dex">${hic("dex")}도감</button><button class="hp" data-a="shop">${hic("shop")}상점</button><button class="tu" data-a="tut">${hic("tut")}튜토리얼</button></div>
@@ -3820,7 +3825,7 @@ async function rkSend(){
   if(/\d{4,}/.test(name.replace(/ /g,''))){say(RKE.number,'bad');inp.focus();return;}
   RK.busy=true;btn.disabled=true;btn.textContent='올리는 중…';say('기록을 올리고 있어요.');
   const j=await rkCall(Object.assign({name,id:rkId()},rec));RK.busy=false;
-  if(!j.ok){btn.disabled=false;btn.textContent='기록 올리기';say(RKE[j.err]||RKE.server,'bad');return;}
+  if(!j.ok){btn.disabled=false;btn.textContent='기록 올리기';say(rec.diff===4&&j.err==='bad'?'매우 어려움 랭킹은 아직 준비 중이에요.':RKE[j.err]||RKE.server,'bad');return;}
   RKS.name=name;if(j.better){RKS.mine=RKS.mine||{};RKS.mine[rec.diff]={name,comp:rec.comp,won:rec.won,t:rec.t};}rkSave();RK.tab=rec.diff;
   if(!$('rkf')||$('rkm')!==msg)return;RK.rec=null;
   const f=$('rkf');f.classList.add('done');
@@ -3832,7 +3837,7 @@ function rankScreen(d){
   if(d!=null)RK.tab=d;G.mode='rank';
   const T=RK.tab;
   show(`<div class="panel rkp"><p class="eyebrow">온라인 랭킹</p><h2>🏆 난이도별 상위 20명</h2>
-    <div class="row rkt">${DIFFS.map((q,i)=>`<button class="btn ghost dif${i===3?' imp':''}${i===T?' on':''}" data-a="rank:${i}">${q.n}</button>`).join('')}</div>
+    <div class="row rkt">${DORD.map(i=>[DIFFS[i],i]).map(([q,i])=>`<button class="btn ghost dif${i===3?' imp':''}${i===T?' on':''}" data-a="rank:${i}">${q.n}</button>`).join('')}</div>
     <div id="rkl">${rkList(T)}</div>
     <p class="small">클리어한 사람이 먼저이고, 클리어끼리는 빠른 순이에요. 그다음은 더 높은 시대까지 간 순서예요.</p>
     <button class="btn ghost" data-a="title" style="margin-top:12px">◀ 처음으로</button></div>`);
@@ -3841,7 +3846,8 @@ function rankScreen(d){
 async function rkLoad(){const j=await rkCall();const l=$('rkl');if(!l)return;if(!j.ok&&!RK.top)l.innerHTML=`<p class="note rke">${RKE.net}</p><p style="text-align:center;margin:0"><button class="btn ghost" data-a="rkre">다시 불러오기</button></p>`;else l.innerHTML=rkList(RK.tab);}
 function rkList(d){
   if(!RK.top)return '<p class="note rke">순위를 불러오고 있어요…</p>';
-  const L=RK.top[d]||[],m=(RKS.mine||{})[d];if(!L.length)return '<p class="note rke">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</p>';
+  if(!RK.top[d])return `<p class="note rke">${DIFFS[d].n} 랭킹은 아직 준비 중이에요.</p>`;
+  const L=RK.top[d],m=(RKS.mine||{})[d];if(!L.length)return '<p class="note rke">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</p>';
   return `<ol class="rkol">${L.map((x,i)=>{const me=m&&m.name===x.name&&m.comp===x.comp&&m.won===x.won&&m.t===x.t;return `<li class="${me?'me':''}${i<3?' top':''}"><span class="n">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="w"><b>${rkEsc(x.name)}</b>${me?'<i>나</i>':''}<small>${rkEsc(x.comp)} · ${ERA[x.era]?ERA[x.era].n:''}</small></span><span class="t">${x.won?'<em>클리어</em>':''}${fmt(x.t)}</span></li>`;}).join('')}</ol>`;
 }
 /* 별명을 적는 동안에는 게임 단축키(숫자·스페이스·WASD)가 먹지 않게 한다 */

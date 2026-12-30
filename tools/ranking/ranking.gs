@@ -16,7 +16,7 @@
 
 var TAB = '랭킹';
 var HEAD = ['등록 시각', '난이도', '별명', '작곡가', '시대', '클리어', '시간(초)', '기기번호', '숨김'];
-var DIFF = ['쉬움', '보통', '어려움', '불가능'];
+var DIFF = ['쉬움', '보통', '어려움', '불가능', '매우 어려움'];
 var ERAS = ['중세', '르네상스', '바로크', '고전', '낭만'];
 var ERA_OF = {
   '그레고리오 1세': 0, '귀도 다레초': 0, '조스캥 데 프레': 1, '팔레스트리나': 1, '몬테베르디': 1,
@@ -40,7 +40,7 @@ function 처음설정() {
   SpreadsheetApp.getActiveSpreadsheet().setActiveSheet(sh);
 }
 
-/** 순위 읽기: {ok, top:{0:[…],1:[…],2:[…],3:[…]}} */
+/** 순위 읽기: {ok, top:{0:[…],1:[…],2:[…],3:[…],4:[…]}} */
 function doGet() {
   try { return json_({ ok: true, top: top_() }); }
   catch (e) { return json_({ ok: false, err: 'server' }); }
@@ -97,7 +97,7 @@ function check_(d) {
   if (isBad_(name, badWords_())) return { err: 'word' };
 
   var diff = d.diff, t = Math.floor(Number(d.t)), comp = String(d.comp), won = d.won === true, id = String(d.id || '');
-  if ([0, 1, 2, 3].indexOf(diff) < 0 || !Object.prototype.hasOwnProperty.call(ERA_OF, comp)) return { err: 'bad' };
+  if (!(diff in DIFF) || typeof diff !== 'number' || !Object.prototype.hasOwnProperty.call(ERA_OF, comp)) return { err: 'bad' };
   if (!(t >= 1 && t <= MAX_TIME) || (won && t < MIN_CLEAR)) return { err: 'bad' };
   if (!/^[a-z0-9]{12,40}$/.test(id)) return { err: 'bad' };
   return { name: name, diff: diff, comp: comp, era: ERA_OF[comp], won: won, t: t, id: id };
@@ -146,7 +146,7 @@ function top_() {
   if (c) return JSON.parse(c);
   var words = badWords_(), out = {};
   var rows = rows_(sheet_()).filter(function (x) { return !isBad_(x.name, words); });
-  for (var d = 0; d < 4; d++) {
+  for (var d = 0; d < DIFF.length; d++) {
     out[d] = rows.filter(function (x) { return x.diff === d && !x.hide; }).sort(order_).slice(0, TOP)
       .map(function (x) { return { name: x.name, comp: x.comp, era: x.era, won: x.won, t: x.t }; });
   }
