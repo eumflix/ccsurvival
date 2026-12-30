@@ -1064,7 +1064,7 @@ function weaponStep(dt){
     if(wp.cd<=0){
       const w=C[wp.id].w;
       if(w.t==='orbit'||w.t==='shadow'||w.t==='fan'){wp.cd=99;continue;}
-      const n0=G.shots.length,ex=fire(wp);if(!G.hsw&&!(ex<0))sfx('fire',wp.id,wp.cnt%4);extraShots(n0);
+      const n0=G.shots.length,ex=fire(wp);if(!G.hsw&&!(ex<0))sfx('fire',wp.id,wp.cnt%8);extraShots(n0);
       wp.cd=w.cdr?rnd(w.cdr[0],w.cdr[1])*cdm():w.cd*cdm()*(w.lull?(wp.cnt%2?2.5:3.5)/3:1)+(ex||0);/* 브람스: 자장가 두 마디(6박)를 2.5박 + 3.5박으로 나눠 친다 */
     }
   }
@@ -2815,7 +2815,7 @@ const SFXW={beam:['square',1100,1700,.07,.05],hand:['square',260,110,.12,.07],ec
  rapid:['square',1500,1500,.03,.03],motif:['square',700,990,.09,.05],sprinkle:['triangle',1200,900,.06,.05],boom:['triangle',500,800,.1,.07],
  blast:['square',180,50,.18,.08],heavy:['square',120,60,.18,.09],virtuoso:['square',1800,2300,.03,.03],tent:['triangle',300,900,.1,.07],tent1:['triangle',160,240,.04,.025],zone:['sawtooth',260,90,.5,.07],spiral:['triangle',900,1300,.05,.05],
  giant:['square',140,40,.25,.1],wave:['triangle',260,520,.22,.1],summon:['triangle',200,500,.12,.07],shadow:null,row:['square',380,760,.09,.05],orbit:null};
-/* 〈운명〉 첫 네 음(midi/3-classical/beethoven/Symphony5_1.mid): 솔솔솔-미♭ = 계이름 미미미-도. 현악 합주처럼 세 옥타브를 겹친다 */
+/* 〈운명〉 첫 여덟 음(midi/3-classical/beethoven/Symphony5_1.mid): 솔솔솔-미♭ = 계이름 미미미-도, 그다음 네 번은 파파파-레 = 레레레-시. 현악 합주처럼 세 옥타브를 겹친다 */
 /* 〈자장가〉 첫 소절(midi/4-romantic/brahms/LullabyBrahms-C.mid): 첫 공격 '잘 자라' 미미솔, 둘째 공격 '내 아기' 미미솔. 공격이 빨라지면 노래도 같은 박자로 빨라진다 */
 function lullNote(a){
   const b=C.brahms.w.cd*cdm()/3,N=a?[[0,76,.5],[.5,76,.5],[1,79,1.5]]:[[0,76,.5],[.5,76,1],[1.5,79,2]],f=m=>440*2**((m-69)/12);
@@ -2839,9 +2839,9 @@ function bellNote(now){
   const f=440*2**((CAMP[AU.cb]-69)/12);tone(f,f,.42,'sine',.085);tone(f*2,f*2,.2,'sine',.03);tone(f*3.01,f*3.01,.09,'sine',.012);tone(f/2,f/2,.22,'triangle',.05);
   tone(1245,1245,.16,'sine',.022,.14);/* 원곡처럼 선율 사이사이에 높은 레♯ 종이 울린다 */
 }
-function fateNote(k){
-  const L=k===0,d=L?.95:.2;
-  for(const [m,t,v] of L?[[63,'square',.055],[63,'sawtooth',.04],[51,'sawtooth',.06],[39,'triangle',.1]]:[[67,'square',.055],[67,'sawtooth',.04],[55,'sawtooth',.06],[43,'triangle',.1]]){const f=440*2**((m-69)/12);tone(f,f,d,t,v);}
+function fateNote(k){/* k = 공격 횟수 % 8. 1~4는 미미미도, 5~7과 0은 레레레시 */
+  const L=k%4===0,n=k>=1&&k<=4?(L?63:67):(L?62:65),d=L?.95:.2;
+  for(const [m,t,v] of [[n,'square',.055],[n,'sawtooth',.04],[n-12,'sawtooth',.06],[n-24,'triangle',.1]]){const f=440*2**((m-69)/12);tone(f,f,d,t,v);}
 }
 function sfx(n,arg,mot){
   if(!AU.ctx||AU.mute)return;
