@@ -4,6 +4,7 @@ from songmap import MIDI
 aud8, rec, out = sys.argv[1], sys.argv[2], sys.argv[3]   # out = repo root
 info = json.load(open(f'{aud8}/info8.json'))
 REC = {  # 제목 -> (파일키, 출처 설명)
+'G선상의 아리아': ('air', 'Bach, Air (BWV 1068) — United States Air Force Strings, Collage (2000), Public Domain'),
 '무반주 첼로 모음곡 (전 6곡)': ('cello1', 'Bach, Cello Suite No. 1 Prelude — Lud and Schlatts Musical Emporium (Philip Milman), CC BY 3.0'),
 '모테트 〈아베 마리아, 조용한 처녀〉': ('josquin', 'Josquin des Prez, Ave Maria… virgo serena (Bruno Turner) — Internet Archive'),
 '교황 마르첼리 미사': ('marcelli', 'Palestrina, Missa Papae Marcelli (Tallis Scholars) — Internet Archive'),
