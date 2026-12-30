@@ -1312,6 +1312,10 @@ function step(dt){
   /* 경험치 구슬 */
   const mg=110*(1+.2*(G.magB||0));
   for(const g of G.gems){
+    if(g.fly!=null){/* 튀는 중에는 주울 수 없다 */
+      g.fly+=dt;g.vz-=900*dt;g.z+=g.vz*dt;if(g.z<0){g.z=0;g.vz=Math.abs(g.vz)*.58;g.vx*=.62;g.vy*=.62;}
+      g.x+=g.vx*dt*1.05;g.y+=g.vy*dt*1.05;if(g.fly>1.5){g.fly=null;g.z=0;}continue;
+    }
     const dx=G.x-g.x,dy=G.y-g.y,d=Math.hypot(dx,dy)||1;
     if(d<mg){const sp=260+(mg-d)*3;g.x+=dx/d*sp*dt;g.y+=dy/d*sp*dt;}
     if(d<16){g.got=true;G.xp+=g.v;}
@@ -2575,7 +2579,8 @@ function draw(){
   ctx.imageSmoothingEnabled=false;
   for(const g of G.gems){
     const x=g.x-camX,y=g.y-camY;if(x<-16||y<-20||x>W+16||y>H+20)continue;
-    const s=gemSprite(g.v>=6),bob=Math.sin(G.t*4+g.x*.05)*1.5,k=g.v>=6?1.7:1.3;
+    const bg=g.big||g.v>=6,z=g.z||0,s=gemSprite(bg),bob=Math.sin(G.t*4+g.x*.05)*1.5-z,k=bg?1.7:1.3;
+    if(g.fly!=null){ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(x,y+9,7-Math.min(3,z*.04),2.6,0,0,6.283);ctx.fill();if((g.fly*18|0)%3===2)continue;}
     ctx.drawImage(s,x-s.width*k/2,y-s.height*k/2+bob,s.width*k,s.height*k);
   }
   ctx.imageSmoothingEnabled=true;
@@ -2697,7 +2702,7 @@ function draw(){
   }
   /* 플레이어 */
   if(G.mode!=='title'){
-    const c=C[G.cid],x=W/2,y0=H*(G.camF||.5),hop=G.mode==='ending'&&G.ed>ED.flash?Math.abs(Math.sin((G.ed-ED.flash)*7.5))*26:0,y=y0-hop,blink=!G.demo&&!G.uc&&!G.fxs.some(f=>BIGFX.has(f.k))&&!(G.t-G.bal<BLD)&&G.mode!=='ending'&&G.inv>0&&((G.t*20|0)%2);
+    const c=C[G.cid],x=W/2,y0=H*(G.camF||.5),hop=G.mode==='ending'&&G.ed>ED.flash?Math.abs(Math.sin((G.ed-ED.flash)*7.5))*26:G.kb!=null&&G.t-G.kb<.9?Math.abs(Math.sin((G.t-G.kb)/.3*Math.PI))*30*(1-(G.t-G.kb)/.9):0/* 오답이면 통통 세 번 튄다 */,y=y0-hop,blink=!G.demo&&!G.uc&&!G.fxs.some(f=>BIGFX.has(f.k))&&!(G.t-G.bal<BLD)&&G.mode!=='ending'&&G.inv>0&&((G.t*20|0)%2);
     drawTrail(camX,camY,G.cid);drawPillar(x,y0);drawCharge(x,y0);
     ctx.globalAlpha=blink?.4:1;
     const eq=evoQ(),old=eq>=0&&eq<.3&&getImg(IMG.p[G.ev.from]),pid=old?G.ev.from:G.cid,pim=old||getImg(IMG.p[pid]),evo=eq<0||eq>=1?0:eq<.45?1:(1-eq)/.55;/* 진화 중에는 옛 모습 → 새 모습이 흰 실루엣으로 이어진다 */
@@ -2841,6 +2846,7 @@ function sfx(n,arg,mot){
     tone(d[1]*k,d[2]*k,d[3],d[0],d[4]);
   }else if(n==='hurt'){tone(160,50,.14,'square',.09);}
   else if(n==='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,f,.1,'square',.07,i*.07));}
+  else if(n==='spill'){for(let i=0;i<9;i++){const f=2093-i*95+(i%2?260:0);tone(f,f*.92,.09,'square',.035,.04+i*.045);tone(f*1.5,f*1.45,.07,'sine',.02,.04+i*.045);}tone(300,90,.16,'square',.07);}/* 음표가 쏟아지는 소리 */
   else if(n==='tick'){tone(440,440,.08,'square',.09);}
   else if(n==='bad'){tone(220,110,.28,'square',.08);tone(165,80,.28,'square',.06,.12);}
   else if(n==='lvl'){tone(784,784,.07,'square',.06);tone(1175,1175,.1,'square',.06,.08);}
@@ -3063,7 +3069,7 @@ function helpScreen(){show(`<div class="panel"><p class="eyebrow">게임 방법<
     <p class="lead">클래식 음악의 발전을 막으려는 어둠의 음악단이 대가들을 암살하러 몰려와요. 단원들을 물리치며 음악사를 거슬러 오르내리는 서바이벌 게임이에요.</p>
     <ul class="rules">
       <li><b>이동</b> 휴대폰은 화면을 끌어서, 컴퓨터는 방향키나 WASD로 움직여요. 공격은 저절로 나가요.</li>
-      <li><b>레벨업</b> 카드 3장 중 음악가의 대표곡을 고르세요. 정답이면 강해지고, 오답이면 해설만 보여요. 1·2·3 키로도 고를 수 있어요.</li>
+      <li><b>레벨업</b> 카드 3장 중 음악가의 대표곡을 고르세요. 정답이면 강해지고, 오답이면 강화 없이 경험치 절반이 음표로 흩어져요. 얼른 주우면 되찾아요. 1·2·3 키로도 고를 수 있어요.</li>
       <li><b>진화</b> 대표곡을 다 모으면 다음 시대로 진화해요. 판마다 무작위로 나오는 음악가 둘 중 하나를 고르세요.</li>
       <li><b>공격 쌓기</b> 진화해도 이전 음악가의 공격은 그대로 남아, 새 공격이 더해져요.</li>
       <li><b>대표곡 연주</b> 곡 이름 단추가 금빛으로 차면 단추나 스페이스를 누르세요. 그 곡이 울려 퍼지며 강한 공격이 나가요.</li>
@@ -3150,7 +3156,7 @@ function pickStart(){
     <h2>시작할 음악가를 고르세요</h2>
     <div class="cards two">${G.selOpts.map((id,i)=>`<button class="card" data-a="start:${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[0].tx};padding-left:30px">${ERA[C[id].era].n}</span>
       <b style="padding-left:30px">${C[id].n}</b><small>${C[id].yr}</small>
-      <p><span>공격</span> <b>${C[id].an}</b> · ${C[id].ad}${C[id].fx?` <i>(${C[id].fx})</i>`:''}</p><p><span>시대 특징</span> ${C[id].tr}</p></button>`).join('')}</div>
+      <p><span>공격</span> ${C[id].ad}${C[id].fx?` <i>(${C[id].fx})</i>`:''}</p><p><span>시대 특징</span> ${C[id].tr}</p></button>`).join('')}</div>
     <button class="btn ghost" data-a="title" style="margin-top:12px">◀ 처음으로</button>
   </div>`);
 }
@@ -3258,6 +3264,7 @@ function answer(i){
     if(!G.learned.some(l=>l[1]===song[0]))G.learned.push([c.n,song[0]]);
     const need=needOf(G.cid);if(need&&G.got.length>=need)evo=true;
   }
+  G.spill=!ok&&!G.tut&&G.diff!==3?xpNeed(G.lvl-1)*.5:0;/* 이번 레벨업에 쓴 경험치의 절반: 창을 닫으면 음표로 흩어진다 */
   G.pendEvo=evo;G.mode='result';G.rt=G.rtm=7.5;sfx(ok?'ok':'bad');
   let melDur=0;if(ok){melDur=playSong(song[0]);if(melDur>0)G.rt=G.rtm=Math.max(7.5,melDur+2);}
   if(G.diff===3)G.rt=G.rtm=4.2;
@@ -3280,7 +3287,7 @@ function answer(i){
     ${wrong}
     ${evo&&G.diff!==3?'<p class="note" style="color:var(--gold)">대표곡을 모두 모았어요. 다음 시대로 진화합니다.</p>':''}
     ${evo&&G.diff===3?(()=>{const nx=EVO[G.cid][0],n=C[nx],ne=n.era!==c.era;G.evoOpts=[nx];return `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--gold)"><p class="eyebrow" style="margin:0 0 4px">▼ 진화${ne?' · '+ERA[n.era].n+' 시대 진입!':''}</p><h3 style="margin:0 0 6px">${c.n} → ${n.n}</h3><div class="cards" style="pointer-events:none">${evoCard(nx,0)}</div></div>`;})():''}
-    <p class="note buff">${ok?'위력 +10% · 체력 조금 회복':'이번에는 강화가 없어요'}</p>
+    <p class="note buff">${ok?'위력 +10% · 체력 조금 회복':G.spill?'이번에는 강화가 없어요. 창을 닫으면 경험치 절반이 음표로 흩어져요. 주우면 되찾아요!':'이번에는 강화가 없어요'}</p>
     <div class="timer"><i id="rbar"></i></div>
     ${G.diff===3?'':'<button class="btn" data-a="next">계속</button>'}
   </div>`);
@@ -3291,6 +3298,15 @@ function closeResult(){
   if(SONGPLAY||MELPLAY){AU.ult=true;if(AU.cur)AU.cur.volume=.45;}/* 창을 닫거나 진화해도 대표곡은 끝까지 흐른다. 공격음이 묻히지 않게 곡 소리만 조금 낮춘다 */
   if(G.pendEvo){if(G.diff===3){G.mode='evo1';pickEvo(G.evoOpts[0]);return;}openEvo();return;}
   G.mode='play';hide();
+  if(G.spill){spillXp(G.spill);G.spill=0;}
+}
+/* 오답: 얻어맞은 듯 반짝이며 튀어 오르고, 경험치 절반이 음표로 사방에 통통 튀며 흩어진다. 주우면 되찾는다 */
+function spillXp(v){
+  const n=Math.max(16,Math.min(24,Math.round(v/2))),R=Math.min(W,H)*.44,off=rnd(0,6.283);
+  for(let i=0;i<n;i++){const a=off+i/n*6.283+rnd(-.12,.12),d=Math.max(95,R*(i%2?rnd(.62,.76):rnd(.86,1)));G.gems.push({x:G.x,y:G.y,v:v/n,big:i%4===0,fly:0,vx:Math.cos(a)*d,vy:Math.sin(a)*d,z:14,vz:rnd(250,330)});}
+  G.hz=G.kb=G.t;G.ha=G.face?Math.PI:0;G.inv=Math.max(G.inv,1.6);G.hit=.18;shake(9);sfx('spill');
+  shards(G.x,G.y-6,FXO.low?6:14,'#ffd6ea',230,null,0,4,.45);
+  G.msg={s:'앗! 음표가 흩어졌어요. 주우면 되찾아요',t:2.4};
 }
 
 /* --- 핵폭탄 상자: 지금 음악가의 시대를 맞히면 맵의 모든 몬스터 제거 --- */
@@ -3362,7 +3378,7 @@ function evoCard(id,i){
   if(G.tut)return `<button class="card ev" data-e="${id}"><kbd>${i+1}</kbd><b style="padding-left:30px">${c.n}</b><p><span>공격</span> ${c.ad}</p></button>`;
   return `<button class="card ev" data-e="${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[c.era].tx};padding-left:30px">${ERA[c.era].n}</span>
     ${mug(id)}<b style="padding-left:30px">${c.n}</b><small>${c.yr}</small>
-    <p><span>공격</span> <b>${c.an}</b> · ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>${id==='monteverdi2'?'<p><b style="color:var(--gold)">30초마다 랜덤 작곡가로 바꿀 기회 · 그대로 180초를 버티면 클리어</b></p>':''}<p><span>대표곡</span> ${sNm(ULT[id].n)}</p><p><span>시대 특징</span> ${c.tr}</p></button>`;
+    <p><span>공격</span> ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>${id==='monteverdi2'?'<p><b style="color:var(--gold)">30초마다 랜덤 작곡가로 바꿀 기회 · 그대로 180초를 버티면 클리어</b></p>':''}<p><span>대표곡</span> ${sNm(ULT[id].n)}</p><p><span>시대 특징</span> ${c.tr}</p></button>`;
 }
 function openEvo(){
   G.evoList=evoPick(G.cid);
@@ -5253,7 +5269,7 @@ function startDemo(id){
     <p class="bio">${c.bio}</p>
     <p class="dl"><span>시대 특징</span> ${c.tr}</p>
     <p class="dl"><span>대표곡</span> ${pool.map(x=>sNm(x[0])).join(' · ')}</p>
-    <p class="dl"><span>공격</span> ${c.an} · ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>
+    <p class="dl"><span>공격</span> ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>
     <p class="dl"><span>진화</span> ${from?from+' → ':''}<b>${c.n}</b>${last?' (최종 단계)':' → '+ERA[er+1].n+' 시대 음악가 중 무작위 2명에서 선택'}</p>
     <div class="row dxn">
       <button class="btn ghost" style="margin:0" data-a="dex:${pv}">◀ ${C[pv].n}</button>
@@ -5388,7 +5404,7 @@ function hud(){
   const wsig=(G.mode==='title'?'-':'')+G.weapons.map(x=>x.id).join();
   if(cache.wl!==wsig){
     cache.wl=wsig;
-    $('wl').innerHTML=G.mode==='title'?'':G.weapons.map(x=>`<span class="chip" style="border-left-color:${C[x.id].col}">${SN(x.id)} · ${WN[x.id]}</span>`).join('');
+    $('wl').innerHTML=G.mode==='title'?'':G.weapons.map(x=>`<span class="chip" style="border-left-color:${C[x.id].col}">${SN(x.id)}</span>`).join('');
   }
   const clr=$('clr');
   if(G.romT!=null&&G.mode==='play'){clr.hidden=false;setT('clr','피날레까지 '+fmt(G.winT-(G.t-G.romT))+(G.rcT!=null?' · 선택까지 '+fmt(G.rcT-G.t):''));}
