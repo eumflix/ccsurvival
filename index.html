@@ -326,7 +326,7 @@ const C={
   w:{t:'orbit',cd:99,dmg:10,orb:4,fix:true}},
  mozart:{n:'모차르트',era:3,yr:'1756~1791',em:'모',col:'#d6e6f5',pool:'mozart',
   tr:'우아하고 가벼운 고전 양식. 빠르고 맑은 악구.',
-  ab:'가볍고 빠른 음표를 쉬지 않고 연달아 쏜다.',
+  ab:'가볍고 빠른 음표를 쉬지 않고 연달아 쏜다. 음표 하나가 적 두 명까지 뚫는다.',
   w:{t:'rapid',cd:.14,dmg:10.8}},
  beethoven:{n:'베토벤',era:3,yr:'1770~1827',em:'베',col:'#f08a7a',pool:'beethoven',
   tr:'짧은 동기를 끈질기게 발전시킨다. 〈운명〉의 ‘짧-짧-짧-긴’ 네 음.',
@@ -416,7 +416,7 @@ const TXT={
  haydn:{an:'4악장 교향곡',ad:'색이 다른 구슬 네 개가 몸 주위를 오가다가, 가까이 온 적에게 날아가 때리고 돌아온다. 네 구슬은 교향곡의 네 악장이다.',
   tr:'소나타 형식과 4악장 교향곡, 현악 4중주의 틀이 자리 잡았다. 균형과 명료함을 중시했다.',
   bio:'18세기 오스트리아 작곡가. 에스테르하지 가문의 궁정 악장으로 오래 일했고, 교향곡을 100곡 넘게 써 ‘교향곡의 아버지’라 불린다. 모차르트와 친했고 베토벤을 가르쳤다.'},
- mozart:{an:'맑은 악구',ad:'작고 빠른 탄을 가까운 적에게 쉬지 않고 쏜다.',fx:'이동속도 +7%',
+ mozart:{an:'맑은 악구',ad:'작고 빠른 탄을 가까운 적에게 쉬지 않고 쏜다. 탄 하나가 적 두 명까지 뚫는다.',fx:'이동속도 +7%',
   tr:'우아하고 균형 잡힌 선율, 간결한 화성이 사랑받았다. 음악이 귀족 사회를 넘어 시민에게도 퍼져 갔다.',
   bio:'18세기 오스트리아 작곡가. 어릴 때부터 신동으로 유럽을 돌며 연주했고, 35년의 짧은 생에 교향곡·협주곡·오페라 등 600곡이 넘는 작품을 남겼다. 〈피가로의 결혼〉, 〈마술피리〉가 대표작이다.'},
  beethoven:{an:'운명의 동기',ad:'가까운 적에게 작은 탄 세 발을 쏘고, 이어서 3배 강한 큰 탄 한 발로 적을 모두 뚫는다. 〈운명〉의 ‘짧-짧-짧-긴’ 네 음이다. 적이 바로 앞까지 오면 망치로 내리쳐 그 둘레의 적까지 한꺼번에 때린다.',fx:'망치는 1.5초마다, 레벨이 오르면 더 빨라짐',
@@ -876,7 +876,7 @@ function fire(wp){
       if(cnt%5===0){const e=nearest(540);boomAt(e?e.x:G.x,e?e.y:G.y,85*(1+.03*G.power),w.dmg*3.4*m);}
       else proj(aim(),470,{dmg:w.dmg*m,r:4,life:1});
       break;}
-    case 'rapid':proj(aim()+rnd(-.13,.13),490,{dmg:w.dmg*m,r:3.5,life:.9,vs:2});break;
+    case 'rapid':proj(aim()+rnd(-.13,.13),490,{dmg:w.dmg*m,r:3.5,life:.9,vs:2,pierce:2});break;
     case 'motif':{
       const k=cnt%4;
       if(k===0){proj(aim(),520,{dmg:w.dmg*3*m,r:11,life:1,pierce:99,kind:'big',vs:1.2});return .5;}
@@ -1222,6 +1222,7 @@ function step(dt){
       if(f.tk<=0){f.tk+=.1;for(const e of G.enemies){if(e.dead)continue;const dx=e.x-f.x,dy=e.y-f.y,rr=f.R+e.r*.5;if(dx*dx+dy*dy<rr*rr)hurtBy(e,f.dmg,f.col,'b');}}
       if(f.t>=f.d)f.done=true;
     }else if(f.k==='mwave')mwaveStep(f);
+    else if(f.k==='band'){bandStep(f);if(f.t>=f.d)f.done=true;}
     else if(f.t>=f.d)f.done=true;
   }
 
@@ -1655,6 +1656,87 @@ function drawSoul(s,camX,camY){
   const im=SLI[s.sv??=Math.random()*4|0],x=s.x-camX,y=s.y-camY,a=Math.atan2(s.vy,s.vx),q=Math.sin(G.t*9+s.x*.01+(s.ph||0)*2);if(x<-90||x>W+90||y<-90||y>H+90)return;
   ctx.save();ctx.translate(x,y);ctx.rotate(a+q*.08);if(Math.cos(a)<0)ctx.scale(1,-1);ctx.scale(1+.06*q,1-.08*q);ctx.globalAlpha=Math.min(1,s.life*3)*.92;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';if(im.naturalWidth)ctx.drawImage(im,-42,-13,64,64*im.naturalHeight/im.naturalWidth);ctx.restore();
 }
+/* 큰 그림이나 밝은 빛이 겹치는 동안에는 무적 깜빡임을 꺼서 음악가가 묻히지 않게 한다 */
+const BIGFX=new Set(['grace','orf','mary','glass','erlk','ball','band','season']);
+/* 비발디 대표곡 〈사계〉: 봄 꽃잎 → 여름 햇살 → 가을 낙엽 → 겨울 눈보라. 탄의 수와 피해는 예전 그대로이고 간격만 늘려 계절이 하나씩 보이게 했다 */
+const SEA=[{c:'#ff9ecb',t:'255,150,200',w:[60,70]},{c:'#ffc13d',t:'255,190,60',w:[10,-46]},{c:'#e8742c',t:'216,110,40',w:[190,96]},{c:'#cfeeff',t:'150,200,255',w:[-330,150]}],SEG=.62;
+const seaArt=[];
+function seaImg(k){if(seaArt[k])return seaArt[k];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.translate(32,32);g.lineJoin='round';
+  if(k===0){g.fillStyle='#ffb3d6';g.strokeStyle='#a8396f';g.lineWidth=2.5;for(let i=0;i<5;i++){g.save();g.rotate(i*1.2566);g.beginPath();g.moveTo(0,-3);g.bezierCurveTo(-13,-9,-11,-25,-3,-25);g.lineTo(0,-21);g.lineTo(3,-25);g.bezierCurveTo(11,-25,13,-9,0,-3);g.fill();g.stroke();g.restore();}g.fillStyle='#ffe27a';g.beginPath();g.arc(0,0,5.5,0,6.2832);g.fill();g.stroke();}
+  else if(k===1){const q=g.createRadialGradient(0,0,2,0,0,30);q.addColorStop(0,'#fffbe0');q.addColorStop(.38,'#ffe06a');q.addColorStop(.6,'rgba(255,160,40,.85)');q.addColorStop(1,'rgba(255,110,20,0)');g.fillStyle=q;g.beginPath();g.arc(0,0,30,0,6.2832);g.fill();g.fillStyle='#fffdf0';g.beginPath();g.arc(-3,-3,8,0,6.2832);g.fill();}
+  else if(k===2){g.fillStyle='#f0812e';g.strokeStyle='#6e2410';g.lineWidth=2.5;g.beginPath();[[0,-27],[5,-15],[13,-19],[11,-9],[25,-9],[18,0],[22,8],[9,8],[4,13],[-4,13],[-9,8],[-22,8],[-18,0],[-25,-9],[-11,-9],[-13,-19],[-5,-15]].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill();g.stroke();g.strokeStyle='#ffd08a';g.lineWidth=2;g.beginPath();g.moveTo(0,-18);g.lineTo(0,12);g.moveTo(0,4);g.lineTo(-14,-4);g.moveTo(0,4);g.lineTo(14,-4);g.stroke();g.strokeStyle='#6e2410';g.lineWidth=3;g.beginPath();g.moveTo(0,13);g.lineTo(2,27);g.stroke();}
+  else{for(const [w,q] of [[7,'#2c5f94'],[3.6,'#f4fcff']]){g.strokeStyle=q;g.lineWidth=w;g.lineCap='round';for(let i=0;i<6;i++){g.save();g.rotate(i*1.0472);g.beginPath();g.moveTo(0,0);g.lineTo(0,-24);g.moveTo(0,-15);g.lineTo(-7,-21);g.moveTo(0,-15);g.lineTo(7,-21);g.stroke();g.restore();}}}
+  return seaArt[k]=c;}
+function fourSeasons(id){
+  const n=FXO.low?14:44;G.fxs.push({k:'season',t:0,d:4*SEG+.9,P:Array.from({length:n},()=>({x:Math.random(),y:Math.random(),z:rnd(.5,1.25),p:rnd(0,6.283)}))});
+  SEA.forEach((q,k)=>uAt(id,k*SEG,()=>{uSpread(18,k*.087,420,{dmg:ud()*.6,r:8,col:q.c,vs:1.2,kind:'sea',sn:k});shards(G.x,G.y,14,q.c,300,null,0,4,.5);shake(6);
+    [[659,784,988],[784,988,1175],[587,740,880],[659,784,932]][k].forEach((h,i)=>tone(h,h,.3,'triangle',.05,i*.07));if(k===3)tone(1400,300,.7,'sawtooth',.012);}));
+}
+function drawSea(s,camX,camY){const x=s.x-camX,y=s.y-camY,z=s.sn===1?32+3*Math.sin(G.t*18+s.x):27;ctx.save();ctx.translate(x,y);if(s.sn!==1)ctx.rotate(G.t*(s.sn===2?7:4)+s.vx*.01);if(s.sn===2)ctx.scale(1,.65+.35*Math.sin(G.t*11+s.vy));ctx.globalAlpha=Math.min(1,s.life*4);ctx.drawImage(seaImg(s.sn),-z/2,-z/2,z,z);ctx.restore();}
+function drawSeason(){/* 화면 전체의 계절 빛깔과 바람에 날리는 것들 */
+  const f=G.fxs.find(f=>f.k==='season');if(!f)return;const u=f.t/SEG,end=Math.min(1,(f.d-f.t)/.6);ctx.save();
+  for(let k=0;k<4;k++){const a=Math.max(0,Math.min(1,(u-k)*4+.3))*(k<3?Math.max(0,Math.min(1,(k+1.25-u)*3)):1)*end;if(a<=0)continue;const q=SEA[k];
+    const g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.2,W/2,H/2,Math.max(W,H)*.7);g.addColorStop(0,'rgba('+q.t+',.06)');g.addColorStop(1,'rgba('+q.t+',.42)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const im=seaImg(k);for(const p of f.P){const X=((p.x*(W+80)+q.w[0]*f.t*p.z)%(W+80)+W+80)%(W+80)-40+Math.sin(f.t*3+p.p)*14,Y=((p.y*(H+80)+q.w[1]*f.t*p.z)%(H+80)+H+80)%(H+80)-40,z=(k===1?20:k===3?15:21)*p.z;ctx.save();ctx.globalAlpha=a*(k===1?.55:.85);ctx.translate(X,Y);if(k!==1)ctx.rotate(f.t*2.4*p.z+p.p);if(k===0||k===2)ctx.scale(1,.55+.45*Math.sin(f.t*5+p.p));ctx.drawImage(im,-z/2,-z/2,z,z);ctx.restore();}}
+  ctx.restore();
+}
+/* 모차르트 대표곡 〈터키 행진곡〉: 군악대 열두 명이 두 줄로 엇갈려 행진한다. 부딪히면 밟히고, 박자마다 악기에서 탄이 나온다 */
+const JNI=new Image();JNI.src='data:image/png;base64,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';
+const JN={d:3.1,n:6,gap:66,bt:.155,R:40},JNP=.95,JNQ=.42;/* 밟기, 탄 피해 배율 */
+function janissary(id){const f={k:'band',t:0,d:JN.d,hit:[new Map(),new Map()],b:0,own:id};G.fxs.push(f);}
+function jnPos(f,row,i){const L=Math.min(W,760)/2+50,T=2*L+(JN.n-1)*JN.gap,q=f.t/f.d,x=-L+T*q-i*JN.gap;return [row?-x:x,row?112:-78];}
+function bandStep(f){
+  curW={id:f.own};
+  for(let row=0;row<2;row++)for(let i=0;i<JN.n;i++){const [dx,dy]=jnPos(f,row,i),x=G.x+dx,y=G.y+dy;
+    for(const e of G.enemies){if(e.dead||Math.abs(e.x-x)>JN.R+e.r||Math.abs(e.y-y)>JN.R+14+e.r)continue;const h=f.hit[row],l=h.get(e);if(l!=null&&f.t-l<.4)continue;h.set(e,f.t);hurtBy(e,ud()*JNP,C.mozart.col,'b');}}
+  while(f.t>=f.b*JN.bt&&f.b<20){const b=f.b++,row=b%2,i=(b*5>>1)%JN.n,[dx,dy]=jnPos(f,row,i);
+    if(Math.abs(dx)<Math.min(W,760)/2+20&&G.shots.length<600)for(let k=0;k<6;k++){const a=b*.9+k*1.0472;shot({x:G.x+dx,y:G.y+dy-6,vx:Math.cos(a)*560,vy:Math.sin(a)*560,dmg:ud()*JNQ,r:7,vs:1.3,life:1.5,pierce:99});}
+    /* 둥-칫-칫-칫: 큰북과 심벌즈 */
+    if(b%4===0){tone(130,48,.2,'sine',.2);shake(4);}else if(b%2){tone(5200,3800,.05,'square',.01);}}
+}
+function drawJan(camX,camY,front){const f=G.fxs.find(f=>f.k==='band');if(!f||!JNI.naturalWidth)return;const row=front?1:0,z=1.25;ctx.save();ctx.imageSmoothingEnabled=false;
+  for(let i=JN.n-1;i>=0;i--){const [dx,dy]=jnPos(f,row,i),x=G.x-camX+dx,y=G.y-camY+dy,st=(f.t/(JN.bt*2)+i*.5),fr=(st|0)%2,hop=Math.abs(Math.sin(st*3.1416))*5,ty=i===0?0:1+(i-1)%3;if(x<-70||x>W+70)continue;
+    ctx.globalAlpha=.32;ctx.fillStyle='#0c0612';ctx.beginPath();ctx.ellipse(x,y+36,22,6,0,0,6.2832);ctx.fill();ctx.globalAlpha=1;ctx.save();ctx.translate(Math.round(x),Math.round(y-hop));if(row)ctx.scale(-1,1);ctx.drawImage(JNI,(ty*2+fr)*64,0,64,80,-28*z,-62*z+15,64*z,80*z);ctx.restore();}
+  ctx.restore();}
+/* 팔레스트리나 대표곡 〈교황 마르첼리 미사〉: 성당의 색유리 창이 떠오르고, 창을 지난 색색의 빛이 네 겹으로 퍼진다. 범위와 피해는 예전 그대로다 */
+const GLC=['255,86,96','255,204,84','92,206,140','96,150,255'],GLD=2.9;
+function glassLight(id){
+  G.hp=Math.min(G.maxhp,G.hp+40);const f={k:'glass',t:0,d:GLD,W:[]};G.fxs.push(f);
+  for(let k=0;k<4;k++)uAt(id,k*.22,()=>{const R=160+k*85;f.W.push({t:f.t,R,k});for(const e of G.enemies){const dx=e.x-G.x,dy=e.y-G.y,rr=R+e.r;if(dx*dx+dy*dy<rr*rr)hurtBy(e,ud()*.6,C.palestrina.col,'b');}shake(12);
+    const h=[261.6,329.6,392,523.3][k];tone(h,h,1.1,'triangle',.05);tone(h*2,h*2,.9,'sine',.022);});
+}
+let GLS=null;
+function glassArt(){/* 뾰족한 아치 안에 세 칸 창과 둥근 꽃창. 유리 조각은 납선으로 나뉜다 */
+  const S=2,w=170,h=250,c=document.createElement('canvas');c.width=w*S;c.height=h*S;const g=c.getContext('2d');g.scale(S,S);let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const P=['#c8283c','#e8a72c','#2f8f5b','#2b58c0','#7b3fb0','#e86a3c','#3fa7d6','#f4e2a0'],arch=(x,y,W2,H2,q)=>{const m=x+W2/2,sp=y+W2*q;g.beginPath();g.moveTo(x,y+H2);g.lineTo(x,sp);g.quadraticCurveTo(x+W2*.06,y+W2*q*.36,m,y);g.quadraticCurveTo(x+W2*.94,y+W2*q*.36,x+W2,sp);g.lineTo(x+W2,y+H2);g.closePath();};
+  /* 돌 창틀 */
+  arch(3,3,164,244,.95);g.fillStyle='#8d8398';g.fill();g.strokeStyle='#2a2036';g.lineWidth=3;g.stroke();arch(9,11,152,232,.95);g.fillStyle='#c9bfd0';g.fill();arch(14,18,142,221,.95);g.fillStyle='#2a2036';g.fill();
+  const pane=(b,cols)=>{g.save();b();g.clip();const [x,y,W2,H2]=cols.box;for(let j=0;j*13<H2;j++)for(let i=-1;i*13<W2+13;i++){const X=x+i*13+(j%2)*6.5,Y=y+j*13;g.beginPath();g.moveTo(X,Y-7.5);g.lineTo(X+7,Y+6.5);g.lineTo(X,Y+20);g.lineTo(X-7,Y+6.5);g.closePath();const e=Math.abs(X-(x+W2/2))/(W2/2);g.fillStyle=e>.72?cols.e[(i+j)&1]:P[(rn()*8)|0];g.globalAlpha=.94;g.fill();g.globalAlpha=1;g.strokeStyle='#1c1428';g.lineWidth=1.3;g.stroke();}
+    g.restore();b();g.strokeStyle='#e4dcea';g.lineWidth=3.4;g.stroke();g.strokeStyle='#4a3e58';g.lineWidth=1.1;g.stroke();};
+  /* 세 칸 창 */
+  for(let i=0;i<3;i++){const x=20+i*45,y=i===1?110:120,H2=234-y;pane(()=>arch(x,y,40,H2,.9),{box:[x,y,40,H2],e:i===1?['#c8283c','#e8a72c']:['#2b58c0','#7b3fb0']});
+    /* 가운데 십자가, 양옆 백합 */
+    const m=x+20;g.strokeStyle='#1c1428';g.fillStyle='#fff2b8';g.lineWidth=1.6;if(i===1){g.beginPath();g.rect(m-3.5,150,7,56);g.fill();g.stroke();g.beginPath();g.rect(m-13,163,26,7);g.fill();g.stroke();g.fillRect(m-2.6,163.8,5.2,5.4);}
+    else{g.fillStyle='#fff';for(const a of [-.7,0,.7]){g.save();g.translate(m,182);g.rotate(a);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-7,-13,0,-25);g.quadraticCurveTo(7,-13,0,0);g.fill();g.stroke();g.restore();}g.fillStyle='#3da468';g.beginPath();g.rect(m-1.8,183,3.6,26);g.fill();g.stroke();}}
+  /* 둥근 꽃창 */
+  const X=85,Y=75;g.fillStyle='#e4dcea';g.beginPath();g.arc(X,Y,33,0,6.2832);g.fill();g.fillStyle='#1c1428';g.beginPath();g.arc(X,Y,30.5,0,6.2832);g.fill();
+  for(let i=0;i<8;i++){const a=i*.7854+.39;g.fillStyle=['#2b58c0','#c8283c'][i&1];g.strokeStyle='#1c1428';g.lineWidth=1.3;g.beginPath();g.arc(X+Math.cos(a)*20.5,Y+Math.sin(a)*20.5,7.8,0,6.2832);g.fill();g.stroke();g.fillStyle='#ffdf80';g.beginPath();g.arc(X+Math.cos(a)*20.5,Y+Math.sin(a)*20.5,2.6,0,6.2832);g.fill();}
+  g.fillStyle='#e8a72c';g.beginPath();g.arc(X,Y,11.5,0,6.2832);g.fill();g.stroke();g.fillStyle='#fff8d8';for(let i=0;i<4;i++){g.beginPath();g.arc(X+[0,5,0,-5][i],Y+[-5,0,5,0][i],4.2,0,6.2832);g.fill();}g.fillStyle='#c8283c';g.beginPath();g.arc(X,Y,3,0,6.2832);g.fill();
+  for(const q of [-1,1]){g.fillStyle='#3fa7d6';g.strokeStyle='#e4dcea';g.lineWidth=2;g.beginPath();g.arc(X+q*45,107,7.5,0,6.2832);g.fill();g.stroke();}
+  return GLS=c;}
+function drawGlass(camX,camY){
+  const f=G.fxs.find(f=>f.k==='glass');if(!f)return;const im=GLS||glassArt(),t=f.t,x=G.x-camX,y=G.y-camY,i0=Math.min(1,t/.35),o0=Math.max(0,Math.min(1,(f.d-t)/.6)),al=i0*o0,z=G.demo?.56:1.12,w=170*z,h=250*z,bot=y+18+(1-i0)*30-(1-o0)*18;ctx.save();
+  /* 네 겹으로 퍼지는 색 빛 */
+  for(const q of f.W){const u=(t-q.t)/.75;if(u>=1)continue;const e=1-(1-u)**3,R=q.R*(.25+.75*e),a=1-u,g=ctx.createRadialGradient(x,y,0,x,y,R),c=GLC[q.k];g.addColorStop(0,'rgba('+c+','+.05*a+')');g.addColorStop(.7,'rgba('+c+','+.22*a+')');g.addColorStop(.92,'rgba('+c+','+.72*a+')');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,6.2832);ctx.fill();}
+  /* 바닥에 어른거리는 색 그림자 */
+  if(!FXO.low)for(let i=0;i<22;i++){const a=i*2.39996,d=(40+((i*.618)%1)*330)*Math.min(1,t/.9),X=x+Math.cos(a)*d,Y=y+Math.sin(a)*d*.85,s=(16+(i*7)%15)*(1+.12*Math.sin(t*3+i));ctx.globalAlpha=al*(.26+.12*Math.sin(t*2.6+i*1.7));ctx.fillStyle='rgb('+GLC[i%4]+')';ctx.beginPath();ctx.moveTo(X,Y-s);ctx.lineTo(X+s*.62,Y);ctx.lineTo(X,Y+s);ctx.lineTo(X-s*.62,Y);ctx.closePath();ctx.fill();}
+  /* 창 뒤에서 비치는 빛 */
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=al;let g=ctx.createRadialGradient(x,bot-h*.55,10,x,bot-h*.55,h*.8);g.addColorStop(0,'rgba(255,240,205,.6)');g.addColorStop(.5,'rgba(255,222,160,.2)');g.addColorStop(1,'rgba(255,210,150,0)');ctx.fillStyle=g;ctx.fillRect(x-h,bot-h*1.5,h*2,h*1.8);
+  ctx.globalCompositeOperation='source-over';ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(im,x-w/2,bot-h,w,h);
+  /* 유리에 번지는 밝기 */
+  const pu=Math.max(0,...f.W.map(q=>1-(t-q.t)/.3));if(pu>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=al*pu*.45;ctx.drawImage(im,x-w/2,bot-h,w,h);}
+  ctx.restore();
+}
 /* 헨델 대표곡 〈메시아〉 '할렐루야': 하늘이 열리고 빛이 은총처럼 쏟아진다. 때리는 때·범위·피해는 예전의 세 번 함성 그대로이고 모습만 바꿨다 */
 const GRR=[220,330,460];
 function graceLight(id){
@@ -1908,14 +1990,14 @@ const ULT={
  guido:{n:'성 요한 찬가 (Ut queant laxis)',d:'우트·레·미·파·솔·라, 커다란 손 여섯 개가 차례로 내리친다',f:id=>{[0,1,2,3,4,5].forEach(i=>uAt(id,i*.2,()=>{const p=uPick(1)[0],HR=135,a=rnd(0,6.283),r=HR/.42;
    G.fxs.push({k:'hand',a,R:r,t:0,d:.45,col:C.guido.col,ox:p.x-Math.cos(a)*HR,oy:p.y-Math.sin(a)*HR});boomAt(p.x,p.y,HR,ud());shake(9);}));}},
  josquin:{n:'모테트 〈아베 마리아, 조용한 처녀〉',d:'성모 마리아가 등 뒤에 떠오르고, 흰 빛이 네 번 차례로 퍼져 나가며 닿는 적에게 피해를 준다. 네 성부가 하나씩 뒤따라 들어오는 곡의 짜임을 닮았다',f:id=>maryLight(id)},
- palestrina:{n:'교황 마르첼리 미사',d:'네 겹의 성스러운 빛이 퍼지고 체력을 40 회복한다',f:id=>{G.hp=Math.min(G.maxhp,G.hp+40);for(let k=0;k<4;k++)uAt(id,k*.22,()=>uNova(160+k*85,ud()*.6));}},
+ palestrina:{n:'교황 마르첼리 미사',d:'등 뒤에 성당의 커다란 색유리 창이 떠오르고, 창을 지난 빛이 네 겹으로 퍼지며 주위의 적을 때린다. 체력을 40 회복한다',f:id=>glassLight(id)},
  monteverdi:{n:'오페라 〈오르페오〉 (1607년)',d:'등 뒤에 떠오른 오르페우스가 리라를 켜면 저승의 영혼 서른 명이 불려 나와 적을 끝까지 쫓아간다',f:id=>orfeo(id,3,.25)},
- vivaldi:{n:'바이올린 협주곡 〈사계〉',d:'봄·여름·가을·겨울, 네 빛깔의 탄이 차례로 사방에 퍼진다',f:id=>{['#ff9ecb','#5be36b','#ffa33d','#9fdcff'].forEach((col,k)=>uAt(id,k*.35,()=>uSpread(18,k*.087,420,{dmg:ud()*.6,r:8,col,vs:1.2})));}},
+ vivaldi:{n:'바이올린 협주곡 〈사계〉',d:'봄의 꽃잎, 여름의 뜨거운 햇살, 가을의 낙엽, 겨울의 눈보라가 차례로 몰아치며 사방의 적을 꿰뚫는다',f:id=>fourSeasons(id)},
  handel:{n:'오라토리오 〈메시아〉',d:'하늘이 열리고 은총 같은 빛이 세 번 쏟아진다. 빛이 내릴 때마다 범위가 넓어지며 주위의 적을 모두 때린다',f:id=>graceLight(id)},
  bach:{n:'바로크 오르간곡 ‘토카타와 푸가’ d단조',d:'하늘에서 파이프 오르간의 관 스물네 개가 주변 여기저기에 하나씩 떨어져 꽂히며, 떨어진 자리의 적에게 피해를 준다',f:id=>bachPipes(id)},
  monteverdi2:{n:'오페라 〈오르페오〉 (1607년)',d:'등 뒤에 떠오른 오르페우스가 리라를 켜면 저승의 영혼 마흔 명이 불려 나와 적을 끝까지 쫓아간다',f:id=>orfeo(id,4,.22)},
  haydn:{n:'놀람 교향곡 (94번)',d:'적이 1.5초 동안 조용히 멈췄다가, 갑자기 큰 폭발이 터진다',f:id=>{G.frz=G.t+1.6;uAt(id,1.5,()=>{uNova(480,ud()*2.4);stopFor(.08);});}},
- mozart:{n:'피아노 소나타 11번 중 ‘터키 행진곡’',d:'빠른 탄을 2초 동안 사방으로 퍼붓는다',f:id=>{for(let k=0;k<32;k++)uAt(id,k*.0625,()=>uSpread(4,k*.9,560,{dmg:ud()*.45,r:7,vs:1.3}));}},
+ mozart:{n:'피아노 소나타 11번 중 ‘터키 행진곡’',d:'터키 군악대 열두 명이 두 줄로 행진하며 지나간다. 부딪힌 적을 밟고, 북과 나팔에서 나온 탄이 사방으로 퍼진다',f:id=>janissary(id)},
  beethoven:{n:'교향곡 5번 〈운명〉',d:'망치가 짧게 세 번, 마지막에 온 힘을 다해 한 번 내리친다',f:id=>{[1,2,3,0].forEach((k,i)=>uAt(id,i*.27,()=>{
    const big=k===0,p=big?G:uPick(1)[0],r=big?430:150;G.fxs.push({k:'hammer',x:p.x,y:p.y,R:r,t:0,d:big?.8:.5,col:C.beethoven.col,ox:p.x-50,oy:p.y+10,a:-.2,L:big?64:50,pt:[]});
    boomAt(p.x,p.y,r,ud()*(big?2.2:1));shake(big?24:14);stopFor(big?.12:.03);}));}},
@@ -1925,7 +2007,7 @@ const ULT={
   for(let i=0;i<AMM.n;i++)uAt(id,i*AMM.dt,()=>{const s={kind:'amm',x:G.x,y:G.y,vx:0,vy:0,a:-1.57+i*AMM.da,t0,i,e:i*AMM.dt,life:AMM.life,dmg:ud()*.63,r:6,pierce:999,hit:new Set(),col:i%2?'#ffffff':C.chopin.col,fl:1};G.shots.push(s);L.push(s);if(i%6===0)tone(262*2**([0,3,7,12,7,3,0,-5][i/6]/12),262*2**([0,3,7,12,7,3,0,-5][i/6]/12),.16,'triangle',.07);});}},
  verdi:{n:'오페라 〈라 트라비아타〉',d:'주변이 6초 동안 무도회장으로 바뀐다. 쌍쌍이 왈츠를 추고 꽃가루가 날리는 동안, 무도회장에 들어온 적은 계속 피해를 입는다',f:id=>verdiBall(id)},
  liszt:{n:'피아노 연습곡 〈라 캄파넬라〉',d:'하늘에서 거대한 두 손이 내려와 피아노를 치듯 쿵쾅거린다. 촉수 같은 손가락이 여든 번 넘게 여기저기를 빠르게 두드리고, 마지막에는 열 손가락으로 한꺼번에 내리찍는다',f:id=>lisztHands(id)},
- mahler:{n:'교향곡 1번 〈거인〉 4악장',d:'거대한 충격파와 함께 큰 악기 열 대를 한꺼번에 불러낸다',f:id=>{uNova(400,ud()*1.8);for(let i=0;i<10;i++)uAt(id,.1+i*.05,()=>spawnAlly(2));}},
+ mahler:{n:'교향곡 1번 〈거인〉 4악장',d:'거대한 충격파와 함께 거인처럼 커다란 악기 열 대를 한꺼번에 불러낸다',f:id=>{uNova(400,ud()*1.8);for(let i=0;i<10;i++)uAt(id,.1+i*.05,()=>{const n=G.allies.length;spawnAlly(2);if(G.allies.length>n)G.allies[n].big=1.7;});}},
  wagner:{n:'악극 〈발퀴레〉',d:'날개 달린 말을 탄 발퀴레 아홉이 사방에서 날아들어, 엇갈려 휘저으며 적을 짓밟는다',f:id=>valkRide(id)},
  brahms:{n:'가곡 〈자장가〉 (Op.49-4)',d:'모든 적이 3초 동안 쿨쿨 잠들고, 묵직한 화음이 두 번 울려 퍼진다',f:id=>{G.frz=G.slp=G.t+3;for(let k=0;k<2;k++)uAt(id,.3+k*1.4,()=>uNova(420,ud()*1.1));}}
 };
@@ -1933,7 +2015,7 @@ const DEXMEL=['beethoven','brahms','schubert','liszt'];
 function ultStart(){
   if(G.mode!=='play'||G.tut&&G.tut.s!==7||G.evc||G.uc||G.ug<1)return;
   G.ug=0;G.uc={t:G.t,id:G.cid};G.up={t:G.t,id:G.cid};G.frz=Math.max(G.frz||0,G.t+ULT_T+.15);G.inv=Math.max(G.inv,ULT_T+.3);
-  if(!G.demo)G.bd={t:G.t,name:ULT[G.cid].n,sub:C[G.cid].n,col:C[G.cid].col,im:IMG.p[G.cid],n:1,pt:portrait(G.cid),ct:['schubert','wagner','tchaikovsky','liszt','verdi','bach','josquin','handel','monteverdi','monteverdi2'].includes(G.cid)?1.1:0};/* 마왕·발퀴레·발레리나·큰 손이 나오는 곡은 초상화가 먼저 비켜야 잘 보인다 */
+  if(!G.demo)G.bd={t:G.t,name:ULT[G.cid].n,sub:C[G.cid].n,col:C[G.cid].col,im:IMG.p[G.cid],n:1,pt:portrait(G.cid),ct:['schubert','wagner','tchaikovsky','liszt','verdi','bach','josquin','handel','monteverdi','monteverdi2','vivaldi','palestrina','mozart','mahler'].includes(G.cid)?1.1:0};/* 마왕·발퀴레·발레리나·큰 손이 나오는 곡은 초상화가 먼저 비켜야 잘 보인다 */
   /* 배경음악이 이 곡으로 바뀌고, 곡이 끝나면(약 10초) 원래 음악으로 돌아간다. 공격음도 함께 들린다. 도감 시연에서는 한 번만. 다만 공격음이 가락인 음악가는 도감에서 그 가락이 끊기지 않게 곡을 틀지 않는다 */
   if(!G.demo||!G.ud1&&!DEXMEL.includes(G.cid)){G.ud1=true;if(playSong(ULT[G.cid].n)>0){AU.ult=true;if(AU.cur)AU.cur.volume=.45;}}
   tone(110,880,ULT_T,'triangle',.03);
@@ -2486,11 +2568,11 @@ function draw(){
       ctx.fillStyle='#000a';ctx.fillRect(x-14,y-30,28,3);ctx.fillStyle=hc;ctx.fillRect(x-14,y-30,28*Math.max(0,a.hp/a.mhp),3);
       continue;
     }
-    const mc=C.mahler.col;
-    ctx.globalAlpha=.5;ctx.fillStyle=mc;ctx.beginPath();ctx.ellipse(x,y+a.r*.7,a.r*1.2,a.r*.55,0,0,6.283);ctx.fill();ctx.globalAlpha=.95;ctx.strokeStyle=mc;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y+a.r*.7,a.r*1.2,a.r*.55,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    const mc=C.mahler.col,ar=a.r*(a.big||1);/* 〈거인〉이 부른 악기는 크게 그린다 */
+    ctx.globalAlpha=.5;ctx.fillStyle=mc;ctx.beginPath();ctx.ellipse(x,y+ar*.7,ar*1.2,ar*.55,0,0,6.283);ctx.fill();ctx.globalAlpha=.95;ctx.strokeStyle=mc;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y+ar*.7,ar*1.2,ar*.55,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
     const lst=IMG.e[a.type],im=lst&&lst.length?getImg(lst[a.v%lst.length]):null;
     if(im){
-      const sz=a.r*3,sc=sz/Math.max(im.width,im.height),w=im.width*sc,h=im.height*sc;
+      const sz=ar*3,sc=sz/Math.max(im.width,im.height),w=im.width*sc,h=im.height*sc;
       ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(G.t*6+a.v)*.14);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();
     }else{ctx.fillStyle=mc;ctx.beginPath();ctx.arc(x,y,a.r,0,6.283);ctx.fill();}
   }
@@ -2544,6 +2626,7 @@ function draw(){
     }
     else if(s.kind==='valk')drawValk(s,camX,camY);
     else if(s.kind==='soul')drawSoul(s,camX,camY);
+    else if(s.kind==='sea')drawSea(s,camX,camY);
     else if(s.kind==='heavy'){ctx.fillStyle=s.col;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(x,y,s.r*1.25,s.r*.95,-.4,0,6.283);ctx.fill();ctx.globalAlpha=1;}
     else if(s.kind==='wave'){
       const a=Math.atan2(s.vy,s.vx),cx=x-Math.cos(a)*s.r*.55,cy=y-Math.sin(a)*s.r*.55;
@@ -2570,7 +2653,7 @@ function draw(){
   }
   /* 플레이어 */
   if(G.mode!=='title'){
-    const c=C[G.cid],x=W/2,y0=H*(G.camF||.5),hop=G.mode==='ending'&&G.ed>ED.flash?Math.abs(Math.sin((G.ed-ED.flash)*7.5))*26:0,y=y0-hop,blink=!G.demo&&!G.uc&&!G.fxs.some(f=>f.k==='grace')&&G.mode!=='ending'&&G.inv>0&&((G.t*20|0)%2);
+    const c=C[G.cid],x=W/2,y0=H*(G.camF||.5),hop=G.mode==='ending'&&G.ed>ED.flash?Math.abs(Math.sin((G.ed-ED.flash)*7.5))*26:0,y=y0-hop,blink=!G.demo&&!G.uc&&!G.fxs.some(f=>BIGFX.has(f.k))&&!(G.t-G.bal<BLD)&&G.mode!=='ending'&&G.inv>0&&((G.t*20|0)%2);
     drawTrail(camX,camY,G.cid);drawPillar(x,y0);drawCharge(x,y0);
     ctx.globalAlpha=blink?.4:1;
     const eq=evoQ(),old=eq>=0&&eq<.3&&getImg(IMG.p[G.ev.from]),pid=old?G.ev.from:G.cid,pim=old||getImg(IMG.p[pid]),evo=eq<0||eq>=1?0:eq<.45?1:(1-eq)/.55;/* 진화 중에는 옛 모습 → 새 모습이 흰 실루엣으로 이어진다 */
@@ -2583,7 +2666,7 @@ function draw(){
     }
     ctx.fillStyle='#15110f';ctx.strokeStyle=c.col;ctx.lineWidth=3;
     ctx.fillStyle='rgba(0,0,0,.34)';ctx.beginPath();ctx.ellipse(x,y0+29,19-hop*.15,6-hop*.06,0,0,6.283);ctx.fill();
-    drawPipes(camX,camY);drawMary(camX,camY);drawGrace(camX,camY);drawOrf(camX,camY);if(balQ()){drawBallet(x,y0,false);drawBallet(x,y0,true);}/* 발레리나는 차이콥스키 뒤에서 돈다 */
+    drawPipes(camX,camY);drawMary(camX,camY);drawGrace(camX,camY);drawOrf(camX,camY);drawGlass(camX,camY);drawJan(camX,camY,false);if(balQ()){drawBallet(x,y0,false);drawBallet(x,y0,true);}/* 발레리나는 차이콥스키 뒤에서 돈다 */
     if(!evo&&drawPose(x,y0)){/* 대표곡 연주 동작 */}
     else if(pim){
       const mv=G.mode==='play'&&G.t-G.mvT<.06,q=G.hz==null?1:(G.t-G.hz)/.28,k=q<1&&q>=0?(1-q)*(1-q):0,c0=Math.cos(G.ha||0),s0=Math.sin(G.ha||0);
@@ -2595,7 +2678,7 @@ function draw(){
       ctx.fillStyle=c.col;ctx.font='700 15px "Gowun Batang",serif';ctx.textAlign='center';ctx.textBaseline='middle';
       ctx.fillText(c.em,x,y+1);
     }
-    ctx.globalAlpha=1;drawBall(camX,camY,true);
+    ctx.globalAlpha=1;drawBall(camX,camY,true);drawJan(camX,camY,true);drawSeason();
   }
   drawSleep(camX,camY);drawHits(camX,camY);drawNums(camX,camY);
   /* 조이스틱 */
