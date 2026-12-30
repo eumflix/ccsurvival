@@ -1555,7 +1555,6 @@ function uPick(n){
   return o;
 }
 function uNova(R0,d){boomAt(G.x,G.y,Math.min(R0,590),d);shake(14);}
-function uFire(p,R0,d,tick){G.fxs.push({k:'zone',x:p.x,y:p.y,R:R0,t:0,d:1.05,tk:.1,dmg:tick,col:C.verdi.col});for(const e of G.enemies)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(R0+e.r*.5)**2)hurtBy(e,d,C.verdi.col,'b');}
 /* 슈베르트 대표곡 〈마왕〉: 왕관을 쓴 마왕이 뒤에서 솟아올라 큰 낫을 한 바퀴 휘두른다 */
 const EK={up:.5,sw:.75,d:1.9,R:390,a0:-2.2};
 /* 마왕 그림(플로우로 생성): a 다문 입, b 포효하는 입, h 낫 자루 위에 덮는 손, s 낫 */
@@ -1617,6 +1616,49 @@ function drawBallet(x,y,front){
   const c=Math.cos(ph),s=Math.sin(ph),im=Math.abs(c)>=Math.abs(s)?(c>0?BLI.f:BLI.b):BLI.s;if(!im.naturalWidth)return;
   const w=im.naturalWidth*z,h=im.naturalHeight*z,fl=im===BLI.s&&s<0?-1:1,sq=.86+.14*Math.abs(Math.cos(ph*2));
   ctx.save();ctx.globalAlpha=e;ctx.imageSmoothingEnabled=false;ctx.translate(x,fy);ctx.scale(fl*sq,.7+.3*e);ctx.drawImage(im,-w/2,-h,w,h);ctx.restore();rib();
+}
+/* 베르디 대표곡 〈라 트라비아타〉: 1막 '축배의 노래'의 무도회. 바닥 무늬는 땅에 붙어 있고 둥근 빛만 베르디를 따라다녀, 걷는 곳마다 무도회장이 된다 */
+const VBI=["data:image/png;base64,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", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAABICAMAAAAu0NvhAAAAeFBMVEUAAADwtjQWDhomJDb/4oL83MAYFiQsHiJGLiK4dhj4+P//1Fw+PFhQODrIKDjeporOMkb2oKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeCKl1AAAAKHRSTlMA//////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAdySXTwAABdVJREFUeNrtmuuW2jAMhGM5DgTYbfv+L1vfLcdOLGmzsD3FP4A9ZaSZD8VJoNP0Xu/1Xu9FWmDXMzQy0fcXg4td8P0amej7i/lKzFoSjUz0hGJw+RAA+JAA+DgTgKwYNEdORMmqJdEgUeUAZLuJxIFrdnULNbTNfZ37XQLgfhdRQ7LWESMH18EUZL5hKpSTSLLwVBkAkjWOmDmYDq7Xul+2JIziVFeZDPqO2Dk4vrHO9yv5eaOEuXGcoxEIx27jSJBDOACuHc7P2Uyc7iPrJABSwzMA0J1HnbEr7jsnAaA73zRsHAnyWwIsACYt2y74cH+wCHhdAUAfgaYhdvQFAFTngPPbjpDcREPPAZD7BwDIz7MAgAkPDkD5awwgX63URwATADLgAGA/LwBgGADgdrvBCwGUq8XXAHD5I4GXACj85QCm6pAzdhNGf1EGAI0AAmBYp8HKQOVgmH+HgLmwLoRsp192uQGwfswfY37/NubPhQlAMgBxBHJLfx1Q/EgB0DevegT8hRh5AIKFoKoJmCvvFqIygByU/L17wwpARWA4AJB61QRgwv0phxEUGSLAyo8JwFQ5QPmx4YqA1i0BUn5MICAAqP75QroZrQhAis/9Jg0uW0chPvQN57dpt7Y30SgJBYD/5sEDLt9B7PQblApl6kpUAtXn3zraM4QIZFUQ0l37EvZANnaaTCgG9UASR8BWijo3l+iDoeaPZVyd7EhjR3sA3FviK/uu8EwgEME9Hg7A5+enAxDo1VsSjYA9feisYwJADWPz7Ejrx8PH23ETRwAgAtA+DsE6ZLZhAlw7rc12Ad0+4NM3CwA0bU12lAHsFUzB01oemuQ8Vszgbrcwbxq7UQpkARQPgFJmAw87cjb36/UBELqHmllX2mlQRsX8ingjEidX4fwsALGhQUmwowMANghsAUQRAUC3nVvWkVJkAOkUkHIIALiGh472y0E4ARQAWQEkAn7X0JturjsPAP4gR5a7AG6tBU0CUMdBAAYaCJMFpwJQ4cjhEagA5M8yOQr+NGlTQwBCuGOJZ7AFEKYpAuBdzOgwyRkA7xjwLaGc0QsAEAFwG/x4J/QXArFfNg3RDRNA/CQVewIwAJQlAaBFSaoFDQxxC48joDGAuEQAyhmVT64CoPNlACVKB8D0UgCMm4ExgOlfBDD9WwDQYQv3tJhngaxj3goUITSXKEIAnCuYFoASjQCScQF0J+DJAO7lxlIpCYFKJtsCY78Y5f4lAHTnzQQkQzOLQIkx8wDUQjhrAsjOYdkFwCGAPkYegI3wRABU58vmihvWDGBmAVilANYjAHphAtBsANVqAZDquBgrnpxloYOrhNCxJAhCH95DAFQCPoYEQCs8CQDjszsEQKsTYggAdIRnASATgCb/qrYEhgDWFeVQDACtEDqeRACIG1hnAGoAhDoxRpWDRKArFI7ARkMmQANwWCfFQDoagL7wXADj6Q1vdzdvmy0gAZipAJQUgOoBSI54ANz5LwOY6QDCBYBvtjYABnWazzFeQS3AHQCVWokB6BoAhYDTpd8IfhIALQGg+QB8/h8NAIgE5ADy7y6+37oDYLdOjrHNMZy9fWG4PI8AgAxg7QI49gFL/Bo27b09ADMbwCwFMEcAoNG2TASwRgCqAKCMQPnh8ecAiD9ZRgC0L3ddOQRgnsmXcRWAdRfATp0So8kxmL1DYQWAmn8HgII3ABoAfxghO5tdsFunFyNvZkedB0IuAF9O7QBQ8AbwRQAzG0A6n7EBzCIAsAdg5gCAub9uYfXq2L7HooNzx7GQBSA5dyL7lAEcOK/oxf+MBqGOQo/Ik9oBEIKsjfQw/1hY1kQm4N8+q/A0cM4H0LeSWnEBDIUnAhjVQAAgHDT5cY6vj6P4t6wb6UA0EjIBhFr+7So90UxkAuFFY0Z5sEMA0JGSAOwJmfknkfNunTA/DmF+7f5PMhyLkFSlAjBsLRae5bx/axAfAb2egChyU0QUfUl4lvP3+h/XX46zdgX+/QI8AAAAAElFTkSuQmCC", "data:image/png;base64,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", "data:image/png;base64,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"].map(v=>{const i=new Image();i.src=v;return i;}),VB={R:188,d:6,tk:.2,bt:.3125};/* bt: 음원의 한 박 */
+const VBP=.42,VBC=['#ff5c7a','#ffd34d','#ffffff','#ff9ac0','#8fd0ff','#ffb35c'];
+function verdiBall(id){
+  const f={k:'ball',t:0,d:VB.d+.5};G.fxs.push(f);
+  for(let i=1;i*VB.tk<=VB.d;i++)uAt(id,.3+i*VB.tk-VB.tk,()=>{for(const e of G.enemies)if(!e.dead&&(e.x-G.x)**2+(e.y-G.y)**2<(VB.R+e.r*.5)**2)hurtBy(e,ud()*VBP,C.verdi.col,'b');});
+  [523,659,784,1047].forEach((n,i)=>tone(n,n,.35,'triangle',.06,i*.07));
+}
+const vbNow=()=>G.fxs.find(f=>f.k==='ball');
+const vbQ=f=>Math.min(1,f.t/.5,(f.d-f.t)/.5);
+/* 바닥: 적과 음악가보다 먼저 그린다 */
+function drawBallFloor(camX,camY){
+  const f=vbNow();if(!f)return;const q=Math.max(0,vbQ(f)),e=1-(1-q)**3,x=G.x-camX,y=G.y-camY,R=VB.R*e;if(R<4)return;
+  ctx.save();ctx.globalAlpha=Math.min(1,q*2);
+  ctx.save();ctx.beginPath();ctx.arc(x,y,R,0,6.2832);ctx.clip();
+  ctx.fillStyle='#f0dcb4';ctx.fillRect(x-R,y-R,R*2,R*2);
+  const T=34,i0=Math.floor((G.x-R)/T)-1,i1=Math.ceil((G.x+R)/T)+1,j0=Math.floor((G.y-R)/T)-1,j1=Math.ceil((G.y+R)/T)+1;
+  ctx.fillStyle='#a8483f';ctx.beginPath();for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)if((i&1)&&!(j&1)){const a=i*T-camX,b=j*T-camY;ctx.moveTo(a,b-T);ctx.lineTo(a+T,b);ctx.lineTo(a,b+T);ctx.lineTo(a-T,b);}ctx.fill();
+  ctx.fillStyle='#e0b04a';for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)if(!((i+j)&1))ctx.fillRect(i*T-camX-3,j*T-camY-3,6,6);
+  const g=ctx.createRadialGradient(x,y-20,10,x,y,VB.R);g.addColorStop(0,'rgba(255,244,200,.5)');g.addColorStop(.55,'rgba(255,214,130,.12)');g.addColorStop(1,'rgba(60,10,30,.5)');ctx.fillStyle=g;ctx.fillRect(x-R,y-R,R*2,R*2);
+  ctx.restore();
+  for(const [w,c,d] of [[9,'#4a1a20',0],[5,'#ffd34d',0],[2,'#fff3c0',0],[2,'#ffd34d',-12]]){ctx.lineWidth=w;ctx.strokeStyle=c;ctx.beginPath();ctx.arc(x,y,Math.max(1,R+d),0,6.2832);ctx.stroke();}
+  /* 둘레의 촛대 */
+  for(let i=0;i<10;i++){const a=i*.62832+.314,cx=Math.round(x+Math.cos(a)*R),cy=Math.round(y+Math.sin(a)*R),fl=Math.round(Math.sin(G.t*13+i*2));
+    ctx.fillStyle='#3a1a10';ctx.fillRect(cx-6,cy-1,12,5);ctx.fillStyle='#e8b93c';ctx.fillRect(cx-5,cy,10,3);ctx.fillRect(cx-1,cy-12,3,13);ctx.fillRect(cx-7,cy-12,15,2);
+    for(const o of [-7,-1,5]){const u=o===-1?-3:0;ctx.fillStyle='#fffaf0';ctx.fillRect(cx+o,cy-18+u,3,6-u);ctx.fillStyle='#ffb02e';ctx.fillRect(cx+o,cy-22+u-(fl>0?1:0),3,4);ctx.fillStyle='#fff6c0';ctx.fillRect(cx+o+1,cy-21+u,1,2);}}
+  ctx.restore();
+}
+/* 춤추는 쌍들: front가 거짓이면 베르디 뒤쪽, 참이면 앞쪽. 한 박마다 돌아서며 큰 원을 그린다 */
+function drawBall(camX,camY,front){
+  const f=vbNow();if(!f)return;const q=Math.max(0,vbQ(f)),x=G.x-camX,y=G.y-camY,t=f.t,bt=t/VB.bt;
+  ctx.save();ctx.imageSmoothingEnabled=false;
+  const L=[];for(let i=0;i<8;i++){const inn=i>=5,n=inn?3:5,a=(inn?-1:1)*t*(inn?.85:.6)+i*6.2832/n,r=(inn?72:136)*(.6+.4*q);L.push([Math.cos(a)*r,Math.sin(a)*r*.92,i]);}
+  L.sort((a,b)=>a[1]-b[1]);
+  for(const [dx,dy,i] of L){if((dy>6)!==front)continue;const im=VBI[i%4],p=Math.min(1,Math.max(0,(t-i*.05)/.3))*Math.min(1,(f.d-t)/.4);if(!im.naturalWidth||p<=0)continue;
+    const v=Math.floor(bt+i)%4,k=bt%3,up=k<1?0:Math.sin((k-1)/2*3.1416)*4,X=Math.round(x+dx),Y=Math.round(y+dy+24);/* 쿵(내려앉고)-짝-짝(떠오른다) */
+    ctx.globalAlpha=.35*p;ctx.fillStyle='#1a0a10';ctx.beginPath();ctx.ellipse(X,Y,22,6,0,0,6.2832);ctx.fill();ctx.globalAlpha=p;ctx.drawImage(im,v*64,0,64,72,X-32,Math.round(Y-68-up),64,72);}
+  if(front){/* 꽃가루 */
+    const n=FXO.low?30:120;for(let i=0;i<n;i++){const s1=(i*.61803)%1,s2=(i*.7548)%1,s3=(i*.5698)%1,sp=70+50*s3,span=VB.R*2+60,h=(t*sp+s2*span)%span-span/2,w=Math.sin(t*2.2+i)*18,X=x+(s1-.5)*VB.R*2.1+w,Y=y+h,d=Math.hypot(X-x,Y-y);if(d>VB.R+24)continue;
+      const c=Math.cos(t*6+i*1.3);ctx.globalAlpha=q*(d>VB.R-10?.5:.95);ctx.fillStyle=VBC[i%6];ctx.save();ctx.translate(X,Y);ctx.rotate(t*2+i);if(i%3){ctx.scale(1,.25+.75*Math.abs(c));ctx.fillRect(-4,-3,8,6);}else{ctx.beginPath();ctx.ellipse(0,0,6,1.5+2.5*Math.abs(c),0,0,6.2832);ctx.fill();}ctx.restore();}
+  }
+  ctx.restore();
 }
 /* 리스트 대표곡 〈라 캄파넬라〉: 하늘에서 내려온 두 손이 피아노를 치듯 손가락을 하나씩 들었다가, 촉수처럼 길게 뻗어 적을 내리찍는다.
    왼쪽 손은 새끼(0)…엄지(4), 오른쪽 손은 뒤집어서 엄지(5)…새끼(9) */
@@ -1729,7 +1771,7 @@ const ULT={
  tchaikovsky:{n:'발레 〈백조의 호수〉 중 ‘정경’',d:'발레리나가 가운데에서 돌고, 두 방향으로 도는 큰 소용돌이가 사방을 꿰뚫는다',f:id=>{G.bal=G.t;for(let k=0;k<18;k++)uAt(id,k*.11,()=>{uSpread(4,k*.24,400,{dmg:ud()*.45,r:8,vs:1.2});uSpread(4,-k*.24,400,{dmg:ud()*.45,r:8,vs:1.2,col:'#ffffff'});});}},
  chopin:{n:'에튀드 〈혁명〉',d:'탄 마흔여덟 발이 원을 돌며 차례로 나가, 암모나이트 같은 나선으로 퍼졌다가 먼저 나간 탄부터 한 발씩 부메랑처럼 돌아온다',f:id=>{const L=[],t0=G.t;G.fxs.push({k:'amm',t:0,d:AMMD,L});
   for(let i=0;i<AMM.n;i++)uAt(id,i*AMM.dt,()=>{const s={kind:'amm',x:G.x,y:G.y,vx:0,vy:0,a:-1.57+i*AMM.da,t0,i,e:i*AMM.dt,life:AMM.life,dmg:ud()*.63,r:6,pierce:999,hit:new Set(),col:i%2?'#ffffff':C.chopin.col,fl:1};G.shots.push(s);L.push(s);if(i%6===0)tone(262*2**([0,3,7,12,7,3,0,-5][i/6]/12),262*2**([0,3,7,12,7,3,0,-5][i/6]/12),.16,'triangle',.07);});}},
- verdi:{n:'오페라 〈라 트라비아타〉',d:'아홉 곳에서 불기둥이 솟고, 불길이 남아 계속 태운다',f:id=>{for(let k=0;k<3;k++)uAt(id,k*.35,()=>{for(const p of uPick(3))uFire(p,125,ud(),ud()*.08);shake(12);});}},
+ verdi:{n:'오페라 〈라 트라비아타〉',d:'주변이 6초 동안 무도회장으로 바뀐다. 쌍쌍이 왈츠를 추고 꽃가루가 날리는 동안, 무도회장에 들어온 적은 계속 피해를 입는다',f:id=>verdiBall(id)},
  liszt:{n:'피아노 연습곡 〈라 캄파넬라〉',d:'하늘에서 거대한 두 손이 내려와 피아노를 치듯 쿵쾅거린다. 촉수 같은 손가락이 여든 번 넘게 여기저기를 빠르게 두드리고, 마지막에는 열 손가락으로 한꺼번에 내리찍는다',f:id=>lisztHands(id)},
  mahler:{n:'교향곡 1번 〈거인〉 4악장',d:'거대한 충격파와 함께 큰 악기 열 대를 한꺼번에 불러낸다',f:id=>{uNova(400,ud()*1.8);for(let i=0;i<10;i++)uAt(id,.1+i*.05,()=>spawnAlly(2));}},
  wagner:{n:'악극 〈발퀴레〉',d:'날개 달린 말을 탄 발퀴레 아홉이 사방에서 날아들어, 엇갈려 휘저으며 적을 짓밟는다',f:id=>valkRide(id)},
@@ -1739,7 +1781,7 @@ const DEXMEL=['beethoven','brahms','schubert','liszt'];
 function ultStart(){
   if(G.mode!=='play'||G.tut&&G.tut.s!==7||G.evc||G.uc||G.ug<1)return;
   G.ug=0;G.uc={t:G.t,id:G.cid};G.up={t:G.t,id:G.cid};G.frz=Math.max(G.frz||0,G.t+ULT_T+.15);G.inv=Math.max(G.inv,ULT_T+.3);
-  if(!G.demo)G.bd={t:G.t,name:ULT[G.cid].n,sub:C[G.cid].n,col:C[G.cid].col,im:IMG.p[G.cid],n:1,pt:portrait(G.cid),ct:['schubert','wagner','tchaikovsky','liszt'].includes(G.cid)?1.1:0};/* 마왕·발퀴레·발레리나·큰 손이 나오는 곡은 초상화가 먼저 비켜야 잘 보인다 */
+  if(!G.demo)G.bd={t:G.t,name:ULT[G.cid].n,sub:C[G.cid].n,col:C[G.cid].col,im:IMG.p[G.cid],n:1,pt:portrait(G.cid),ct:['schubert','wagner','tchaikovsky','liszt','verdi'].includes(G.cid)?1.1:0};/* 마왕·발퀴레·발레리나·큰 손이 나오는 곡은 초상화가 먼저 비켜야 잘 보인다 */
   /* 배경음악이 이 곡으로 바뀌고, 곡이 끝나면(약 10초) 원래 음악으로 돌아간다. 공격음도 함께 들린다. 도감 시연에서는 한 번만. 다만 공격음이 가락인 음악가는 도감에서 그 가락이 끊기지 않게 곡을 틀지 않는다 */
   if(!G.demo||!G.ud1&&!DEXMEL.includes(G.cid)){G.ud1=true;if(playSong(ULT[G.cid].n)>0){AU.ult=true;if(AU.cur)AU.cur.volume=.45;}}
   tone(110,880,ULT_T,'triangle',.03);
@@ -2232,6 +2274,7 @@ function draw(){
   if(G.shk)G.shk*=.88;const shk=G.shk>0.3?G.shk:0,camX=G.x-W/2+(shk?(Math.random()-.5)*shk:0),camY=G.y-H*(G.camF||.5)+(shk?(Math.random()-.5)*shk:0),era=ERA[C[G.cid].era];
   bg8(C[G.cid].era,camX,camY);
   drawAmbient(C[G.cid].era,camX,camY);
+  drawBallFloor(camX,camY);
   /* 상자 */
   for(const ch of G.chests){
     const x=ch.x-camX,y=ch.y-camY;if(x<-40||y<-40||x>W+40||y>H+40)continue;
@@ -2321,6 +2364,7 @@ function draw(){
     else if(f.k==='ring'){ctx.globalAlpha=Math.max(.15,1-f.r/f.maxR);ctx.strokeStyle=f.col;ctx.lineWidth=6;ctx.beginPath();ctx.arc(f.ox-camX,f.oy-camY,f.r,0,6.283);ctx.stroke();ctx.globalAlpha=1;}
     else if(f.k==='glow')drawGlow(f,camX,camY);
     else if(f.k==='erlk')drawErlk(f,camX,camY);
+    else if(f.k==='ball')drawBall(camX,camY,false);
     else if(f.k==='lhand')drawLHands(f,camX,camY);
     else if(f.k==='amm')drawAmm(f,camX,camY);
     else if(f.k==='hammer')drawHammer(f,camX,camY);
@@ -2398,7 +2442,7 @@ function draw(){
       ctx.fillStyle=c.col;ctx.font='700 15px "Gowun Batang",serif';ctx.textAlign='center';ctx.textBaseline='middle';
       ctx.fillText(c.em,x,y+1);
     }
-    ctx.globalAlpha=1;if(bo)drawBallet(x,y0,true);
+    ctx.globalAlpha=1;if(bo)drawBallet(x,y0,true);drawBall(camX,camY,true);
   }
   drawHits(camX,camY);drawNums(camX,camY);
   /* 조이스틱 */
