@@ -1694,9 +1694,9 @@ function bandStep(f){
     /* 둥-칫-칫-칫: 큰북과 심벌즈 */
     if(b%4===0){tone(130,48,.2,'sine',.2);shake(4);}else if(b%2){tone(5200,3800,.05,'square',.01);}}
 }
-function drawJan(camX,camY,front){const f=G.fxs.find(f=>f.k==='band');if(!f||!JNI.naturalWidth)return;const row=front?1:0,z=.56;ctx.save();ctx.imageSmoothingEnabled=false;
+function drawJan(camX,camY,front){const f=G.fxs.find(f=>f.k==='band');if(!f||!JNI.naturalWidth)return;const row=front?1:0,z=.43;ctx.save();ctx.imageSmoothingEnabled=false;
   for(let i=JN.n-1;i>=0;i--){const [dx,dy]=jnPos(f,row,i),x=G.x-camX+dx,y=G.y-camY+dy,st=(f.t/(JN.bt*2)+i*.5),fr=(st|0)%2,hop=Math.abs(Math.sin(st*3.1416))*5,ty=i===0?0:1+(i-1)%3;if(x<-70||x>W+70)continue;
-    ctx.globalAlpha=.32;ctx.fillStyle='#0c0612';ctx.beginPath();ctx.ellipse(x,y+36,22,6,0,0,6.2832);ctx.fill();ctx.globalAlpha=1;ctx.save();ctx.translate(Math.round(x),Math.round(y-hop));if(row)ctx.scale(-1,1);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(JNI,(ty*2+fr)*116,0,116,215,-42*z,38-215*z,116*z,215*z);ctx.restore();}
+    ctx.globalAlpha=.32;ctx.fillStyle='#0c0612';ctx.beginPath();ctx.ellipse(x,y+36,17,5,0,0,6.2832);ctx.fill();ctx.globalAlpha=1;ctx.save();ctx.translate(Math.round(x),Math.round(y-hop));if(row)ctx.scale(-1,1);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(JNI,(ty*2+fr)*116,0,116,215,-42*z,38-215*z,116*z,215*z);ctx.restore();}
   ctx.restore();}
 /* 팔레스트리나 대표곡 〈교황 마르첼리 미사〉: 성당의 색유리 창이 떠오르고, 창을 지난 색색의 빛이 네 겹으로 퍼진다. 범위와 피해는 예전 그대로다 */
 const GLC=['255,86,96','255,204,84','92,206,140','96,150,255'],GLD=2.9;
