@@ -1167,6 +1167,7 @@ function step(dt){
   /* 투사체 */
   for(const s of G.shots){
     if(s.kind==='amm')ammMove(s,dt);
+    else if(s.kind==='valk')valkMove(s,dt);
     else if(s.kind==='boom'){
       s.tt+=dt;const q=Math.sin(Math.PI*Math.min(1,s.tt/s.life));
       s.x=G.x+s.ca*s.R*q;s.y=G.y+s.sa*s.R*q;
@@ -1601,6 +1602,28 @@ function drawErlk(f,camX,camY){
   put(EKI.h);
   ctx.restore();
 }
+/* 바그너 대표곡 〈발퀴레〉: 날개 달린 말을 탄 발퀴레 아홉(극에 나오는 수와 같다)이 화면 밖에서 날아들어 휘어진 길로 엇갈려 지나간다. 마지막은 큰 브륀힐데 */
+const VKI=["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABUCAMAAABKrcKxAAAAkFBMVEUAAADw9P+wxPASDhz/3nh8ktDO1u7EzuLEiCqAjLDWoD761rb/1FygrNSyLDp6GiwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDmh4sAAAAMHRSTlMA////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsqWH7AAAEGklEQVR42u2ZbXurIAyGhYi2zrr//28PJCEEiC/d5vnUXNdct27P7ZOEoHYYjgLkcE9AiOLgAO4DeIgAdxsCPFlIiLsAaCH8vQkQgIfoILhTBLx56tQ/PllIKUKCnSco/XCdAw4JCGgIkEI3MSpjOyjOBYADnaNIoELAnAJAmjjg0RPmqr4QsgVCxK+kjkcg0agfgJuBf7gOcMAAXgxCmNN3FEVJoFK9pZ8EvQYMUog5RxINSdNTK9APlxvUoQX6Z08VJ0IHoD/Bl5f0A/UIExRggBk7qRB8KIBwGUD1YoBjAP1qXd2qQgDIMPXBWJxUPEyIIjBg3QNYBqj5TAD3fgK4UuZx/OIAiAc+bTbgGn1ubWvxAydFLJwA8K9bAKl3gDKAYjQWov4+IC3z2oCt7wEUwVcWRgXA8KWLesBgJwh8msm5NyOBLDBgUYTty0sNSF+ppXH4MAtAAwIsC6ivCKE2MIpcEk9hVxgJzrRAgE3pk4GRgvRYHUe63UHpfNX6IgK+Jv0tkL4YUPpO1EkKdoac7h1lIQFkSswZMBbAQ6nbexvsEqgISj8DUDyi3X7W6zHH669kntaDwyIQIA4kziEDloXV13NC4BWsCcXCxoBVAFEeE0MlYAIcTtJ81toDW9gSYOUdzadSo/qycIkTABMABwDvdwjpRQHESIB46kvSzwC3Uob3TSCBETpL9KIDpPwrA0hwBxdQgGu4RmgLG5fg8ciApQPIELU2Gp/f9S1BAbhjcGZ0+opgjwlBBNWihYAdgxctbh4pPy3ghOC8MELQBAbM+aoIAZwhUZzOAHTtUxANwftZAdKUq/QnN6VgAriDUSQ2BIHH4Ksdny0UQI512nGQm0h1qdD4oAA0hWp9AAKgk343C9KeBoK+mhpEglOAvNU8psl2kK9uWkZhqXGq9oFHCVxLMKl7iDpHpNpQdBO2ANkcKUNwdjelaqApFuFVdT/qX7pqh6oKlLJK6snhfgZoCV2OfgcAvHzjyLtbE0+LcE1fqxPCHQGebwJEfhlHfSmyq/+s9c8AcvZ5RNqA7WkR3tBfSlT6Gx1jGIA3DCw6KsD3xmFYuACAIl9e1QAh9B6uGsjq2UwD+DZMqEFnjOZav5Zvaoz6jYmHzCGepFXg5NOAqA5qhTWrjAGVCQUwogIAyWb57j5OAZSJ9wDpxon0m7usCbfa1QjeW/YI6soI6Kyh0S8WpoPoZXP0jz86/dfrlIBvvyhEdmc70+lnfSacGIhyitB1kErU8AN9OtmMoLAB9UbK/0GXULv6+obsHNCdPusPsBvtKe28ZSxySumbT5TPHw0TOxsF99ePrLH6r/v0BaAG0R8/D1dPGe7QzzUAd5d+PUHhlg89QB453PWRCgLgxg+FLqzy39d5+MQnPvGJ/x7/ALxvQllNkxs1AAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABUCAMAAABKrcKxAAAAkFBMVEUAAADw9P8SDhywxPD/3niyLDrO1u7EzuLEiCp8ktCAjLD61rb/1FzWoD56GiygrNQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB66Ld2AAAAMHRSTlMA////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsqWH7AAADnElEQVR42u2Y65ajIAyAJYqVrtb3f9slFyBYrMDU/bOTc6adM5fvIwQCdhguA4Z7AwzAzQJzswINBm4VuHuT8Bk4c6cCp4gM5p8YAOOOKjsuBDwwvq0AVvgvpNPrPUmI4YHvXzeANjxuyCGU+j7BAA9aSTemsK5mVQE1EwttgvVUAEW6T7iBP01/JADw5dDTS/Smzd8kYHqTwPM/CgyUBG38KGDLJ8HQM0GbMtg/cH4mYTtcuvjKkNEApohDOEanwL7xJw7mCZ2cfXwL53wT6cWFe1VhFDyObSLwUbAoeut1Co58ETDf/8p0zLrelDJMQvuGlApK/E3oa6cBrGW+FcHKZyeQmCaGSyAGaOezwaJglRONak30bZMSo4AaELTzLfGTwAcK/NA35AeBWbnDtSTBfDQUBDj/KgEytLUgCPwX8q2UYFmCYHsTxCYKLcN/+QgCWTHUM974ylCThOaTgFYMXVrMY+L5OQqqDbgIFd4LGC63IhLIDEXiXCtI8MhHOk9REOAmyPizmTHE8KnVJTjjF6b7yE58SSEJQqzzZQaKj/BQgkzAXSjnA7CAMvlUAzX7SyhBWEW6Bt5glCAcNcs8XxU51UD4r/xO50OdA0sKblHz5TMEjJDVIY7zKIiHI88Q1J0EAGMeaplHwZ6tfuJXt4fxnG/MU8J0CvzyjmAn8T0BHiEuxccMnu38cDJ+miAleDYK4sG7KQX9txuL/GfOvxLE+8dGeycN3WVZ2GfJ0MD3zcVoIhUiPoaPo7UFQUMCnq+GO7owfCev1pZSqBDAlNo7feeBghd+FBRyqE0g0GUhuVRnFriRBbaUwnUCCj/RJjvyk4AVS+xDVQJPD4WGiDejXkf+/aUMSmBqKhD2gd/NcfQZnwTRYBsFvtGywL87eXxg/hgE+I0+0uRsqblATNTHOQ/p5oCLPuNTJvNbVN2B0lU8PTzw8IV/Lmi5ZU0THPggi9WEGToXVBhgAn1k4u0yboaQS4EP+16dQnYkY9WFb05nCBfDXm84ykBNUCiGHHN8eeC/EkHHsxMgFEwu4LNOZ7v3GpgvgpCMexOgoe/jcy/AQgh/DA2pwO+qwoA7mjccrVcXD9BMAP38sKNlwbp0zGn+vu/9RQ47LixYJtEN9Gt83HEgBReWEtBdeocffS7vt1xYUX642J6PAnr5wef+0gg9308Is+KC/IpgSAIBHh7m3n7YKYAALD4yfuFT5eE3fuM3/uv4C/g0Ocgwj3+ZAAAAAElFTkSuQmCC"].map(v=>{const i=new Image();i.src=v;return i;}),VK={n:9,dt:.2,life:1.15,D:470};
+function valkRide(id){
+  const off=rnd(0,6.283),t0=G.t;
+  for(let i=0;i<VK.n;i++)uAt(id,i*VK.dt,()=>{
+    const big=i===VK.n-1,a=big?(Math.random()<.5?0:Math.PI):off+i*2.4,sd=i%2?1:-1,b=a+Math.PI+sd*(big?0:.75),D=VK.D,c=a+sd*1.35,cr=big?0:230;
+    const s={kind:'valk',tt:0,life:VK.life,p:[[Math.cos(a)*D,Math.sin(a)*D],[Math.cos(c)*cr,Math.sin(c)*cr],[Math.cos(a+Math.PI-sd*.9)*cr,Math.sin(a+Math.PI-sd*.9)*cr],[Math.cos(b)*D,Math.sin(b)*D]],
+      x:G.x+Math.cos(a)*D,y:G.y+Math.sin(a)*D,vx:0,vy:0,dmg:ud()*(big?1.4:.82),r:big?80:56,z:big?1.75:1.2,pierce:9999,hit:new Set(),col:'#a8c8ff',tr:[],ph:rnd(0,1)};
+    G.shots.push(s);tone(big?300:420+i*30,big?900:1100,.35,'triangle',.05);tone(90,50,.12,'square',.05,.25);tone(90,50,.12,'square',.05,.4);if(big)shake(14);else shake(5);});
+}
+function valkMove(s,dt){
+  s.tt+=dt;const t=Math.min(1,s.tt/s.life),u=1-t,k=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];let X=G.x,Y=G.y;for(let i=0;i<4;i++){X+=k[i]*s.p[i][0];Y+=k[i]*s.p[i][1];}
+  if(dt>0){s.vx=(X-s.x)/dt;s.vy=(Y-s.y)/dt;}s.x=X;s.y=Y;s.tr.push([X,Y]);if(s.tr.length>14)s.tr.shift();if(t>=1)s.dead=true;
+}
+function drawValk(s,camX,camY){
+  const im=VKI[Math.floor((s.tt+s.ph)*9)%2];if(!im.naturalWidth)return;
+  const x=s.x-camX,y=s.y-camY,L=s.tr,n=L.length,f=s.vx<0?-1:1,rot=Math.max(-.7,Math.min(.7,Math.atan2(s.vy,Math.abs(s.vx)+1))),w=im.naturalWidth*s.z,h=im.naturalHeight*s.z;
+  ctx.save();ctx.lineCap='round';
+  if(!FXO.low)for(const [oy,col] of [[-10,'#ffffff'],[6,'#a8c8ff'],[18,s.z>1.5?'#ffd34d':'#7fa6ff']])for(let i=1;i<n;i++){ctx.globalAlpha=.5*i/n;ctx.strokeStyle=col;ctx.lineWidth=1+4*s.z*i/n;ctx.beginPath();ctx.moveTo(L[i-1][0]-camX,L[i-1][1]-camY+oy*s.z);ctx.lineTo(L[i][0]-camX,L[i][1]-camY+oy*s.z);ctx.stroke();}
+  ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;ctx.translate(x,y+Math.sin((s.tt+s.ph)*28)*3);ctx.scale(f,1);ctx.rotate(rot);ctx.drawImage(im,-w*.5,-h*.55,w,h);
+  ctx.restore();
+}
 /* 쇼팽 대표곡 〈혁명〉: 한 발씩 돌며 나가 암모나이트 같은 나선이 되고, 루바토처럼 느려져 멈춘 뒤, 먼저 나간 탄부터 한 발씩 부메랑답게 돌아온다 */
 const AMM={n:48,dt:.028,da:6.2832/20,life:1.5,R:450,g:1.9,slow:.32,back:.55,bdt:.024};
 const AMMA=AMM.n*AMM.dt,AMMH=AMMA+AMM.slow,AMMD=AMMH+AMM.n*AMM.bdt+AMM.back;/* 다 나온 때, 멈춘 때, 모두 돌아온 때 */
@@ -1641,7 +1664,7 @@ const ULT={
  verdi:{n:'오페라 〈나부코〉',d:'아홉 곳에서 불기둥이 솟고, 불길이 남아 계속 태운다',f:id=>{for(let k=0;k<3;k++)uAt(id,k*.35,()=>{for(const p of uPick(3))uFire(p,125,ud(),ud()*.08);shake(12);});}},
  liszt:{n:'라 캄파넬라',d:'금빛 종소리가 서른 번 번개처럼 적들 위에 떨어진다',f:id=>{for(let k=0;k<30;k++)uAt(id,k*.06,()=>{const p=uPick(1)[0];boomAt(p.x,p.y,95,ud()*.8);});}},
  mahler:{n:'교향곡 1번 〈거인〉 4악장',d:'거대한 충격파와 함께 큰 악기 열 대를 한꺼번에 불러낸다',f:id=>{uNova(400,ud()*1.8);for(let i=0;i<10;i++)uAt(id,.1+i*.05,()=>spawnAlly(2));}},
- wagner:{n:'악극 〈발퀴레〉',d:'열두 줄로 늘어선 돌격대가 네 방향으로 달려 나간다',f:id=>{for(let k=0;k<4;k++)uAt(id,k*.25,()=>{const a=Math.atan2(G.fy,G.fx)+[0,Math.PI,1.5708,-1.5708][k];for(let i=-5.5;i<=5.5;i++)proj(a,600,{x:G.x-Math.sin(a)*i*30,y:G.y+Math.cos(a)*i*30,dmg:ud()*1.1,r:11,life:1.3,pierce:99});shake(10);});}},
+ wagner:{n:'악극 〈발퀴레〉',d:'날개 달린 말을 탄 발퀴레 아홉이 사방에서 날아들어, 엇갈려 휘저으며 적을 짓밟는다',f:id=>valkRide(id)},
  brahms:{n:'자장가 (Op.49-4)',d:'모든 적이 3초 동안 잠들고, 묵직한 화음이 두 번 울려 퍼진다',f:id=>{G.frz=G.t+3;for(let k=0;k<2;k++)uAt(id,.3+k*1.4,()=>uNova(420,ud()*1.1));}}
 };
 function ultStart(){
@@ -2253,6 +2276,7 @@ function draw(){
       ctx.beginPath();ctx.moveTo(x-L,y);ctx.lineTo(x+L,y);ctx.moveTo(x,y-L);ctx.lineTo(x,y+L);ctx.stroke();
       ctx.restore();
     }
+    else if(s.kind==='valk')drawValk(s,camX,camY);
     else if(s.kind==='heavy'){ctx.fillStyle=s.col;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(x,y,s.r*1.25,s.r*.95,-.4,0,6.283);ctx.fill();ctx.globalAlpha=1;}
     else if(s.kind==='wave'){
       const a=Math.atan2(s.vy,s.vx),cx=x-Math.cos(a)*s.r*.55,cy=y-Math.sin(a)*s.r*.55;
