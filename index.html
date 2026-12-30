@@ -305,8 +305,8 @@ const C={
   w:{t:'homing',cd:.5,dmg:6,n:3,p:1}},
  vivaldi:{n:'비발디',era:2,yr:'1678~1741',em:'비',col:'#f0c14b',pool:'vivaldi',
   tr:'독주 악기와 합주의 대비를 살린 협주곡. 대표작은 〈사계〉.',
-  ab:'독주(강한 한 발)와 합주(부채꼴 다섯 발)를 번갈아 쏜다.',
-  w:{t:'alt',cd:.8,dmg:17}},
+  ab:'독주(강한 한 발)와 별개로 합주(부채꼴 다섯 발)를 빠르게 쏜다.',
+  w:{t:'alt',cd:1.6,dmg:38,fan:{cd:.5333,dmg:8.5}}},
  handel:{n:'헨델',era:2,yr:'1685~1759',em:'헨',col:'#f2a65a',pool:'handel',
   tr:'영국에서 활약한 오라토리오와 오페라의 거장. 〈수상 음악〉, 〈메시아〉.',
   ab:'수상 음악처럼 물결이 퍼져 나가며 닿는 적에게 피해를 준다.',
@@ -404,7 +404,7 @@ const TXT={
  monteverdi2:{an:'두 양식의 선율',ad:'적을 쫓아가는 유도탄 다섯 발을 쏘고, 한 발이 적 3명까지 뚫는다.',
   tr:'바로크 초기에는 베이스 위에 선율을 얹는 통주저음이 쓰였고, 오페라와 오라토리오 같은 극음악이 퍼졌다.',
   bio:'르네상스의 옛 양식(제1 작법)과 바로크의 새 양식(제2 작법)을 모두 쓴 작곡가. 두 시대를 잇는 다리 같은 인물이다. 〈오르페오〉로 초기 오페라를 열었다.'},
- vivaldi:{an:'독주와 합주',ad:'강한 유도탄 한 발(독주)과 부채꼴 다섯 발(합주)을 번갈아 쏜다. 독주탄은 적을 뚫고 지나간다.',
+ vivaldi:{an:'독주와 합주',ad:'강한 유도탄 한 발(독주)을 쏘는 사이사이에 부채꼴 다섯 발(합주)을 빠르게 이어 쏜다. 독주탄은 적을 뚫고 지나간다.',
   tr:'독주 악기와 합주를 대비시키는 협주곡이 발달했다. 통주저음이 반주를 받쳤다.',
   bio:'17~18세기 베네치아의 바이올리니스트이자 사제. 자선 음악 시설 피에타에서 소녀들을 가르쳤고, 협주곡을 수백 곡 썼다. 〈사계〉로 가장 널리 알려져 있다.'},
  handel:{an:'수상 음악',ad:'몸에서 둥근 물결이 사방으로 퍼져, 닿는 적을 모두 때린다. 물 위에서 연주한 〈수상 음악〉이다.',
@@ -869,9 +869,7 @@ function fire(wp){
       for(let i=0;i<w.n;i++)proj(a0+(i-(w.n-1)/2)*.7,250,{dmg:w.dmg*m,r:6,life:2.4,pierce:w.p,hom:4.5,kind:'hom'});
       break;}
     case 'alt':{
-      const a=aim();
-      if(cnt%2)proj(a,540,{dmg:w.dmg*m*2.2353,r:10,life:1.2,pierce:99,hom:7.5,kind:'big'});
-      else for(let k=-2;k<=2;k++)proj(a+k*.28,440,{dmg:w.dmg*m,r:4,life:.9});
+      proj(aim(),540,{dmg:w.dmg*m,r:10,life:1.2,pierce:99,hom:7.5,kind:'big'});/* 독주. 합주(부채꼴)는 weaponStep에서 따로 쏜다 */
       break;}
     case 'ring':G.fxs.push({k:'ring',r:10,maxR:w.R*(1+.04*G.power),hit:new Set(),dmg:w.dmg*m,col:c.col,ox:G.x,oy:G.y,disc:!!w.disc});break;
     case 'burst':{
@@ -974,6 +972,8 @@ function weaponStep(dt){
     wp.cd-=dt;
     const m2=C[wp.id].w.m2;
     if(m2){wp.c2=(wp.c2==null?1:wp.c2)-dt;if(wp.c2<=0){const e=nearest(m2.range);if(e){curW=wp;hammer(e,m2);wp.c2=m2.cd*cdm();}else wp.c2=.15;}}
+    const fn=C[wp.id].w.fan;/* 비발디: 독주탄과 상관없이 부채꼴 다섯 발을 제 박자로 쏜다 */
+    if(fn){wp.cf=(wp.cf==null?fn.cd:wp.cf)-dt;if(wp.cf<=0){curW=wp;const n0=G.shots.length,a=aim();for(let k=-2;k<=2;k++)proj(a+k*.28,440,{dmg:fn.dmg*pm(),r:4,life:.9});if(!G.hsw)sfx('fire',wp.id);extraShots(n0);wp.cf=fn.cd*cdm();}}
     const rx=C[wp.id].w.rx;/* 바흐: 잔상과 별개로 모차르트처럼 빠른 음표를 쏜다 */
     if(rx){wp.cr=(wp.cr==null?rx.cd:wp.cr)-dt;if(wp.cr<=0){curW=wp;const n0=G.shots.length;proj(aim()+rnd(-.13,.13),490,{dmg:rx.dmg*pm(),r:3.5,life:.9,vs:2});if(!G.hsw)sfx('fire','mozart');extraShots(n0);wp.cr=rx.cd*cdm();}}
     if(C[wp.id].w.t==='summon'){
