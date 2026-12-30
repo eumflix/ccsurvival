@@ -1653,7 +1653,7 @@ function drawOrf(camX,camY){
 /* 저승의 영혼 네 가지(플로우로 생성). 원본은 오른쪽을 보며 날고, 왼쪽으로 날 때는 위아래를 뒤집어 머리가 위로 온다 */
 function drawSoul(s,camX,camY){
   const im=SLI[s.sv??=Math.random()*4|0],x=s.x-camX,y=s.y-camY,a=Math.atan2(s.vy,s.vx),q=Math.sin(G.t*9+s.x*.01+(s.ph||0)*2);if(x<-90||x>W+90||y<-90||y>H+90)return;
-  ctx.save();ctx.translate(x,y);ctx.rotate(a+q*.08);if(Math.cos(a)<0)ctx.scale(1,-1);ctx.scale(1+.06*q,1-.08*q);ctx.globalAlpha=Math.min(1,s.life*3)*.92;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';if(im.naturalWidth)ctx.drawImage(im,-58,-18,86,86*im.naturalHeight/im.naturalWidth);ctx.restore();
+  ctx.save();ctx.translate(x,y);ctx.rotate(a+q*.08);if(Math.cos(a)<0)ctx.scale(1,-1);ctx.scale(1+.06*q,1-.08*q);ctx.globalAlpha=Math.min(1,s.life*3)*.92;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';if(im.naturalWidth)ctx.drawImage(im,-42,-13,64,64*im.naturalHeight/im.naturalWidth);ctx.restore();
 }
 /* 헨델 대표곡 〈메시아〉 '할렐루야': 하늘이 열리고 빛이 은총처럼 쏟아진다. 때리는 때·범위·피해는 예전의 세 번 함성 그대로이고 모습만 바꿨다 */
 const GRR=[220,330,460];
