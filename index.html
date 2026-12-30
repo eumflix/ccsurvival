@@ -871,7 +871,7 @@ function spawnAlly(type){
   for(const a of G.allies)if(a.type===type)n++;
   if(n>=T.cap)return;
   const ang=rnd(0,6.283),d=rnd(40,110),hp=T.hp*(1+.1*G.power);
-  G.allies.push({x:G.x+Math.cos(ang)*d,y:G.y+Math.sin(ang)*d,type,v:Math.random()*8|0,hp,mhp:hp,r:T.r,sp:T.sp,dmg:T.dmg*pm(),life:T.life,ac:0,dead:false});
+  G.allies.push({x:G.x+Math.cos(ang)*d,y:G.y+Math.sin(ang)*d,type,v:Math.random()*8|0,hp,mhp:hp,r:T.r,sp:T.sp,dmg:T.dmg*pm(),life:T.life,ac:0,dead:false,own:G.hown||null});
 }
 /* 경험치를 받지 않는 때: 바로크의 몬테베르디, 불가능 모드의 마지막 음악가, 피날레 보스전 */
 const noXp=()=>noQuiz()||(G.diff===3?isFinal(G.cid):inBoss());
@@ -879,6 +879,8 @@ const isFinal=id=>!EVO[id];
 function addWeapon(id){if(!G.weapons.some(x=>x.id===id))G.weapons.push({id,cd:.5,cnt:0});}
 
 /* --- 음악가별 공격. 반환값은 다음 공격까지 추가로 쉬는 시간 --- */
+/* 조금 뒤에 이어지는 공격. 보조 작곡가가 쏜 것이면 그때도 그 작곡가의 자리에서 나간다 */
+function later(t,f){const a=G.hown;G.sched.push({at:G.t+t,f:a?()=>{if(!a.dead)asHelper(a,f);}:f});}
 function fire(wp){
   curW=wp;const c=C[wp.id],w=c.w,m=pm();wp.cnt++;const cnt=wp.cnt;
   switch(w.t){
@@ -892,12 +894,12 @@ function fire(wp){
       break;}
     case 'wave':{
       const a=aim();const go=()=>{curW=wp;proj(a,330,{x:G.x+Math.cos(a)*30,y:G.y+Math.sin(a)*30,dmg:w.dmg*m,r:50,life:.85,pierce:9999,kind:'wave'});};
-      go();G.sched.push({at:G.t+.4,f:go});
+      go();later(.4,go);
       break;}
     case 'echo':{
       const a=aim();
       proj(a,430,{dmg:w.dmg*m,r:5,life:1.1,pierce:2});
-      for(let i=1;i<=2;i++)G.sched.push({at:G.t+.2*i,f:()=>{curW=wp;proj(a,430,{x:G.x,y:G.y,dmg:w.dmg*m*(1-.15*i),r:5,life:1.1,pierce:2});}});
+      for(let i=1;i<=2;i++)later(.2*i,()=>{curW=wp;proj(a,430,{x:G.x,y:G.y,dmg:w.dmg*m*(1-.15*i),r:5,life:1.1,pierce:2});});
       break;}
     case 'quad':{
       const o=(cnt%2)*Math.PI/4;
@@ -928,7 +930,7 @@ function fire(wp){
       const a=aim();
       if(wp.t0==null)wp.t0=G.t;
       const nb=Math.min(6,2+Math.floor((G.t-wp.t0)/10)),sp=nb<=2?.7:.55;
-      for(let bi=0;bi<nb;bi++){const s=(bi-(nb-1)/2)*sp;G.shots.push({kind:'boom',x:G.x,y:G.y,ca:Math.cos(a+s),sa:Math.sin(a+s),R:w.R,tt:0,life:1.2,dmg:w.dmg*m,r:8,pierce:99,hit:new Set(),col:c.col,fl:'255,190,220'});}
+      for(let bi=0;bi<nb;bi++){const s=(bi-(nb-1)/2)*sp;G.shots.push({kind:'boom',own:G.hown||null,x:G.x,y:G.y,ca:Math.cos(a+s),sa:Math.sin(a+s),R:w.R,tt:0,life:1.2,dmg:w.dmg*m,r:8,pierce:99,hit:new Set(),col:c.col,fl:'255,190,220'});}
       break;}
     case 'zone':{
       const list=G.enemies.filter(e=>!e.dead&&(e.x-G.x)**2+(e.y-G.y)**2<500*500),pts=[];
@@ -1199,7 +1201,7 @@ function step(dt){
       const dd=Math.sqrt(bd)||1;mx=(b.x-a.x)/dd;my=(b.y-a.y)/dd;
       if(dd<a.r+b.r+2&&a.ac<=0){hurtBy(b,a.dmg,C.mahler.col,null);a.ac=.4;}
     }else{
-      const dx=G.x-a.x,dy=G.y-a.y,dd=Math.hypot(dx,dy)||1;
+      const o=a.own&&!a.own.dead?a.own:G,dx=o.x-a.x,dy=o.y-a.y,dd=Math.hypot(dx,dy)||1;/* 불러낸 사람 곁으로 돌아간다 */
       if(dd>120){mx=dx/dd;my=dy/dd;}
     }
     a.x+=mx*a.sp*dt;a.y+=my*a.sp*dt;
@@ -1211,7 +1213,7 @@ function step(dt){
     else if(s.kind==='valk')valkMove(s,dt);
     else if(s.kind==='boom'){
       s.tt+=dt;const q=Math.sin(Math.PI*Math.min(1,s.tt/s.life));
-      s.x=G.x+s.ca*s.R*q;s.y=G.y+s.sa*s.R*q;
+      const o=s.own||G;s.x=o.x+s.ca*s.R*q;s.y=o.y+s.sa*s.R*q;/* 쏜 사람(보조 작곡가면 그 작곡가) 둘레를 갔다 온다 */
       if(!s.rs&&s.tt>s.life/2){s.hit.clear();s.rs=true;}
       if(s.tt>=s.life)s.dead=true;
     }else{
@@ -2804,15 +2806,16 @@ function sfx(n,arg,mot){
   const now=performance.now();
   if(n==='fire'){
     /* 대표곡이 흐르는 동안에는 가락 대신 짧은 타격음을 써서 곡과 부딪히지 않게 한다 */
-    if(arg==='brahms'&&mot!=null&&!AU.ult){lullNote(mot%2);return;}
-    if(arg==='beethoven'&&mot!=null&&!AU.ult){fateNote(mot);return;}/* 네 음이 빠지지 않게 간격 제한을 받지 않는다 */
-    if(arg==='schubert'){erlNote(now);return;}
+    const own=!G||arg===G.cid;/* 자기 곡 가락이 나는 공격음은 지금 작곡가만 낸다. 다음 시대로 넘어가면 일반 공격음으로 바뀐다 */
+    if(own&&arg==='brahms'&&mot!=null&&!AU.ult){lullNote(mot%2);return;}
+    if(own&&arg==='beethoven'&&mot!=null&&!AU.ult){fateNote(mot);return;}/* 네 음이 빠지지 않게 간격 제한을 받지 않는다 */
+    if(own&&arg==='schubert'){erlNote(now);return;}
     const w=C[arg].w,d=SFXW[w.t];if(!d)return;
-    if(now-AU.t<45||now-(AU.lf[arg]||0)<(arg==='liszt'?280:110))return;
+    if(now-AU.t<45||now-(AU.lf[arg]||0)<(own&&arg==='liszt'?280:110))return;
     AU.t=now;AU.lf[arg]=now;
-    if(arg==='liszt'){bellNote(now);return;}
-    if(arg==='mahler'){tone(392,392,.1,'sawtooth',.05);tone(392.8,392.8,.1,'square',.025);tone(523,528,.28,'sawtooth',.06,.1);tone(523.8,529,.28,'square',.03,.1);tone(1046,1056,.2,'sine',.015,.1);return;}
-    if(arg==='brahms'&&!AU.ult){[130.8,164.8,196,261.6].forEach((f,i)=>{tone(f,f*.99,.42,'triangle',.07,i*.012);tone(f*2,f*2,.3,'sine',.03,i*.012);});return;}
+    if(own&&arg==='liszt'){bellNote(now);return;}
+    if(own&&arg==='mahler'){tone(392,392,.1,'sawtooth',.05);tone(392.8,392.8,.1,'square',.025);tone(523,528,.28,'sawtooth',.06,.1);tone(523.8,529,.28,'square',.03,.1);tone(1046,1056,.2,'sine',.015,.1);return;}
+    if(own&&arg==='brahms'&&!AU.ult){[130.8,164.8,196,261.6].forEach((f,i)=>{tone(f,f*.99,.42,'triangle',.07,i*.012);tone(f*2,f*2,.3,'sine',.03,i*.012);});return;}
     const k=1+(Object.keys(C).indexOf(arg)%7)*.03;
     tone(d[1]*k,d[2]*k,d[3],d[0],d[4]);
   }else if(n==='hurt'){tone(160,50,.14,'square',.09);}
