@@ -2313,6 +2313,15 @@ function lullNote(a){
   for(const [t,m,d] of N){const L=Math.max(.3,d*b*1.25);tone(f(m),f(m),L,'triangle',.13,t*b);tone(f(m-12),f(m-12),L,'triangle',.07,t*b);tone(f(m+12),f(m+12),L*.6,'sine',.025,t*b);}
   for(const m of [48,55,60])tone(f(m),f(m),b*1.8,'triangle',.05,(a?1:1.5)*b);
 }
+/* 슈베르트 촉수: 휙 찌르는 소리 + 〈마왕〉 왼손의 달려가는 음형(midi/4-romantic/schubert/Erlkoenig.mid: 솔라시♭도레미♭레시♭)을 찌를 때마다 한 음씩. 대표곡이 흐르면 찌르는 소리만 낸다 */
+const ERLK=[55,57,58,60,62,63,62,58];
+function erlNote(now){
+  if(now-(AU.lf.schubert||0)<110)return;
+  AU.ek=now-(AU.lf.schubert||0)>900?0:((AU.ek||0)+1)%8;AU.lf.schubert=now;
+  tone(620,130,.075,'sawtooth',.06);tone(190,70,.09,'triangle',.1);
+  if(AU.ult)return;
+  const f=440*2**((ERLK[AU.ek]-69)/12);tone(f,f,.19,'square',.04);tone(f,f,.22,'triangle',.09);tone(392,392,.07,'triangle',.035);
+}
 function fateNote(k){
   const L=k===0,d=L?.95:.2;
   for(const [m,t,v] of L?[[63,'square',.055],[63,'sawtooth',.04],[51,'sawtooth',.06],[39,'triangle',.1]]:[[67,'square',.055],[67,'sawtooth',.04],[55,'sawtooth',.06],[43,'triangle',.1]]){const f=440*2**((m-69)/12);tone(f,f,d,t,v);}
@@ -2324,6 +2333,7 @@ function sfx(n,arg,mot){
     /* 대표곡이 흐르는 동안에는 가락 대신 짧은 타격음을 써서 곡과 부딪히지 않게 한다 */
     if(arg==='brahms'&&mot!=null&&!AU.ult){lullNote(mot%2);return;}
     if(arg==='beethoven'&&mot!=null&&!AU.ult){fateNote(mot);return;}/* 네 음이 빠지지 않게 간격 제한을 받지 않는다 */
+    if(arg==='schubert'){erlNote(now);return;}
     const w=C[arg].w,d=SFXW[w.t];if(!d)return;
     if(now-AU.t<45||now-(AU.lf[arg]||0)<(arg==='liszt'?280:110))return;
     AU.t=now;AU.lf[arg]=now;
