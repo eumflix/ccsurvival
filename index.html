@@ -354,17 +354,17 @@ const POOL={
  ]
 };
 
-/* 음악가: era(시대), yr(생몰), tr(시대 특징), ab(게임 능력), w(무기 설정), col(색), em(메달 글자), note(해설 아래 항상 표시하는 주석) */
+/* 음악가: era(시대), yr(생몰), tr(시대 특징), ab(게임 능력), w(무기 설정), col(색), em(메달 글자), note(해설 아래 항상 표시하는 덧붙임 말) */
 const C={
  gregorio:{n:'그레고리오 1세',era:0,yr:'약 540~604',em:'그',col:'#cfd6e8',pool:'gregorio',
   tr:'단선율(모노포니). 반주도 다른 성부도 없이 선율 한 줄만 흐른다.',
   ab:'가까운 적을 따라가며 휘어 날아가는 금빛 유도 선율을 쏜다.',
-  note:'주석: 그레고리오 성가는 그레고리오 1세의 이름을 땄지만, 그가 직접 지었다는 것은 전승일 뿐이다. 지금 전해지는 형태는 이후 수 세기에 걸쳐 정리된 것이다.',
+  note:'그레고리오 성가는 그레고리오 1세의 이름을 땄지만, 그가 직접 지었다는 것은 전승일 뿐이다. 지금 전해지는 형태는 이후 수 세기에 걸쳐 정리된 것이다.',
   w:{t:'beam',cd:.5,dmg:10}},
  guido:{n:'귀도 다레초',era:0,yr:'약 991~1033 이후',em:'귀',col:'#e8c97a',pool:'guido',
   tr:'계이름과 악보의 정리자. 손가락 마디에 음 이름을 붙여 가르치던 ‘귀도의 손’이 그의 이름으로 전해진다.',
   ab:'커다란 손바닥을 가까운 적 쪽에 내리쳐, 손이 닿는 범위에 강한 피해를 준다.',
-  note:'주석: 이 찬가는 귀도가 지은 곡이 아니라 이미 있던 노래다. 귀도는 이 노래로 음 이름을 가르친 것으로 전해진다. 오늘날의 ‘도’는 ‘Ut’가 훗날 바뀐 이름이고, ‘시’는 나중에 더해졌다.',
+  note:'이 찬가는 귀도가 지은 곡이 아니라 이미 있던 노래다. 귀도는 이 노래로 음 이름을 가르친 것으로 전해진다. 오늘날의 ‘도’는 ‘Ut’가 훗날 바뀐 이름이고, ‘시’는 나중에 더해졌다.',
   w:{t:'hand',cd:1,dmg:25,R:143}},
  josquin:{n:'조스캥 데 프레',era:1,yr:'약 1450~1521',em:'조',col:'#8fb4ff',pool:'josquin',
   tr:'모방 대위법. 한 성부의 선율을 다른 성부가 차례로 따라 부른다.',
@@ -3758,7 +3758,7 @@ function sheet(won){
     ${Q.length?`<h2><i>1</i>오답 노트</h2>${bad.length?`<p class="pi">틀린 문제를 다시 살펴보세요.</p><ol class="wr">${bad.map(x=>`<li><p class="wq">${x.q}</p><p class="wa">${x.mine?`<s>${shT(x.mine)}</s>${x.own?`<small>${x.own}의 곡</small>`:''}`:'<small>시간이 지나 답을 고르지 못했어요</small>'}</p><p class="wc">${shT(x.ans)}</p><p class="wx">${x.ex}</p></li>`).join('')}</ol>`:'<p class="pn">틀린 문제가 하나도 없어요. 100점!</p>'}`:''}
     <h2><i>${Q.length?2:1}</i>내가 만난 음악가</h2><p class="pi">${big?'이름을 누르면 자세한 내용이 펼쳐져요.':'시대 순서대로 따라가며 읽어 보세요. ▶를 누르면 곡을 들을 수 있어요.'}</p>
     <div class="ln">${ids.map(id=>{const c=C[id],hd=c.era!==le?`<h3 class="e${c.era}">${ERA[c.era].n} 시대</h3>`:'';le=c.era;const po=POOL[c.pool],got=po.map((x,i)=>[x,i]).filter(([x])=>g.learned.some(l=>l[1]===x[0])),no=po.map((x,i)=>[x,i]).filter(([x])=>!g.learned.some(l=>l[1]===x[0])),pid=id==='monteverdi2'?'monteverdi':id,pl=i=>`<button class="pp" data-a="ply:${c.pool}:${i}" aria-label="곡 듣기">▶ 듣기</button>`;
-      return `${hd}<details class="cm" ${big?'':'open'}><summary>${PORTD[pid]?`<img src="${PORTD[pid]}" alt="">`:''}<span><b>${c.n}</b><small>${c.yr}</small></span></summary><p class="ct">${c.tr}</p>${got.map(([x,i])=>`<div class="sg"><p><b>${shT(x[0])}</b>${pl(i)}</p><p class="sx">${x[1]}</p></div>`).join('')}${no.length?`<p class="mo">${got.length?'더 알아 둘 대표곡':'대표곡'}</p><ul class="ms">${no.map(([x,i])=>`<li>${shT(x[0])}${pl(i)}</li>`).join('')}</ul>`:''}${c.note?`<p class="nt">${c.note.replace(/^주석: /,'※ ')}</p>`:''}</details>`;}).join('')}</div>
+      return `${hd}<details class="cm" ${big?'':'open'}><summary>${PORTD[pid]?`<img src="${PORTD[pid]}" alt="">`:''}<span><b>${c.n}</b><small>${c.yr}</small></span></summary><p class="ct">${c.tr}</p>${got.map(([x,i])=>`<div class="sg"><p><b>${shT(x[0])}</b>${pl(i)}</p><p class="sx">${x[1]}</p></div>`).join('')}${no.length?`<p class="mo">${got.length?'더 알아 둘 대표곡':'대표곡'}</p><ul class="ms">${no.map(([x,i])=>`<li>${shT(x[0])}${pl(i)}</li>`).join('')}</ul>`:''}${c.note?`<p class="nt">${'※ '+c.note}</p>`:''}</details>`;}).join('')}</div>
     <h2 id="sth"><i>${Q.length?3:2}</i>스스로 확인하기</h2><p class="pi">답을 누르면 바로 채점돼요. <b>${giftSay()[1]}${gftNow()<3?'. 더 높은 시대까지 가면 보상도 좋아져요!':''}</b></p>
     <ol class="st">${g.st.map((x,n)=>`<li id="st${n}"><div class="sq">${x.q}</div><div class="so">${x.o.map((o,i)=>`<button data-a="st:${n}:${i}"><i>${num[i]}</i>${o.t}</button>`).join('')}</div><p class="se" hidden></p></li>`).join('')}</ol><p class="sr" id="sres" role="status"></p><div class="gfb" id="gfb" hidden></div>
   </div>`;
