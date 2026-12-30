@@ -99,6 +99,8 @@ h2{font-size:22px}
 .expl{margin:0;color:var(--vellum)}
 .other{margin:10px 0 0;padding:8px 10px;border-left:2px solid var(--bad);color:var(--vellum2);font-size:13.5px}
 .btn{display:inline-block;margin-top:14px;padding:8px 18px;background:var(--gold);color:var(--ink);border:0;border-radius:2px;font-weight:700}
+.rkf{margin:12px 0;padding:12px;border:1px solid var(--gold);border-radius:6px;background:#c9a24a14}.rkf .eyebrow{margin-bottom:8px}.rkr{display:flex;gap:8px}.rkr input{flex:1;min-width:0;padding:10px 12px;font:16px var(--f-body);color:var(--vellum);background:var(--ink);border:1px solid var(--vellum2);border-radius:2px;-webkit-user-select:text;user-select:text;touch-action:auto}.rkr input:focus{outline:2px solid var(--gold);outline-offset:1px}.rkr .btn{margin:0;white-space:nowrap}.rkr .btn:disabled{opacity:.6}.rkf .small{margin:8px 0 0}.rkf .small.bad{color:var(--bad)}.rkf.done{text-align:center}.rkw{margin:0;font-size:20px}.rkw b{font-size:30px;color:var(--gold)}
+.rkt{display:flex;gap:6px;margin:12px 0}.rkt .btn{flex:1;margin:0;padding-left:4px;padding-right:4px;white-space:nowrap}.rke{text-align:center;padding:26px 0}.rkol{list-style:none;margin:0;padding:0}.rkol li{display:flex;align-items:center;gap:10px;padding:7px 8px;border-bottom:1px solid var(--rule)}.rkol .n{flex:none;width:30px;text-align:center;color:var(--vellum2);font-variant-numeric:tabular-nums}.rkol .top .n{font-size:20px}.rkol .w{flex:1;min-width:0}.rkol small{display:block;font-size:12px;color:var(--vellum2)}.rkol .t{flex:none;text-align:right;font-variant-numeric:tabular-nums}.rkol em{display:block;font-style:normal;font-size:12px;color:var(--gold)}.rkol .me{background:#c9a24a26;outline:1px solid var(--gold)}.rkol i{margin-left:6px;padding:0 6px;border-radius:8px;background:var(--gold);color:var(--ink);font-size:11px;font-style:normal}
 .btn.ghost{background:transparent;color:var(--vellum);border:1px solid var(--vellum2)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .small{font-size:12.5px;color:var(--vellum2);margin:12px 0 0}
@@ -2998,7 +3000,8 @@ function titleScreen(){
     <p class="small" style="margin:-6px 0 14px">${DIFFS[DI].d}</p>
     <button class="btn go" data-a="begin" style="display:block;width:100%;margin:6px 0 14px;padding:16px 18px;font-size:22px;font-family:var(--f-display);letter-spacing:.2em">시작하기</button>
     <p class="small">이동: 방향키·WASD, 터치는 화면을 끌어서 이동. 퀴즈는 1·2·3 키로도 고를 수 있어요.${b?`<br>최고 기록(${DIFFS[DI].n}): ${b.won?'최단 클리어 · ':''}${b.era} 시대 ${b.n} · ${fmt(b.t)}`:''}</p>
-    <button class="btn ghost" data-a="tut" style="display:block;width:100%;margin:14px 0 0">🎓 튜토리얼 · 30초 연습</button>
+    <button class="btn ghost" data-a="rank:${DI}" style="display:block;width:100%;margin:14px 0 0;color:var(--gold);border-color:var(--gold)">🏆 온라인 랭킹 보기</button>
+    <button class="btn ghost" data-a="tut" style="display:block;width:100%;margin:8px 0 0">🎓 튜토리얼 · 30초 연습</button>
     <div class="row" style="display:flex;gap:8px;margin:8px 0 0"><button class="btn ghost" data-a="dex" style="flex:1;margin:0;white-space:nowrap;padding-left:6px;padding-right:6px">📖 도감/공격모션 보기</button><button class="btn ghost" data-a="qr" style="flex:none;margin:0">QR 코드</button></div>
     <button class="btn ghost" data-a="fb" style="display:block;width:100%;margin:8px 0 0">개발자에게 보내기</button>
     ${fxoBtns()}
@@ -3357,7 +3360,7 @@ function die(){
   show(`<div class="panel dead">
     <p class="ttl">CONTINUE?</p>
     <div class="big" id="dn">10</div>
-    <div class="row"><button class="btn ghost" data-a="giveup">메인으로 나가기</button><button class="btn go" data-a="cont">CONTINUE</button></div>
+    <div class="row"><button class="btn ghost" data-a="giveup">그만하고 결과 보기</button><button class="btn go" data-a="cont">CONTINUE</button></div>
     <p class="small">CONTINUE를 누르면 지금까지 거친 음악가들의 대표곡을 하나씩 맞히는 시험이 나와요. 모두 맞히면 한 번만 부활해요.</p>
   </div>`);
   modal.classList.add('dead');
@@ -3402,6 +3405,60 @@ function revive(){
   sfx('evo');
 }
 
+/* --- 온라인 랭킹: 구글 시트 웹 앱(tools/ranking/ranking.gs)과 주고받는다. 보내는 것은 별명·난이도·음악가·클리어·시간·무작위 기기번호뿐이다 --- */
+const RKU='https://script.google.com/macros/s/AKfycbx8MJ0gb3vDSt5-1ZEiDY0JyqyMmQZBfSp_a_GDJTzD0Aj4renzaIcVpUSQRZZEtZlT3w/exec',RKK='musician-survival-rank';
+const RK={top:null,at:0,rec:null,busy:false,tab:0};
+let RKS={};try{RKS=JSON.parse(localStorage.getItem(RKK)||'{}')||{};}catch(e){}
+function rkSave(){try{localStorage.setItem(RKK,JSON.stringify(RKS));}catch(e){}}
+function rkId(){if(!/^[a-z0-9]{12,40}$/.test(RKS.id||'')){const a=new Uint8Array(20);crypto.getRandomValues(a);RKS.id=Array.from(a,v=>(v%36).toString(36)).join('');rkSave();}return RKS.id;}
+const rkEsc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+async function rkCall(body){
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+  /* 본문을 글자 그대로 보내면(text/plain) 브라우저의 사전 확인 요청 없이 구글 웹 앱이 받는다 */
+  try{const q=await fetch(RKU,body?{method:'POST',body:JSON.stringify(body),signal:ac.signal}:{signal:ac.signal}),j=await q.json();if(j&&j.top){RK.top=j.top;RK.at=Date.now();}return j||{ok:false,err:'net'};}
+  catch(e){return {ok:false,err:'net'};}finally{clearTimeout(to);}
+}
+const RKE={name:'별명은 한글·영문·숫자로 2~8자예요. (ㅋㅋ처럼 자음만 쓴 것은 안 돼요)',number:'긴 숫자는 쓸 수 없어요. 학번이나 전화번호는 적지 마세요.',word:'쓸 수 없는 말이 들어 있어요. 다른 별명으로 해 주세요.',wait:'방금 올렸어요. 5초 뒤에 다시 눌러 주세요.',busy:'지금 올리는 사람이 많아요. 잠시 뒤에 다시 눌러 주세요.',full:'랭킹이 가득 찼어요. 선생님께 알려 주세요.',bad:'이 기록은 올릴 수 없어요.',server:'랭킹 서버에 문제가 있어요. 잠시 뒤에 다시 눌러 주세요.',net:'인터넷에 연결하지 못했어요. 잠시 뒤에 다시 눌러 주세요.'};
+/* 결과 화면의 기록 올리기 칸 */
+function rkForm(won){
+  if(!G||G.tut||G.demo||G.t<1){RK.rec=null;return '';}
+  RK.rec={diff:G.diff,comp:C[G.cid].n,won:!!won,t:Math.floor(G.t)};
+  return `<div class="rkf" id="rkf"><p class="eyebrow">🏆 온라인 랭킹 · ${DIFFS[G.diff].n}</p><div class="rkr"><input id="rkn" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="별명 (2~8자)" aria-label="별명" value="${rkEsc(RKS.name||'')}"><button class="btn" id="rkb" data-a="rksend">기록 올리기</button></div><p class="small" id="rkm" role="status">누구나 볼 수 있어요. 실명 대신 별명을 적어 주세요.</p></div>`;
+}
+async function rkSend(){
+  const inp=$('rkn'),msg=$('rkm'),btn=$('rkb'),rec=RK.rec;if(!inp||!rec||RK.busy)return;
+  const say=(t,c)=>{if($('rkm')===msg){msg.textContent=t;msg.className='small '+(c||'');}};
+  const name=inp.value.normalize('NFC').replace(/\s+/g,' ').trim();
+  if(!/^[가-힣A-Za-z0-9 ]{2,8}$/.test(name)){say(RKE.name,'bad');inp.focus();return;}
+  if(/\d{4,}/.test(name.replace(/ /g,''))){say(RKE.number,'bad');inp.focus();return;}
+  RK.busy=true;btn.disabled=true;btn.textContent='올리는 중…';say('기록을 올리고 있어요.');
+  const j=await rkCall(Object.assign({name,id:rkId()},rec));RK.busy=false;
+  if(!j.ok){btn.disabled=false;btn.textContent='기록 올리기';say(RKE[j.err]||RKE.server,'bad');return;}
+  RKS.name=name;if(j.better){RKS.mine=RKS.mine||{};RKS.mine[rec.diff]={name,comp:rec.comp,won:rec.won,t:rec.t};}rkSave();RK.tab=rec.diff;
+  if(!$('rkf')||$('rkm')!==msg)return;RK.rec=null;
+  const f=$('rkf');f.classList.add('done');
+  f.innerHTML=`<p class="eyebrow">🏆 온라인 랭킹 · ${DIFFS[rec.diff].n}</p><p class="rkw">${j.rank?`${j.total}명 가운데 <b>${j.rank}위</b>`:'기록을 올렸어요'}</p><p class="small">${j.better?'기록을 올렸어요!':'전에 올린 기록이 더 좋아서 그대로 두었어요.'}</p><button class="btn ghost" data-a="rank">순위 보기</button>`;
+  if(j.better&&j.rank)sfx('evo');
+}
+/* 순위 화면 */
+function rankScreen(d){
+  if(d!=null)RK.tab=d;G.mode='rank';
+  const T=RK.tab;
+  show(`<div class="panel rkp"><p class="eyebrow">온라인 랭킹</p><h2>🏆 난이도별 상위 20명</h2>
+    <div class="row rkt">${DIFFS.map((q,i)=>`<button class="btn ghost dif${i===3?' imp':''}${i===T?' on':''}" data-a="rank:${i}">${q.n}</button>`).join('')}</div>
+    <div id="rkl">${rkList(T)}</div>
+    <p class="small">클리어한 사람이 먼저이고, 클리어끼리는 빠른 순이에요. 그다음은 더 높은 시대까지 간 순서예요.</p>
+    <button class="btn ghost" data-a="title" style="margin-top:12px">◀ 처음으로</button></div>`);
+  if(!RK.top||Date.now()-RK.at>30000)rkLoad();
+}
+async function rkLoad(){const j=await rkCall();const l=$('rkl');if(!l)return;if(!j.ok&&!RK.top)l.innerHTML=`<p class="note rke">${RKE.net}</p><p style="text-align:center;margin:0"><button class="btn ghost" data-a="rkre">다시 불러오기</button></p>`;else l.innerHTML=rkList(RK.tab);}
+function rkList(d){
+  if(!RK.top)return '<p class="note rke">순위를 불러오고 있어요…</p>';
+  const L=RK.top[d]||[],m=(RKS.mine||{})[d];if(!L.length)return '<p class="note rke">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</p>';
+  return `<ol class="rkol">${L.map((x,i)=>{const me=m&&m.name===x.name&&m.comp===x.comp&&m.won===x.won&&m.t===x.t;return `<li class="${me?'me':''}${i<3?' top':''}"><span class="n">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="w"><b>${rkEsc(x.name)}</b>${me?'<i>나</i>':''}<small>${rkEsc(x.comp)} · ${ERA[x.era]?ERA[x.era].n:''}</small></span><span class="t">${x.won?'<em>클리어</em>':''}${fmt(x.t)}</span></li>`;}).join('')}</ol>`;
+}
+/* 별명을 적는 동안에는 게임 단축키(숫자·스페이스·WASD)가 먹지 않게 한다 */
+addEventListener('keydown',e=>{if(e.target&&e.target.id==='rkn'){e.stopImmediatePropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();rkSend();}}},true);
 /* --- 끝 화면 --- */
 function summary(){
   const names=G.lineage.map(id=>C[id].n).join(' → ');
@@ -3410,8 +3467,8 @@ function summary(){
     <p class="note">버틴 시간 ${fmt(G.t)} · 물리친 어둠의 단원 ${G.kills}명 · 도달 시대 ${ERA[C[G.cid].era].n}</p>
     <p class="eyebrow" style="margin-top:12px">내가 모은 대표곡 ${G.learned.length}곡</p>${learned}`;
 }
-function over(){modal.classList.remove('dead');sfx('over');G.mode='over';saveBest(false);show(`<div class="panel"><p class="eyebrow">어둠의 습격</p><h2>어둠의 음악단에 의해 유명한 음악가가 사라졌어요.</h2><p class="lead">사라진 음악가: ${C[G.cid].n}</p>${summary()}<button class="btn" data-a="title">메인으로 나가기</button></div>`);}
-function win(){sfx('win');G.mode='win';saveBest(true);show(`<div class="panel"><p style="text-align:center;margin:0;font:clamp(40px,11vw,60px) 'Great Vibes','Gowun Batang',cursive;color:#ffd95a;text-shadow:0 0 18px #ffd23f88">Finale!</p><h1 style="text-align:center;font-size:clamp(34px,9vw,52px);margin:6px 0 10px;color:var(--gold);text-shadow:0 0 22px #ffd23f88">✦ 축하합니다! ✦</h1><h2 style="text-align:center">암살 시도를 막아 냈어요!</h2><p class="lead">클래식 음악의 발전을 막으려던 어둠의 음악단의 암살 시도에서 음악가가 살아남았어요!</p><p class="lead" style="margin-top:0">살아남은 음악가: ${C[G.cid].n}</p>${summary()}<button class="btn" data-a="title">처음으로</button></div>`);}
+function over(){modal.classList.remove('dead');sfx('over');G.mode='over';saveBest(false);show(`<div class="panel"><p class="eyebrow">어둠의 습격</p><h2>어둠의 음악단에 의해 유명한 음악가가 사라졌어요.</h2><p class="lead">사라진 음악가: ${C[G.cid].n}</p>${rkForm(false)}${summary()}<button class="btn" data-a="title">메인으로 나가기</button></div>`);}
+function win(){sfx('win');G.mode='win';saveBest(true);show(`<div class="panel"><p style="text-align:center;margin:0;font:clamp(40px,11vw,60px) 'Great Vibes','Gowun Batang',cursive;color:#ffd95a;text-shadow:0 0 18px #ffd23f88">Finale!</p><h1 style="text-align:center;font-size:clamp(34px,9vw,52px);margin:6px 0 10px;color:var(--gold);text-shadow:0 0 22px #ffd23f88">✦ 축하합니다! ✦</h1><h2 style="text-align:center">암살 시도를 막아 냈어요!</h2><p class="lead">클래식 음악의 발전을 막으려던 어둠의 음악단의 암살 시도에서 음악가가 살아남았어요!</p><p class="lead" style="margin-top:0">살아남은 음악가: ${C[G.cid].n}</p>${rkForm(true)}${summary()}<button class="btn" data-a="title">처음으로</button></div>`);}
 
 
 var qrcode = function() {
@@ -5129,7 +5186,11 @@ modal.addEventListener('click',ev=>{auInit();
     else if(a==='dexx'){leaveDemo();titleScreen();}
     else if(a==='cele')closeCele();
     else if(a==='title')titleScreen();
-    else if(a==='giveup'){saveBest(false);titleScreen();}
+    else if(a==='giveup')over();
+    else if(a==='rksend')rkSend();
+    else if(a==='rank')rankScreen();
+    else if(a==='rkre'){$('rkl').innerHTML=rkList(RK.tab);rkLoad();}
+    else if(a.startsWith('rank:'))rankScreen(+a.slice(5));
     else if(a==='cont')openCQ();
     else if(a.startsWith('diff:')){DI=+a.slice(5);titleScreen();}
   }
