@@ -5597,7 +5597,6 @@ function startDemo(id){
   auInit();
   if(AU.ult)stopSong();G=mk(id);G.diff=DI;G.mode='play';G.demo=true;G.camF=.2;
   const c=C[id],era=ERA[c.era],pool=POOL[c.pool]||[];
-  const er=c.era,last=er>=4||id==='monteverdi2',from=id==='monteverdi2'?C.monteverdi.n:er>0?ERA[er-1].n+' 시대 누구나':'';
   const i=DEXIDS.indexOf(id),pv=DEXIDS[(i+DEXIDS.length-1)%DEXIDS.length],nx=DEXIDS[(i+1)%DEXIDS.length];
   bgCur.bg=hex(era.bg);bgCur.ln=hex(era.ln);
   show(`<style>#modal.dexd{align-items:flex-end;padding:0;background:linear-gradient(to bottom,transparent 0,transparent 36%,#0d0a09f2 58%);pointer-events:none}#modal.dexd .panel{pointer-events:auto;max-height:66%;overflow:auto;max-width:680px}</style>
@@ -5608,7 +5607,6 @@ function startDemo(id){
     <p class="dl"><span>시대 특징</span> ${c.tr}</p>
     <p class="dl"><span>대표곡</span> ${pool.map(x=>sNm(x[0])).join(' · ')}</p>
     <p class="dl"><span>공격</span> ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>
-    <p class="dl"><span>진화</span> ${from?from+' → ':''}<b>${c.n}</b>${last?' (최종 단계)':' → '+ERA[er+1].n+' 시대 음악가 중 무작위 2명에서 선택'}</p>
     <div class="row dxn">
       <button class="btn ghost" style="margin:0" data-a="dex:${pv}">◀ ${C[pv].n}</button>
       <button class="btn ghost" style="margin:0" data-a="dexl">목록</button>
