@@ -1325,6 +1325,18 @@ function dmgNum(e,d){
   const big=d>=40;if(G.dns.length>=(big?60:FXO.low?14:36)||!onScr(e.x,e.y,0))return;
   G.dns.push(e.dn={x:e.x+rnd(-7,7),y:e.y-Math.min(46,e.r+16),v:d,t:G.t});
 }
+/* 〈자장가〉에 잠든 적: 머리 위로 Z 세 개가 커지며 차례로 떠오른다 */
+const ZBIT=(()=>{const c=document.createElement('canvas');c.width=9;c.height=9;const g=c.getContext('2d'),P=['1111111','1111111','0000110','0001100','0011000','1111111','1111111'];
+  for(const [col,pad] of [['#2a1a4a',1],['#e6d8ff',0]]){g.fillStyle=col;P.forEach((L,y)=>[...L].forEach((b,x)=>{if(b==='1')g.fillRect(x+1-pad,y+1-pad,1+2*pad,1+2*pad);}));}return c;})();
+function drawSleep(camX,camY){
+  if(!(G.slp>G.t))return;const end=Math.min(1,(G.slp-G.t)/.3);
+  ctx.save();ctx.imageSmoothingEnabled=false;
+  for(const e of G.enemies){if(e.boss!=null||e.dead)continue;const x=e.x-camX,y=e.y-camY;if(x<-30||y<-30||x>W+30||y>H+60)continue;
+    const top=y-[26,26,46,62,86][e.type]*.9,sz=e.type>=3?1.5:e.type===2?1.25:1,n=FXO.low?1:3;
+    for(let i=0;i<n;i++){const q=(G.t*.62+(e.ph||0)*.16+i/n)%1,z=(.75+1.25*q)*sz,w=9*z;ctx.globalAlpha=end*Math.min(1,q*6,(1-q)*3);
+      ctx.drawImage(ZBIT,x+6*sz+(q*30+Math.sin(G.t*2)*1.5)*sz-w/2,top+3-q*48*sz-w/2,w,w);}}
+  ctx.restore();
+}
 function drawNums(camX,camY){
   if(!G.dns.length)return;
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle='#1b1018';
@@ -1775,7 +1787,7 @@ const ULT={
  liszt:{n:'피아노 연습곡 〈라 캄파넬라〉',d:'하늘에서 거대한 두 손이 내려와 피아노를 치듯 쿵쾅거린다. 촉수 같은 손가락이 여든 번 넘게 여기저기를 빠르게 두드리고, 마지막에는 열 손가락으로 한꺼번에 내리찍는다',f:id=>lisztHands(id)},
  mahler:{n:'교향곡 1번 〈거인〉 4악장',d:'거대한 충격파와 함께 큰 악기 열 대를 한꺼번에 불러낸다',f:id=>{uNova(400,ud()*1.8);for(let i=0;i<10;i++)uAt(id,.1+i*.05,()=>spawnAlly(2));}},
  wagner:{n:'악극 〈발퀴레〉',d:'날개 달린 말을 탄 발퀴레 아홉이 사방에서 날아들어, 엇갈려 휘저으며 적을 짓밟는다',f:id=>valkRide(id)},
- brahms:{n:'가곡 〈자장가〉 (Op.49-4)',d:'모든 적이 3초 동안 잠들고, 묵직한 화음이 두 번 울려 퍼진다',f:id=>{G.frz=G.t+3;for(let k=0;k<2;k++)uAt(id,.3+k*1.4,()=>uNova(420,ud()*1.1));}}
+ brahms:{n:'가곡 〈자장가〉 (Op.49-4)',d:'모든 적이 3초 동안 쿨쿨 잠들고, 묵직한 화음이 두 번 울려 퍼진다',f:id=>{G.frz=G.slp=G.t+3;for(let k=0;k<2;k++)uAt(id,.3+k*1.4,()=>uNova(420,ud()*1.1));}}
 };
 const DEXMEL=['beethoven','brahms','schubert','liszt'];
 function ultStart(){
@@ -2313,7 +2325,7 @@ function draw(){
       if(Math.abs(ddx)>6)e.face=ddx<0;
       ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(x,y+h*.47,w*.34,h*.1,0,0,6.283);ctx.fill();
       const wind=e.mid!=null&&e.bt>1.2&&e.bc>0&&e.bc<.35?1-e.bc/.35:0;/* 중간보스: 쏘기 직전에 몸을 움츠린다 */
-      drawChar(o.im,x+(hp?hp.dx:0),y+(hp?hp.dy:0),{ft:o.ft,ph:G.frz>G.t?null:ph,sc:o.sc,flip:e.face,rot:G.frz>G.t?0:Math.sin(ph)*(e.type>=3?.04:.08),sx:(hp?hp.sx:1)*(1+.14*wind),sy:(hp?hp.sy:1)*(1-.16*wind),
+      drawChar(o.im,x+(hp?hp.dx:0),y+(hp?hp.dy:0),{ft:o.ft,ph:G.frz>G.t?null:ph,sc:o.sc,flip:e.face,rot:G.slp>G.t?.17+.05*Math.sin(G.t*2.4+e.ph):G.frz>G.t?0:Math.sin(ph)*(e.type>=3?.04:.08),sx:(hp?hp.sx:1)*(1+.14*wind),sy:(hp?hp.sy:1)*(1-.16*wind),
         wh:hp?hp.wh:0,gl:e.type>=3?.65+.2*Math.sin(G.t*4+e.ph):0,sway:e.type>=2?3:2});
     }
     else spiky(x,y,e,e.flash>0?'#fff':ETYPE[e.type].col);
@@ -2444,7 +2456,7 @@ function draw(){
     }
     ctx.globalAlpha=1;drawBall(camX,camY,true);
   }
-  drawHits(camX,camY);drawNums(camX,camY);
+  drawSleep(camX,camY);drawHits(camX,camY);drawNums(camX,camY);
   /* 조이스틱 */
   if(joy.on){
     const ox=joy.ox-cv.getBoundingClientRect().left,oy=joy.oy-cv.getBoundingClientRect().top;
