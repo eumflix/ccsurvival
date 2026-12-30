@@ -202,6 +202,14 @@ h2{font-size:22px}
 #modal{word-break:keep-all;overflow-wrap:break-word}/* 낱말(어절) 가운데에서 줄이 바뀌지 않게 */
 @media (max-width:370px){.gft{padding:9px 10px;gap:7px}.gft b{white-space:normal}.gft i{padding:7px 7px;font-size:13px}}
 #he{white-space:nowrap;display:inline-block}#hn{word-break:keep-all}
+/* 대문 단추: 그림이 들어간 단추 */
+.hti button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;padding:11px 2px 9px;border-radius:6px;box-shadow:inset 0 0 0 1px #0006,0 3px 0 #0d0807;transition:transform .12s}.hic{display:block;height:40px;image-rendering:pixelated;filter:drop-shadow(0 2px 0 #0007);transition:transform .15s}
+.hti .rk{background:#43331a;border-color:#c79a3c}.hti .dx{background:#452420;border-color:#b9675a}.hti .hp{background:#22362f;border-color:#6d9c86}.hti .tu{background:#43233a;border-color:#c86f9f}
+.hti button:hover .hic,.hti button:focus-visible .hic{transform:translateY(-3px) scale(1.06)}.hti button:active{transform:translateY(3px);box-shadow:inset 0 0 0 1px #0006}
+.hgo{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;border-radius:6px;box-shadow:inset 0 0 0 2px #fff3c455,0 3px 0 #6d4f18;transition:transform .12s}.hgo img{height:40px;width:52px;object-fit:contain;filter:drop-shadow(0 2px 1px #0006)}.hgo:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #fff3c455}
+@media (max-height:690px){.hic{height:30px}.hti button{padding:7px 2px 6px;gap:4px}.hgo{padding:6px}.hgo img{height:32px}}
+@media (max-height:520px) and (min-width:560px){.hic{height:22px}.hti button{padding:5px 1px 4px;gap:3px}.hgo{padding:4px}.hgo img{height:26px}}
+@media (prefers-reduced-motion:reduce){.hic,.hti button,.hgo{transition:none}}
 </style>
 
 <div id="app">
@@ -3068,6 +3076,12 @@ function saveBest(won){
 
 /* --- 처음 화면: 중세부터 낭만까지 음악가들이 시대 순서대로 한 줄로 천천히 걸어간다 --- */
 const HM={t:0,W:0,H:0};
+/* 대문 단추 그림: 글자 하나가 점 하나인 도트 그림(트로피·악보책·두루마리·학사모). 캐릭터와 같은 도트 느낌을 낸다 */
+const HIC={'rank': ['...kkkkkkkkkk...', '...kwyyyyyygk...', '.kkkwyyyyyygkkk.', 'kgkkwyyyyyygkkgk', 'kgk.kyyyyygk.kgk', 'kgkkkyyyyygkkkgk', '.kggkkyyyygkggk.', '..kkk.kyygk.kkk.', '.......kgk......', '.......kgk......', '......kyygk.....', '.....kkkkkkk....', '....kbbbbbbbk...', '....kbbbbbbbk...', '....kkkkkkkkk...'], 'dex': ['.kkkkkkk..kkkkkkk.', 'kpppppppkkpppppppk', 'kpllllppkkppnnnnpk', 'kpppppppkkppnppnpk', 'kplllllpkkppnppnpk', 'kpppppppkkpnnpnnpk', 'kpllllppkkpnnpnnpk', 'kpppppppkkpppppppk', 'kttttttpkkpttttttk', 'krrrrrrrttrrrrrrrk', '.kkkkkkkrrkkkkkkk.', '........kk........'], 'help': ['.kkkkkkkkkkkk.', 'kttttttttttttk', '.kkppppppppkk.', '..kpprrrrppk..', '..kprrpprrpk..', '..kppppprrpk..', '..kppprrrppk..', '..kppprrpppk..', '..kppppppppk..', '..kppprrpppk..', '.kkppppppppkk.', 'kttttttttttttk', '.kkkkkkkkkkkk.'], 'tut': ['........kk........', '......kkmmkk......', '....kkmmmmmmkk....', '..kkmmmmmmmmmmkk..', 'kkmmmmmmmmmmmmmmkk', '..kkmmmmmmmmmmkky.', '....kkmmmmmmkk..y.', '....kvkkmmkkvk..y.', '....kvvvkkvvvk..y.', '....kvvvvvvvvk.yyy', '.....kkvvvvkk..yyy', '.......kkkk....y.y']},HICC={k:'#170e0a',w:'#fff6cf',y:'#f4c64e',g:'#b9801f',b:'#7a4a26',p:'#f7ecd0',l:'#b9a67f',n:'#2c4f86',t:'#d3b076',r:'#b5342f',m:'#ff8fc4',v:'#c4558e'},hicU={};
+function hic(k){/* 도트 그림을 한 번만 만들어 둔다 */
+  if(!hicU[k]){const a=HIC[k],c=document.createElement('canvas');c.width=a[0].length;c.height=a.length;const g=c.getContext('2d');a.forEach((w,y)=>[...w].forEach((q,x)=>{if(q!=='.'){g.fillStyle=HICC[q];g.fillRect(x,y,1,1);}}));hicU[k]=c.toDataURL();}
+  return `<img class="hic" alt="" src="${hicU[k]}">`;
+}
 function titleScreen(){
   G=mk('guido');setEvo(false);
   const b=loadBest(DI);
@@ -3078,8 +3092,8 @@ function titleScreen(){
     <div class="hbot" id="hbot">
       <div class="hdf" role="group" aria-label="난이도">${DIFFS.map((d,i)=>`<button class="dif${i===3?' imp':''}${i===DI?' on':''}" aria-pressed="${i===DI}" data-a="diff:${i}">${d.n}</button>`).join('')}</div>
       <p class="hds">${DIFFS[DI].d}${b?`<br><b>최고 기록</b> ${b.won?'클리어 · ':''}${b.era} 시대 ${b.n} · ${fmt(b.t)}`:''}</p>
-      <button class="hgo" data-a="begin">시작하기</button>
-      <div class="hti"><button data-a="rank:${DI}">랭킹</button><button data-a="dex">도감</button><button data-a="help">게임 방법</button><button class="tu" data-a="tut">튜토리얼</button></div>
+      <button class="hgo" data-a="begin"><img alt="" src="${IMG.e[0][0]}"><span>시작하기</span><img alt="" src="${IMG.e[1][4]}"></button>
+      <div class="hti"><button class="rk" data-a="rank:${DI}">${hic("rank")}랭킹</button><button class="dx" data-a="dex">${hic("dex")}도감</button><button class="hp" data-a="help">${hic("help")}게임 방법</button><button class="tu" data-a="tut">${hic("tut")}튜토리얼</button></div>
       <div class="hli"><button data-a="opt">화면 설정</button><button data-a="qr">QR 코드</button><button data-a="fb">개발자에게 보내기</button></div>
     </div></div>`);
   homeSize();homeDraw(0);
