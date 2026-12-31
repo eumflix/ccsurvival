@@ -3717,7 +3717,7 @@ function openQuiz(){
   warmSong(pool[ci][0]);
   if(ls){/* 보기는 모두 같은 음악가의 곡이라 들어야만 고를 수 있다 */
     const no=shuffle(pool.map((_,i)=>i).filter(i=>i!==ci)).slice(0,2);
-    Object.assign(G.q,{ls,t:20,mx:20,opts:shuffle([ci,...no].map(i=>({o:c.pool,i,ok:i===ci})))});
+    Object.assign(G.q,{ls,t:25,mx:25,opts:shuffle([ci,...no].map(i=>({o:c.pool,i,ok:i===ci})))});
   }
   quizPanel();if(ls)lsPlay();
 }
