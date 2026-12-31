@@ -424,7 +424,7 @@ const C={
   w:{t:'wave',cd:1.3,dmg:12}},
  palestrina:{n:'팔레스트리나',era:1,yr:'약 1525~1594',em:'팔',col:'#a9c7ff',pool:'palestrina',
   tr:'4성부가 균형 있게 어우러지는 순수한 다성음악(폴리포니).',
-  ab:'몸을 중심으로 구불구불한 날개 네 개가 바깥으로 뻗어 물결치듯 돌며, 닿는 적마다 피해를 준다.',
+  ab:'몸을 중심으로 깃털 날개 네 장이 바깥으로 뻗어 퍼덕이며 돌고, 닿는 적마다 피해를 준다.',
   w:{t:'fan',cd:99,dmg:14.4}},
  monteverdi:{n:'몬테베르디',era:1,yr:'1567~1643',em:'몬',col:'#7fd0c0',pool:'monteverdi',
   tr:'가사의 감정을 따라가는 선율. 오페라가 태어나던 시기의 인물이다.',
@@ -522,7 +522,7 @@ const TXT={
  josquin:{an:'모방 대위법',ad:'앞으로 넓은 파도를 쏘고, 0.4초 뒤 똑같은 파도가 뒤따라간다. 앞 성부를 따라 부르는 모방 기법이다.',
   tr:'음악이 복잡해지기 시작하며, 돌림노래처럼 서로 따라 부르는 방식이 널리 쓰였다.',
   bio:'15~16세기 프랑스·벨기에 지역 출신 작곡가. 이탈리아와 프랑스의 궁정과 성당에서 활동하며 그 시대 최고의 작곡가로 손꼽혔다. 미사곡과 모테트, 샹송을 두루 남겼다.'},
- palestrina:{an:'4성부 폴리포니',ad:'구불구불한 날개 네 개가 몸 주위를 돌며 닿는 적을 벤다. 네 날개는 균형을 이루는 네 성부다.',
+ palestrina:{an:'4성부 폴리포니',ad:'깃털 날개 네 장이 몸 주위를 돌며 닿는 적을 벤다. 네 날개는 균형을 이루는 네 성부다.',
   tr:'서로 다른 선율 여러 개가 동시에 어우러지는 ‘다성음악’이 가장 크게 발전했다.',
   bio:'16세기 이탈리아의 교회 음악가. 로마의 성당에서 성가대를 이끌며 100곡이 넘는 미사곡을 썼다. 여러 목소리가 맑게 어우러지는 그의 음악은 훗날 교회 음악의 모범이 되었다.'},
  monteverdi:{an:'감정의 선율',ad:'적을 끝까지 쫓아가는 유도탄 세 발을 쏜다. 가사의 감정을 따라가는 선율을 닮았다.',
@@ -678,7 +678,7 @@ function boomAt(x,y,R,d){
   G.fxs.push({k:'boom',x,y,R,t:0,d:.42,col});shards(x,y,10,col,R*2.6,null,0,4.5,.5);
   for(const e of G.enemies){const dx=e.x-x,dy=e.y-y,rr=R+e.r;if(dx*dx+dy*dy<rr*rr)hurtBy(e,d,col,'b');}
 }
-/* 팔레스트리나: 주위를 도는 4개의 물결 날 */
+/* 팔레스트리나: 주위를 도는 깃털 날개 4장 */
 function fanArcs(){
   const out=[];
   for(const wp of G.weapons){
@@ -688,9 +688,22 @@ function fanArcs(){
   }
   return out;
 }
-/* 날개 위 한 점(t=0 안쪽 끝, 1 바깥쪽 끝). 물결치며 꿈틀거리는 곡선이고, 이웃한 날개는 물결 방향이 반대다.
-   네 날개를 같은 쪽으로 꺾으면 卍 모양으로 보이니 꺾지 않는다 */
-function fanPt(f,t){const r=f.r0+f.len*t,v=Math.sin(t*8.2-G.t*7)*f.m*f.am*Math.min(1,.25+t*1.6),c=Math.cos(f.b),n=Math.sin(f.b);return [G.x+c*r-n*v,G.y+n*r+c*v];}
+/* 날개 한가운데를 지나는 점(t=0 안쪽 끝, 1 바깥쪽 끝). 이웃한 날개는 서로 마주 본다(m).
+   네 날개를 모두 같은 쪽으로 꺾으면 卍 모양으로 보이니 그러지 않는다 */
+function fanPt(f,t){const r=f.r0+f.len*t,v=f.m*f.am*Math.sin(.5+t*2.2)*fanFlap(f),c=Math.cos(f.b),n=Math.sin(f.b);return [G.x+c*r-n*v,G.y+n*r+c*v];}
+const fanFlap=f=>1+.16*Math.sin(G.t*9+(f.m>0?0:.5));/* 퍼덕임 */
+/* 깃털 날개 그림. 한 번만 그려 두고 돌려 쓴다. x: 0~100 몸에서 끝까지, y: 깃털이 뻗는 쪽 */
+let WGI=null;
+function wingImg(){
+  if(WGI)return WGI;const c=WGI=document.createElement('canvas');c.width=348;c.height=210;const g=c.getContext('2d');g.scale(3,3);g.translate(6,20);g.lineJoin=g.lineCap='round';
+  const f=(x,y,a,l,w,c0,c1)=>{g.save();g.translate(x,y);g.rotate(a);const q=g.createLinearGradient(0,0,l,0);q.addColorStop(0,c0);q.addColorStop(1,c1);g.beginPath();g.moveTo(0,-w*.4);g.quadraticCurveTo(l*.6,-w*.75,l,0);g.quadraticCurveTo(l*.7,w*.8,0,w*.45);g.closePath();g.fillStyle=q;g.fill();g.strokeStyle='#3d1602';g.lineWidth=1.7;g.stroke();g.restore();};
+  for(let k=0;k<5;k++)f(6+k*8.5,-3-k*1.6,1.62-k*.1,23+k*2.6,10,'#ff7f11','#ffb257');/* 안쪽 깃 */
+  for(let k=6;k>=0;k--)f(62-k*2.6,-10+k*.5,.12+k*.19,38-k*1.3,9.5,'#ff7f11','#ffc070');/* 끝쪽 긴 깃 */
+  for(let k=0;k<7;k++)f(6+k*8.4,-4-k*.9,1.45-k*.13,13+k*.5,8,'#ffc36b','#ffe3ae');/* 위에 덮인 짧은 깃 */
+  const bone=()=>{g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(30,-15,58,-11);g.quadraticCurveTo(68,-9,74,-6);};
+  bone();g.strokeStyle='#3d1602';g.lineWidth=9;g.stroke();bone();g.strokeStyle='#ff8f24';g.lineWidth=5.6;g.stroke();bone();g.strokeStyle='#fff0cc';g.lineWidth=1.8;g.stroke();
+  return c;
+}
 /* 하이든: 평소엔 몸을 중심으로 +자·x자로 교차하며 왕복하고, 범위 안에 적이 있으면 유도되어 날아가 친다 */
 const HCOL=['#ff4545','#ffd23f','#5be36b','#4da6ff'];
 const HW=[4.2,3.0,2.2,1.6],HFLY=[560,470,400,340],HAX=[Math.PI/4,0,3*Math.PI/4,Math.PI/2],HA=118,HRANGE=190,HLEASH=270;
@@ -1132,12 +1145,12 @@ function weaponStep(dt){
   G.fanA=(G.fanA||0)+dt*1.716;
   for(const f of fanArcs()){
     const fp=[];for(let k=0;k<=8;k++)fp.push(fanPt(f,k/8));/* 날개 위 9점은 프레임당 한 번만 계산 */
-    const reach=f.r0+f.len+11;
+    const reach=f.r0+f.len+15;
     for(const e of G.enemies){
       if(e.dead||e.fn>0)continue;
       const ex=e.x-G.x,ey=e.y-G.y,rm=reach+e.r;if(ex*ex+ey*ey>rm*rm)continue;/* 날개가 닿을 수 없는 먼 적은 건너뜀 */
       let hit=false;
-      for(let k=0;k<=8&&!hit;k++){const q=fp[k],dx=e.x-q[0],dy=e.y-q[1],rr=e.r+9;if(dx*dx+dy*dy<rr*rr)hit=true;}
+      for(let k=0;k<=8&&!hit;k++){const q=fp[k],dx=e.x-q[0],dy=e.y-q[1],rr=e.r+14;/* 깃털 폭의 절반 */if(dx*dx+dy*dy<rr*rr)hit=true;}
       if(hit){hurtBy(e,f.dmg,f.col,'s',Math.atan2(e.y-G.y,e.x-G.x)+Math.PI/2);e.fn=.385;/* 도는 속도에 맞춘 간격. 더 길면 두 번째로 때리기 전에 날개가 지나가 버린다 */}
     }
   }
@@ -2606,12 +2619,10 @@ function drawFx(camX,camY){
   for(const p of orbs())bullet(p.x-camX,p.y-camY,p.sz||7,p.col);
   drawTent(camX,camY);
   for(const f of fanArcs()){
-    if(!FXO.low)for(let j=3;j>0;j--){const h=Object.assign({},f,{b:f.b-.1*j});ctx.globalAlpha=.24-.06*j;ctx.strokeStyle=f.col;ctx.lineWidth=12;ctx.lineCap='round';ctx.beginPath();for(let k=0;k<=16;k++){const q=fanPt(h,k/16);ctx.lineTo(q[0]-camX,q[1]-camY);}ctx.stroke();}
-    const pts=[];for(let k=0;k<=24;k++){const q=fanPt(f,k/24);pts.push([q[0]-camX,q[1]-camY]);}
-    ctx.lineCap='round';ctx.lineJoin='round';
-    for(const [al,lw,cl] of [[.75,14,'#3d1602'],[1,9,f.col]]){ctx.globalAlpha=al;ctx.strokeStyle=cl;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.stroke();}
-    ctx.strokeStyle='#fff';ctx.globalAlpha=.95;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(pts[1][0],pts[1][1]);for(let k=2;k<pts.length-1;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.stroke();
-    ctx.globalAlpha=1;ctx.lineCap='butt';
+    const im=wingImg(),z=f.len/100;
+    for(let j=FXO.low?0:2;j>=0;j--){/* j>0: 뒤에 남는 잔상 */
+      ctx.save();ctx.globalAlpha=j?.3-.1*j:1;ctx.translate(G.x-camX,G.y-camY);ctx.rotate(f.b-.13*j);ctx.translate(f.r0,0);ctx.scale(z,z*1.3*f.m*fanFlap(f));ctx.drawImage(im,-6,-20,116,70);ctx.restore();
+    }
   }
 }
 function drawTrail(camX,camY,cid){
