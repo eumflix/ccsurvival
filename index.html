@@ -251,6 +251,14 @@ h2{font-size:22px}
 #tcut.bye{opacity:0;transition:opacity .26s}#tcut.bye .tcp{transform:translateY(-60vh) rotate(5deg);transition:transform .28s cubic-bezier(.6,-.2,.9,.5)}#tcut.still .tcp{animation:none;transform:none;transition:none}
 #tut #tt{font-size:18px;font-weight:700}
 @keyframes tcf{from{opacity:0}}@keyframes tci{from{transform:scale(.3) rotate(9deg)}}@media (max-width:520px){#tut #tt{font-size:16.5px!important}}@media (max-height:480px){.tcp{width:min(100%,560px)}.tcp h2{font-size:25px;padding-top:7px}.tcp p{font-size:15.5px;padding-bottom:7px}.tcv{height:52vh}}@media (prefers-reduced-motion:reduce){.tcp{animation:none;transition:none!important}}
+/* 메뉴 화면 공통 틀 */
+.mn{--n:var(--f-body);position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;background:linear-gradient(#35261c,#261b14 45%,#1d1612);color:#fff;word-break:keep-all;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}body:has(.mn) #mu{visibility:hidden}#modal:has(.mn){padding:0}.mnb{flex:1;min-height:0;overflow:auto;display:flex;padding:14px 12px;touch-action:pan-y}.mnb>.panel{margin:auto;max-height:none;overflow:visible}
+.mnt{--n:var(--f-body);position:fixed;left:0;right:0;top:0;z-index:6;pointer-events:auto;padding-top:env(safe-area-inset-top,0);background:#2a1d15;color:#fff}.gst h2,#modal .gst h2{color:#fff}.gst .gsx,.gsl .gb,.dxn .gb{cursor:pointer;touch-action:manipulation}.gst .gsx{color:#fff8e8;font-weight:700}
+.gsl{justify-content:flex-start}.gsl .gb,.dxn .gb{font-size:18px}.gsl .bk+.gb,.gsl ul+.gb{margin-left:auto}.gb.bk{min-width:0;padding-left:14px;padding-right:16px}.gsl>*{flex:none}.gsl.gs6 ul{margin:0 auto}.gsl.gs6 ul+.gb{margin-left:0}.rbar [data-a=title]{margin-right:auto}.rbar .go{margin-left:auto}
+.dxn{position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;padding:9px 12px calc(12px + env(safe-area-inset-bottom,0px));border:0;background:#2a1d15;box-shadow:0 -3px 0 #130c08;align-items:center;flex-wrap:nowrap}#modal.dexd .panel{padding-bottom:14px}body:has(.mnt) #hud{visibility:hidden}.dxa{display:flex;gap:8px;margin-left:auto;min-width:0}.dxa .btn{margin:0;padding:5px 12px 7px;line-height:1.25;font-size:15px}.dxa small{display:block;font-size:12px;color:var(--gold)}
+.rpt>.gsx{position:absolute;left:12px;top:max(8px,env(safe-area-inset-top,0px));background:linear-gradient(#35604f,#28493c);box-shadow:inset 0 -4px 0 #163129,inset 0 0 0 2px #7fa596;color:#f3efe0;font-weight:700;cursor:pointer}
+@media (max-width:620px){.gsl.gs6{flex-wrap:wrap;gap:8px 0;justify-content:space-between}.gsl.gs6 ul{order:-1;width:100%;justify-content:center}.gsl.gs6 li{height:32px;width:40px}.gsl.gs6 .hic{max-height:26px}}
+@media (max-width:420px){.dxa{gap:5px}.dxa .btn{font-size:13px;padding:5px 7px 6px}}@media (max-height:480px){.gsl .gb{padding-top:6px;padding-bottom:10px}.mnb{padding:8px 12px}.dxn{padding:5px 12px 8px}#modal.dexd{padding-bottom:46px!important}.dxa .btn{padding:3px 12px 4px}}
 </style>
 
 <div id="app">
@@ -3211,6 +3219,9 @@ function mcTalk(){
   clearInterval(MCT);let n=0;
   MCT=setInterval(()=>{const e=$('modal').querySelector('[data-l]');if(!e){clearInterval(MCT);return;}const L=MCL[e.dataset.l];if(L.length<2)return;e.textContent=L[++n%L.length];if(!FXO.low){e.style.animation='none';void e.offsetWidth;e.style.animation='';}},2800);
 }
+/* 메뉴 화면 공통 틀: 뒤로가기가 위 막대 왼쪽(◀)과 아래 막대 왼쪽(◀ 처음으로)에 늘 같은 자리로 있다 */
+const bkTop=(t,back)=>`<div class="gst"><button class="gsx" data-a="${back}" aria-label="뒤로">◀</button><h2>${t}</h2></div>`,BKN={title:'처음으로',dexx:'처음으로',dexl:'도감으로',shop:'상점으로'},bkBtn=back=>`<button class="gb bl bk" data-a="${back}">◀ ${BKN[back]}</button>`;
+function mnPage(t,body,go){show(`<div class="mn">${bkTop(t,'title')}<div class="mnb">${body}</div><div class="gsl">${bkBtn('title')}${go||''}</div></div>`);}
 /* 모든 상점 화면의 틀: 위 막대(뒤로·제목) + 가운데(스크롤) + 아래 막대 */
 const spGr=x=>Math.min(3,x.e.length),spGn=['','희귀','영웅','전설'];
 function spPage(t,back,body,foot,c){show(`<div class="shp gs ${c||''}${FXO.low?' still':''}">${t?`<div class="gst"><button class="gsx" data-a="${back}" aria-label="뒤로">◀</button><h2>${t}</h2><span class="gsn">보유 <b>${Object.keys(SPB).length}</b>/${SHOP.length}</span></div>`:''}${body}${foot||''}</div>`);mcTalk();}
@@ -3218,7 +3229,7 @@ function openShop(){
   SPQ=null;spTick();const left=SHOP.filter(x=>!SPB[x.k]&&!SPX.includes(x.k)).length;
   spPage('상점','title',`<div class="gsb"><div class="gsp"><u></u><span class="mcs"><img alt="" src="${MCH[0]}"></span><div><h3 data-l="${left?'in':'none'}">${MCL[left?'in':'none'][0]}</h3><p>${left?'퀴즈로 받고 15분 안에 쓰세요. 틀리면 부서져요!':'15분이 지나거나 게임을 시작하면 새 물건이 들어와요.'}</p></div></div>
     <div class="gsg">${SHOP.map((x,i)=>{const o=SPB[x.k],b=SPX.includes(x.k),off=o||b,T=off?'div':'button';return `<${T} class="gc g${spGr(x)}${off?' off':''}${o?' own':b?' brk':''}" style="--i:${i}"${off?'':` data-a="spq:${x.k}"`}><span class="gcr">${spGn[spGr(x)]}</span>${off?'':'<span class="gcf">-100%</span>'}<span class="gci">${b?spHalf(x.k):hic(x.k)}</span><b>${spN(x)}</b><small>${spD(x)}</small>${o?`<span class="gcd">✔ 보유 중<i data-rt="${x.k}">${spLeft(x.k)}</i><small>뒤에 사라져요</small></span>`:b?`<span class="gcd">파손<i data-rt="${x.k}">${spLeft(x.k)}</i><small>뒤에 새로 들어와요</small></span>`:`<span class="gce">${spE(x)}${x.e[0]<0?'':'문제'}</span><span class="gcp"><s>99만원</s><strong>퀴즈 ${x.e.length}문제!!</strong></span>`}</${T}>`;}).join('')}</div></div>`,
-    `<div class="gsl"><ul aria-label="다음 게임에 쓸 물건">${SHOP.map(x=>`<li class="${SPB[x.k]?'on':''}">${SPB[x.k]?hic(x.k):'?'}</li>`).join('')}</ul><button class="gb" data-a="begin">게임 시작</button></div>`);
+    `<div class="gsl gs6">${bkBtn('title')}<ul aria-label="다음 게임에 쓸 물건">${SHOP.map(x=>`<li class="${SPB[x.k]?'on':''}">${SPB[x.k]?hic(x.k):'?'}</li>`).join('')}</ul><button class="gb" data-a="begin">게임 시작</button></div>`);
   spClock();
 }
 const spHalf=k=>`<span class="hlf">${hic(k)}${hic(k)}</span>`;
@@ -3250,14 +3261,14 @@ function spStart(k,era){
   if(SPS[k]){SPQ=SPS[k];if(SPQ.done&&SPQ.i<SPQ.Q.length-1)SPQ.i++;spShow();return;}
   if(k==='ally'&&era==null){
     spPage(x.n,'shop',`<div class="gsb"><div class="gsv">${mcSide('era')}${hic(k)}</div><h3 class="gsh">어느 시대에서 부를까요?</h3><p class="gsm">문제 3개를 모두 맞히면 그 시대 음악가 한 명이 무작위로 찾아와요.</p>
-      <div class="gqa">${ERA.map((e,i)=>`<button data-a="spe:${i}"><kbd>${i+1}</kbd><span>${e.n} 시대</span></button>`).join('')}</div></div>`);return;
+      <div class="gqa">${ERA.map((e,i)=>`<button data-a="spe:${i}"><kbd>${i+1}</kbd><span>${e.n} 시대</span></button>`).join('')}</div></div>`,`<div class="gsl">${bkBtn('shop')}</div>`);return;
   }
   SPQ=SPS[k]={x,i:0,era,Q:spMake(x.e.map(e=>e<0?era:e)),done:false};spShow();
 }
 function spShow(){
   const z=SPQ,q=z.Q[z.i];z.done=false;
   spPage(z.x.n,'shop',`<div class="gsb"><div class="gsv tilt">${mcSide('q')}${hic(z.x.k)}</div>${spDots(z,0)}<div class="gqc">${q.q}</div>
-    <div class="gqa">${q.o.map((o,i)=>`<button data-a="spa:${i}"><kbd>${i+1}</kbd><span>${o.t}</span></button>`).join('')}</div></div>`);
+    <div class="gqa">${q.o.map((o,i)=>`<button data-a="spa:${i}"><kbd>${i+1}</kbd><span>${o.t}</span></button>`).join('')}</div></div>`,`<div class="gsl">${bkBtn('shop')}</div>`);
 }
 function spAns(i){
   const z=SPQ;if(!z||z.done)return;const q=z.Q[z.i],k=z.x.k;if(!q.o[i])return;z.done=true;const ok=!!q.o[i].ok,left=z.Q.length-1-z.i,win=ok&&!left;
@@ -3276,8 +3287,7 @@ function spDone(z,q,ok,win,left){
     <div class="gsv${win?' big':''}">${mcSide(win?'win':ok?'ok':'bad')}${ok?hic(x.k):spHalf(x.k)}</div>${spDots(z,ok?1:0)}
     <h3 class="gsh${win?'':ok?' ok':' bad'}">${win?'획득!':ok?'정답!':'부서졌어요…'}</h3><p class="gsm">${win?`${x.n} · ${spD(x)}<br>15분 안에 게임을 시작하면 쓸 수 있어요.`:ok?`이제 ${left}문제만 더 맞히면 내 거!`:'15분 뒤나 다음 판에 새 물건이 들어와요.'}</p>
     ${who?`<div class="gsw"><img alt="" src="${IMG.p[who]}"><span><b>${C[who].n}</b><small>${C[who].ad}</small></span></div>`:''}
-    <div class="gqc${ok?'':' no'}"><span class="an">정답 ${q.s}</span><p>${q.ex}</p></div>
-    <div class="gbs">${win||!ok?`<button class="gb bl" data-a="shop">상점으로</button>${win?'<button class="gb" data-a="begin">게임 시작</button>':''}`:'<button class="gb" data-a="spn">다음 문제</button>'}</div></div>`);
+    <div class="gqc${ok?'':' no'}"><span class="an">정답 ${q.s}</span><p>${q.ex}</p></div></div>`,`<div class="gsl">${bkBtn('shop')}${win?'<button class="gb" data-a="begin">게임 시작</button>':ok?'<button class="gb" data-a="spn">다음 문제</button>':''}</div>`);
 }
 const pkOne=a=>a[Math.random()*a.length|0];
 function spNext(){const z=SPQ;if(!z||!z.done||z.i>=z.Q.length-1)return;z.i++;spShow();}
@@ -3292,7 +3302,7 @@ function spApply(){
   SPB=keep;SPX=[];SPS={};SPQ=null;SPT=keep.start?{start:SPT.start}:{};spSave();
   return !u.length?'':u.length<3?u.join(' · ')+' 사용!':`상점 물건 ${u.length}개 사용!`;
 }
-function helpScreen(){show(`<div class="panel"><p class="eyebrow">게임 방법</p><h2>대표곡을 맞혀 진화하라</h2>
+function helpScreen(){mnPage('게임 방법',`<div class="panel"><h2>대표곡을 맞혀 진화하라</h2>
     <p class="lead">클래식 음악의 발전을 막으려는 어둠의 음악단이 대가들을 암살하러 몰려와요. 단원들을 물리치며 음악사를 거슬러 오르내리는 서바이벌 게임이에요.</p>
     <ul class="rules">
       <li><b>이동</b> 휴대폰은 화면을 끌어서, 컴퓨터는 방향키나 WASD로 움직여요. 공격은 저절로 나가요.</li>
@@ -3303,8 +3313,8 @@ function helpScreen(){show(`<div class="panel"><p class="eyebrow">게임 방법<
       <li><b>상점</b> 처음 화면의 상점에서 퀴즈를 맞히면 다음 게임에서 쓸 물건을 얻어요. 틀리면 부서져요!</li>
       <li><b>클리어</b> 낭만 시대 음악가로 120초를 버티면 살아남게 돼요.<br>(바로크의 몬테베르디로는 180초를 버텨야 해요)</li>
     </ul>
-    <button class="btn" data-a="tut" style="margin:0 8px 0 0">🎓 튜토리얼 해 보기</button><button class="btn ghost" data-a="sto" style="margin:0 8px 0 0">이야기 보기</button><button class="btn ghost" data-a="title" style="margin-top:0">◀ 처음으로</button></div>`);}
-function optScreen(){show(`<div class="panel" style="text-align:center"><p class="eyebrow">화면 설정</p><h2>눈이 편한 대로 골라 보세요</h2><p class="lead">화면이 버벅거리면 ‘이펙트 줄이기’를 켜 보세요.</p>${fxoBtns()}<button class="btn ghost" data-a="title" style="margin-top:20px">◀ 처음으로</button></div>`);}
+    <button class="btn" data-a="tut" style="margin:0 8px 0 0">🎓 튜토리얼 해 보기</button><button class="btn ghost" data-a="sto" style="margin:0">이야기 보기</button></div>`);}
+function optScreen(){mnPage('화면 설정',`<div class="panel" style="text-align:center"><h2>눈이 편한 대로 골라 보세요</h2><p class="lead">화면이 버벅거리면 ‘이펙트 줄이기’를 켜 보세요.</p>${fxoBtns()}</div>`);}
 /* --- 이야기: 처음 시작할 때 만화 세 컷으로 보여 준다. 게임 방법에서 다시 볼 수 있다 --- */
 const STK='musician-survival-story',STO=[
   {n:'어느 날, 클래식 음악을 싫어하는 <b>어둠의 음악단</b>이 나타났어요.',b:'클래식 음악을<br>세상에서 없애 버리자!',c:'v'},
@@ -3427,8 +3437,7 @@ function homeDraw(dt){
 function impIntro(){
   auInit();G=mk('gregorio');G.diff=DI;G.mode='sel';G.selOpts=[];
   bgCur.bg=hex(ERA[0].bg);bgCur.ln=hex(ERA[0].ln);
-  show(`<div class="panel">
-    <p class="eyebrow">불가능 모드</p>
+  mnPage('불가능 모드',`<div class="panel">
     <h2>정말 불가능한 도전이에요</h2>
     <ul class="rules">
       <li><b>한 줄 진화</b> 중세부터 낭만까지 모든 작곡가를 거쳐요. 같은 시대 안의 순서는 판마다 무작위이고, 고를 수 없어요. 경험치가 차면 퀴즈 없이 바로 진화해요.</li>
@@ -3437,7 +3446,6 @@ function impIntro(){
     </ul>
     <p class="note" style="color:var(--gold);margin:8px 0 0">시작 전 시험: 바로크 이후 작곡가(르네상스 제외)의 대표곡 퀴즈 4개를 맞혀야 시작해요. 시작한 뒤에는 퀴즈 없이 바로 진화해요.</p>
     <button class="btn go" data-a="impq" style="margin-top:6px">도전하기</button>
-    <button class="btn ghost" data-a="title" style="margin-top:8px">◀ 처음으로</button>
   </div>`);
   lockPanel(4);
 }
@@ -3447,13 +3455,12 @@ function impQuiz(fb){
   const others=shuffle(Object.keys(POOL).filter(k=>k!==c.pool)).slice(0,2);
   const opts=shuffle([{o:c.pool,i:ci,ok:true},...others.map(k=>({o:k,i:Math.random()*POOL[k].length|0,ok:false}))]);
   G.q={opts,ci,id};
-  show(`<div class="panel">
-    <p class="eyebrow">불가능 모드 · 시작 시험 ${G.iqN}/4</p>
+  mnPage('불가능 모드',`<div class="panel">
+    <p class="eyebrow">시작 시험 ${G.iqN}/4</p>
     <h2>${c.n}의 대표곡은 무엇일까요?</h2>
     ${fb?`<p class="note" style="color:${fb.ok?'var(--gold)':'#ff8a8a'}">${fb.s}</p>`:''}
     <div class="cards">${opts.map((o,i)=>`<button class="card" data-q="${i}"><kbd>${i+1}</kbd><span class="t">${POOL[o.o][o.i][0]}</span></button>`).join('')}</div>
     <p class="small">4개를 맞히면 게임이 시작돼요. 틀리면 처음부터 다시 시작해요.</p>
-    <button class="btn ghost" data-a="title" style="margin-top:8px">◀ 처음으로</button>
   </div>`);
 }
 function impAnswer(i){
@@ -3462,11 +3469,10 @@ function impAnswer(i){
   if(ok){G.iqN++;if(G.iqN>=4){startGame('gregorio');if(!G.msg)G.msg={s:'시험 통과! 어둠의 음악단이 몰려와요',t:3};return;}}
   if(!ok){
     const had=G.iqN;G.iqN=0;
-    show(`<div class="panel" style="text-align:center"><p class="eyebrow">불가능 모드 · 시작 시험 ${had}/4 → 0/4</p>
+    mnPage('불가능 모드',`<div class="panel" style="text-align:center"><p class="eyebrow">시작 시험 ${had}/4 → 0/4</p>
       <h1 style="font-size:clamp(30px,8.5vw,46px);margin:14px 0 10px;color:#ff5a5a;text-shadow:0 0 22px #ff2b2b88;line-height:1.25;word-break:keep-all">넌 도전할 자격이 없다.</h1>
       <p class="lead">정답은 ${tq(song)}이었어요.<br>4문제를 처음부터 다시 맞혀야 해요.</p>
-      <button class="btn" data-a="impq">다시 도전</button>
-      <button class="btn ghost" data-a="title" style="margin-top:8px">◀ 처음으로</button></div>`);
+      <button class="btn" data-a="impq">다시 도전</button></div>`);
     return;
   }
   impQuiz({ok,s:'정답! '+tq(song)});
@@ -3477,13 +3483,12 @@ function pickStart(){
   auInit();G=mk('guido');G.diff=DI;G.mode='sel';
   bgCur.bg=hex(ERA[0].bg);bgCur.ln=hex(ERA[0].ln);
   G.selOpts=SPB.start?ERAIDS[1].slice():['guido','gregorio'];
-  show(`<div class="panel">
+  mnPage('음악가 고르기',`<div class="panel">
     <p class="eyebrow">${SPB.start?'타임머신 도착 · 르네상스':'중세'} 시대 · ${DIFFS[DI].n}</p>
     <h2>시작할 음악가를 고르세요</h2>${GFT?'<p class="hnl"><span>만점 보상</span>'+(gftRank(GFT)===3?'시작할 음악가를 고르면, 함께할 보조 작곡가도 고를 수 있어요.':GFN[gftRank(GFT)]+' 상태로 시작해요.')+'</p>':''}${Object.keys(SPB).length?`<p class="hnl"><span>상점 물건</span>${SHOP.filter(x=>SPB[x.k]).map(x=>x.n+(x.k==='ally'?`(${C[SPB.ally].n})`:'')).join(' · ')}</p>`:''}
     <div class="cards two">${G.selOpts.map((id,i)=>`<button class="card" data-a="start:${id}"><kbd>${i+1}</kbd><span class="era" style="color:${ERA[C[id].era].tx};padding-left:30px">${ERA[C[id].era].n}</span>
       <b style="padding-left:30px">${C[id].n}</b><small>${C[id].yr}</small>
       <p><span>공격</span> ${C[id].ad}${C[id].fx?` <i>(${C[id].fx})</i>`:''}</p><p><span>시대 특징</span> ${C[id].tr}</p></button>`).join('')}</div>
-    <button class="btn ghost" data-a="title" style="margin-top:12px">◀ 처음으로</button>
   </div>`);
 }
 function pauseGame(){
@@ -3512,7 +3517,7 @@ function giftSay(){
 }
 function openGift(id){
   G.mode='sel';G.selOpts=[];G.gst=id;
-  show(`<div class="panel"><p class="eyebrow">학습지 만점 보상</p><h2>함께할 보조 작곡가를 고르세요</h2><p class="lead">세 명 중 한 명이 처음부터 곁에서 함께 싸워요.</p>
+  mnPage('학습지 만점 보상',`<div class="panel"><h2>함께할 보조 작곡가를 고르세요</h2><p class="lead">세 명 중 한 명이 처음부터 곁에서 함께 싸워요.</p>
     <div class="cards">${GFT.map(k=>`<button class="card dxc" data-a="gift:${k}">${mug(k)}<span><i class="gfe" style="color:${ERA[C[k].era].tx}">${ERA[C[k].era].n}</i><b>${C[k].n}</b><small>${C[k].ad}</small></span></button>`).join('')}</div>
     <button class="btn ghost" data-a="gift:" style="margin-top:14px">이번에는 혼자 시작 (보상은 남겨 두기)</button>
   </div>`);
@@ -3564,10 +3569,8 @@ function tutStep(dt){
 }
 function tutFinish(){
   G.tut=null;G.mode='sel';G.selOpts=[];
-  show(`<div class="panel" style="text-align:center"><h2>준비 끝!</h2>
-    <p class="lead">떠 있는 <b>? 상자</b>를 열면 아이템이 나와요.</p>
-    <button class="btn go" data-a="begin">게임 시작</button>
-    <button class="btn ghost" data-a="title" style="margin-top:8px">◀ 처음으로</button></div>`);
+  mnPage('튜토리얼',`<div class="panel" style="text-align:center"><h2>준비 끝!</h2>
+    <p class="lead">떠 있는 <b>? 상자</b>를 열면 아이템이 나와요.</p></div>`,'<button class="gb" data-a="begin">게임 시작</button>');
 }
 function tutText(){
   const T=G.tut;if(!T||TC)return '';const m=G.mode;
@@ -4017,11 +4020,10 @@ async function rkSend(){
 function rankScreen(d){
   if(d!=null)RK.tab=d;G.mode='rank';
   const T=RK.tab;
-  show(`<div class="panel rkp"><p class="eyebrow">온라인 랭킹</p><h2>🏆 난이도별 상위 20명</h2>
+  mnPage('온라인 랭킹',`<div class="panel rkp"><h2>🏆 난이도별 상위 20명</h2>
     <div class="row rkt">${DORD.map(i=>[DIFFS[i],i]).map(([q,i])=>`<button class="btn ghost dif${i===3?' imp':''}${i===T?' on':''}" data-a="rank:${i}">${q.n}</button>`).join('')}</div>
     <div id="rkl">${rkList(T)}</div>
-    <p class="small">클리어한 사람이 먼저이고, 클리어끼리는 빠른 순이에요. 그다음은 더 높은 시대까지 간 순서예요.</p>
-    <button class="btn ghost" data-a="title" style="margin-top:12px">◀ 처음으로</button></div>`);
+    <p class="small">클리어한 사람이 먼저이고, 클리어끼리는 빠른 순이에요. 그다음은 더 높은 시대까지 간 순서예요.</p></div>`);
   if(!RK.top||Date.now()-RK.at>30000)rkLoad();
 }
 async function rkLoad(){const j=await rkCall();const l=$('rkl');if(!l)return;if(!j.ok&&!RK.top)l.innerHTML=`<p class="note rke">${RKE.net}</p><p style="text-align:center;margin:0"><button class="btn ghost" data-a="rkre">다시 불러오기</button></p>`;else l.innerHTML=rkList(RK.tab);}
@@ -4090,9 +4092,9 @@ function shPlay(b,pool,i){
   const d=playSong(POOL[pool][i][0]);b.textContent=d?'■ 멈춤':AU.mute?'소리가 꺼져 있어요':'소리가 없어요';b.classList.toggle('on',!!d);PLB={b,to:setTimeout(off,(d||1.6)*1000)};
 }
 function endScreen(won){
-  show(`<div class="rpt"><div class="rh">${won?`<p class="fin">Finale!</p><h2>✦ 축하합니다! ✦</h2><p>어둠의 음악단의 암살 시도에서 <b>${josa(C[G.cid].n,'이','가')}</b> 살아남았어요!</p>`:`<p class="lost">게임 종료</p><p>어둠의 음악단에 의해 <b>${josa(C[G.cid].n,'이','가')}</b> 사라졌어요.</p>`}</div>
+  show(`<div class="rpt"><button class="gsx" data-a="title" aria-label="처음으로">◀</button><div class="rh">${won?`<p class="fin">Finale!</p><h2>✦ 축하합니다! ✦</h2><p>어둠의 음악단의 암살 시도에서 <b>${josa(C[G.cid].n,'이','가')}</b> 살아남았어요!</p>`:`<p class="lost">게임 종료</p><p>어둠의 음악단에 의해 <b>${josa(C[G.cid].n,'이','가')}</b> 사라졌어요.</p>`}</div>
     ${sheet(won)}<div class="rk2">${rkForm(won)}</div></div>
-    <div class="rbar"><button data-a="gork">🏆 랭킹 올리기</button><button class="go" data-a="again">다시 하기</button><button data-a="title">처음으로</button></div>`);
+    <div class="rbar"><button data-a="title">◀ 처음으로</button><button data-a="gork">🏆 랭킹 올리기</button><button class="go" data-a="again">다시 하기</button></div>`);
   if(!$('rkf'))modal.querySelector('[data-a="gork"]').hidden=true;
 }
 function over(){modal.classList.remove('dead');sfx('over');G.mode='over';saveBest(false);endScreen(false);}
@@ -5709,14 +5711,13 @@ function openQR(){
   const n=qr.getModuleCount(),m=4;let d='';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))d+=`M${c+m},${r+m}h1v1h-1z`;
   const t=n+m*2;
-  show(`<div class="panel" style="text-align:center">
+  mnPage('QR 코드',`<div class="panel" style="text-align:center">
     <img alt="음플릭스" src="${$('lg').src}" style="display:block;margin:0 auto 4px;height:25px;width:auto;max-width:50%">
     <h2 style="margin:0 0 2px">클래식 작곡가 서바이벌</h2>
     <p class="lead" style="margin:0 0 4px">휴대폰 카메라로 비춰 보세요.</p>
     <svg viewBox="0 0 ${t} ${t}" shape-rendering="crispEdges" style="width:min(100%,360px);height:auto;background:#fff;display:block;margin:0 auto 6px;border:6px solid #fff"><path d="${d}" fill="#15110f"/></svg>
     <p class="small" style="word-break:break-all;margin:0 0 4px">${SHARE_URL}</p>
-    <p class="small" style="margin:0 0 8px">제작 : 대제중학교 이현도</p>
-    <button class="btn" data-a="dexx" style="margin:0">닫기</button>
+    <p class="small" style="margin:0">제작 : 대제중학교 이현도</p>
   </div>`);
 }
 /* --- 도감: 음악가를 고르면 위에서 탄환 발사 모습을 보여 주고 아래에 설명을 보여 준다 --- */
@@ -5724,13 +5725,10 @@ const DEXIDS=Object.keys(C);
 function openDex(){
   auInit();
   const groups=ERA.map((e,i)=>({e,i,ids:DEXIDS.filter(id=>C[id].era===i)})).filter(g=>g.ids.length);
-  show(`<div class="panel">
-    <p class="eyebrow">도감</p>
-    <h2>음악가 도감</h2>
+  mnPage('음악가 도감',`<div class="panel">
     <p class="lead">음악가를 누르면 공격 모습과 인물 소개를 볼 수 있어요.</p>
     ${groups.map(g=>`<p class="dxh" style="color:${g.e.tx}">${g.e.n}</p><div class="cards two">${g.ids.map(id=>`<button class="card dxc" data-a="dex:${id}">${mug(id)}<span><b>${C[id].n}</b><small>${C[id].yr}</small></span></button>`).join('')}</div>`).join('')}
     <p class="dxh">보조</p><div class="cards two"><button class="card dxc" data-a="dex:helper">${mug('vivaldi')}<span><b>보조 작곡가</b><small>상자에서 등장</small></span></button></div>
-    <button class="btn ghost" data-a="dexx" style="margin-top:16px">닫기</button>
   </div>`);
 }
 function leaveDemo(){G=mk('guido');modal.classList.remove('dexd');}
@@ -5741,8 +5739,8 @@ function startDemo(id){
   const c=C[id],era=ERA[c.era],pool=POOL[c.pool]||[];
   const i=DEXIDS.indexOf(id),pv=DEXIDS[(i+DEXIDS.length-1)%DEXIDS.length],nx=DEXIDS[(i+1)%DEXIDS.length];
   bgCur.bg=hex(era.bg);bgCur.ln=hex(era.ln);
-  show(`<style>#modal.dexd{align-items:flex-end;padding:0;background:linear-gradient(to bottom,transparent 0,transparent 36%,#0d0a09f2 58%);pointer-events:none}#modal.dexd .panel{pointer-events:auto;max-height:66%;overflow:auto;max-width:680px}</style>
-  <div class="panel">
+  show(`<style>#modal.dexd{align-items:flex-end;padding:0 0 64px;background:linear-gradient(to bottom,transparent 0,transparent 36%,#0d0a09f2 58%);pointer-events:none}#modal.dexd .panel{pointer-events:auto;max-height:66%;overflow:auto;max-width:680px}</style>
+  <div class="mnt">${bkTop('음악가 도감','dexl')}</div><div class="panel">
     <p class="eyebrow" style="color:${era.tx}">${era.n} 시대 · ${c.yr}</p>
     <h2>${c.n}</h2>
     <p class="bio">${c.bio}</p>
@@ -5750,10 +5748,8 @@ function startDemo(id){
     <p class="dl"><span>대표곡</span> ${pool.map(x=>sNm(x[0])).join(' · ')}</p>
     <p class="dl"><span>공격</span> ${c.ad}${c.fx?` <i>(${c.fx})</i>`:''}</p>
     <div class="row dxn">
-      <button class="btn ghost" style="margin:0" data-a="dex:${pv}">◀ ${C[pv].n}</button>
-      <button class="btn ghost" style="margin:0" data-a="dexl">목록</button>
-      <button class="btn ghost" style="margin:0" data-a="dex:${nx}">${C[nx].n} ▶</button>
-      <button class="btn" style="margin:0 0 0 auto" data-a="dexx">닫기</button>
+      ${bkBtn('dexl')}<span class="dxa"><button class="btn ghost" data-a="dex:${pv}"><small>이전</small>${C[pv].n}</button>
+      <button class="btn ghost" data-a="dex:${nx}"><small>다음</small>${C[nx].n}</button></span>
     </div>
   </div>`);
   modal.classList.add('dexd');
@@ -5765,8 +5761,8 @@ function startHelperDemo(){
   spawnHelper('vivaldi');G.allies[0].x=G.x+30;G.allies[0].y=G.y+20;
   const era=ERA[3];
   bgCur.bg=hex(era.bg);bgCur.ln=hex(era.ln);
-  show(`<style>#modal.dexd{align-items:flex-end;padding:0;background:linear-gradient(to bottom,transparent 0,transparent 36%,#0d0a09f2 58%);pointer-events:none}#modal.dexd .panel{pointer-events:auto;max-height:66%;overflow:auto;max-width:680px}</style>
-  <div class="panel">
+  show(`<style>#modal.dexd{align-items:flex-end;padding:0 0 64px;background:linear-gradient(to bottom,transparent 0,transparent 36%,#0d0a09f2 58%);pointer-events:none}#modal.dexd .panel{pointer-events:auto;max-height:66%;overflow:auto;max-width:680px}</style>
+  <div class="mnt">${bkTop('음악가 도감','dexl')}</div><div class="panel">
     <p class="eyebrow" style="color:var(--gold)">상자에서 등장</p>
     <h2>보조 작곡가</h2>
     <p class="bio">보물상자를 열면 5% 확률로 도와주러 오는 작곡가예요. 인원 제한 없이 함께 싸우고, 누가 나올지는 무작위예요.</p>
@@ -5774,8 +5770,7 @@ function startHelperDemo(){
     <p class="dl"><span>강함</span> 얻은 때나 그 작곡가의 시대와 상관없이, 플레이어가 도달한 시대에 따라 원래 공격력의 중세 20% · 르네상스 40% · 바로크 60% · 고전 80% · 낭만 100%로 강해져요.</p>
     <p class="dl"><span>움직임</span> 플레이어에게서 가까운 범위(노란 점선) 안에서는 제자리에서 싸워요. 그 선을 넘으면 플레이어 이동속도의 110%로 쭉 따라와서, 안쪽 범위(파란 선)까지 붙으면 멈춰요. (지금 데모: 비발디)</p>
     <div class="row dxn">
-      <button class="btn ghost" style="margin:0" data-a="dexl">목록</button>
-      <button class="btn" style="margin:0 0 0 auto" data-a="dexx">닫기</button>
+      ${bkBtn('dexl')}
     </div>
   </div>`);
   modal.classList.add('dexd');
