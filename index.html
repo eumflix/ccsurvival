@@ -684,7 +684,7 @@ function fanArcs(){
   for(const wp of G.weapons){
     const w=C[wp.id].w;if(w.t!=='fan')continue;
     const sc=1+.03*G.power;
-    for(let i=0;i<4;i++)out.push({b:G.fanA+i*Math.PI/2,r0:18*sc,len:75*sc,sw:.55,dmg:w.dmg*pm(),col:'#b44dff'});/* 파란 바닥과 구분되는 보라 */
+    for(let i=0;i<4;i++)out.push({b:G.fanA+i*Math.PI/2,r0:18*sc,len:75*sc,sw:.55,dmg:w.dmg*pm(),col:'#ff3d4a'});/* 파란 바닥과 구분되는 빨강 */
   }
   return out;
 }
@@ -2608,7 +2608,7 @@ function drawFx(camX,camY){
     if(!FXO.low)for(let j=3;j>0;j--){const h=Object.assign({},f,{b:f.b-.1*j});ctx.globalAlpha=.24-.06*j;ctx.strokeStyle=f.col;ctx.lineWidth=12;ctx.lineCap='round';ctx.beginPath();for(let k=0;k<=8;k++){const q=fanPt(h,k/8);ctx.lineTo(q[0]-camX,q[1]-camY);}ctx.stroke();}
     const pts=[];for(let k=0;k<=12;k++){const q=fanPt(f,k/12);pts.push([q[0]-camX,q[1]-camY]);}
     ctx.lineCap='round';ctx.lineJoin='round';
-    for(const [al,lw,cl] of [[.75,14,'#1f0638'],[1,9,f.col]]){ctx.globalAlpha=al;ctx.strokeStyle=cl;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.stroke();}
+    for(const [al,lw,cl] of [[.75,14,'#3a0410'],[1,9,f.col]]){ctx.globalAlpha=al;ctx.strokeStyle=cl;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.stroke();}
     ctx.strokeStyle='#fff';ctx.globalAlpha=.95;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(pts[1][0],pts[1][1]);for(let k=2;k<pts.length-1;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.stroke();
     ctx.globalAlpha=1;ctx.lineCap='butt';
   }
