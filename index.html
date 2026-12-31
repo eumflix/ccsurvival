@@ -260,6 +260,8 @@ h2{font-size:22px}
 @media (max-width:620px){.gsl.gs6{flex-wrap:wrap;gap:8px 0;justify-content:space-between}.gsl.gs6 ul{order:-1;width:100%;justify-content:center}.gsl.gs6 li{height:32px;width:40px}.gsl.gs6 .hic{max-height:26px}}
 @media (max-width:420px){.dxa{gap:5px}.dxa .btn{font-size:13px;padding:5px 7px 6px}}@media (max-height:480px){.gsl .gb{padding-top:6px;padding-bottom:10px}.mnb{padding:8px 12px}.dxn{padding:5px 12px 8px}#modal.dexd{padding-bottom:46px!important}.dxa .btn{padding:3px 12px 4px}}
 @media (max-height:480px){.mcb{max-width:134px}}
+.gsb>.dfq{margin-top:0}.gsb>.gsh,.gsb>.gsm{margin-left:auto;margin-right:auto}@media (max-height:480px) and (min-width:600px){.gsb>.dfq{grid-template-columns:1fr 1fr;gap:7px 10px}.dfq button{padding:5px 12px 9px}.dfq small{margin:0;font-size:13px}.dfq .imp{grid-column:1/-1}}
+.dfq small{display:block;margin-top:2px;font:500 14.5px/1.4 var(--f-body);color:#e8d9b8}.dfq .imp{box-shadow:inset 0 -5px 0 #3a0f12,inset 0 0 0 2px #d06a63,0 3px 0 #120b07;background:linear-gradient(#6b2b2b,#4a1b1f)}
 </style>
 
 <div id="app">
@@ -3223,6 +3225,8 @@ function mcTalk(){
 /* 메뉴 화면 공통 틀: 뒤로가기가 위 막대 왼쪽(◀)과 아래 막대 왼쪽(◀ 처음으로)에 늘 같은 자리로 있다 */
 const bkTop=(t,back)=>`<div class="gst"><button class="gsx" data-a="${back}" aria-label="뒤로">◀</button><h2>${t}</h2></div>`,BKN={title:'처음으로',dexx:'처음으로',dexl:'도감으로',shop:'상점으로'},bkBtn=back=>`<button class="gb bl bk" data-a="${back}">◀ ${BKN[back]}</button>`;
 function mnPage(t,body,go){show(`<div class="mn">${bkTop(t,'title')}<div class="mnb">${body}</div><div class="gsl">${bkBtn('title')}${go||''}</div></div>`);}
+/* 상점과 튜토리얼에서 게임을 시작할 때는 난이도를 먼저 고른다(대문에서는 이미 보이므로 묻지 않는다) */
+function diffPage(back){show(`<div class="mn gs">${bkTop('난이도 고르기',back)}<div class="gsb"><div class="gqa dfq">${DORD.map((i,n)=>`<button class="${i===3?'imp':''}" data-a="dfg:${i}"><kbd>${n+1}</kbd><span>${DIFFS[i].n}<small>${DIFFS[i].d}${i===3&&SPB.start?' 타임머신은 쓸 수 없어요.':''}</small></span></button>`).join('')}</div></div><div class="gsl">${bkBtn(back)}</div></div>`);}
 /* 모든 상점 화면의 틀: 위 막대(뒤로·제목) + 가운데(스크롤) + 아래 막대 */
 const spGr=x=>Math.min(3,x.e.length),spGn=['','희귀','영웅','전설'];
 function spPage(t,back,body,foot,c){show(`<div class="shp gs ${c||''}${FXO.low?' still':''}">${t?`<div class="gst"><button class="gsx" data-a="${back}" aria-label="뒤로">◀</button><h2>${t}</h2><span class="gsn">보유 <b>${Object.keys(SPB).length}</b>/${SHOP.length}</span></div>`:''}${body}${foot||''}</div>`);mcTalk();}
@@ -3230,7 +3234,7 @@ function openShop(){
   SPQ=null;spTick();const left=SHOP.filter(x=>!SPB[x.k]&&!SPX.includes(x.k)).length;
   spPage('상점','title',`<div class="gsb"><div class="gsp"><u></u><span class="mcs"><img alt="" src="${MCH[0]}"></span><div><h3 data-l="${left?'in':'none'}">${MCL[left?'in':'none'][0]}</h3><p>${left?'퀴즈로 받고 15분 안에 쓰세요. 틀리면 부서져요!':'15분이 지나거나 게임을 시작하면 새 물건이 들어와요.'}</p></div></div>
     <div class="gsg">${SHOP.map((x,i)=>{const o=SPB[x.k],b=SPX.includes(x.k),off=o||b,T=off?'div':'button';return `<${T} class="gc g${spGr(x)}${off?' off':''}${o?' own':b?' brk':''}" style="--i:${i}"${off?'':` data-a="spq:${x.k}"`}><span class="gcr">${spGn[spGr(x)]}</span>${off?'':'<span class="gcf">-100%</span>'}<span class="gci">${b?spHalf(x.k):hic(x.k)}</span><b>${spN(x)}</b><small>${spD(x)}</small>${o?`<span class="gcd">✔ 보유 중<i data-rt="${x.k}">${spLeft(x.k)}</i><small>뒤에 사라져요</small></span>`:b?`<span class="gcd">파손<i data-rt="${x.k}">${spLeft(x.k)}</i><small>뒤에 새로 들어와요</small></span>`:`<span class="gce">${spE(x)}${x.e[0]<0?'':'문제'}</span><span class="gcp"><s>99만원</s><strong>퀴즈 ${x.e.length}문제!!</strong></span>`}</${T}>`;}).join('')}</div></div>`,
-    `<div class="gsl gs6">${bkBtn('title')}<ul aria-label="다음 게임에 쓸 물건">${SHOP.map(x=>`<li class="${SPB[x.k]?'on':''}">${SPB[x.k]?hic(x.k):'?'}</li>`).join('')}</ul><button class="gb" data-a="begin">게임 시작</button></div>`);
+    `<div class="gsl gs6">${bkBtn('title')}<ul aria-label="다음 게임에 쓸 물건">${SHOP.map(x=>`<li class="${SPB[x.k]?'on':''}">${SPB[x.k]?hic(x.k):'?'}</li>`).join('')}</ul><button class="gb" data-a="dfs">게임 시작</button></div>`);
   spClock();
 }
 const spHalf=k=>`<span class="hlf">${hic(k)}${hic(k)}</span>`;
@@ -3288,7 +3292,7 @@ function spDone(z,q,ok,win,left){
     <div class="gsv${win?' big':''}">${mcSide(win?'win':ok?'ok':'bad')}${ok?hic(x.k):spHalf(x.k)}</div>${spDots(z,ok?1:0)}
     <h3 class="gsh${win?'':ok?' ok':' bad'}">${win?'획득!':ok?'정답!':'부서졌어요…'}</h3><p class="gsm">${win?`${x.n} · ${spD(x)}<br>15분 안에 게임을 시작하면 쓸 수 있어요.`:ok?`이제 ${left}문제만 더 맞히면 내 거!`:'15분 뒤나 다음 판에 새 물건이 들어와요.'}</p>
     ${who?`<div class="gsw"><img alt="" src="${IMG.p[who]}"><span><b>${C[who].n}</b><small>${C[who].ad}</small></span></div>`:''}
-    <div class="gqc${ok?'':' no'}"><span class="an">정답 ${q.s}</span><p>${q.ex}</p></div></div>`,`<div class="gsl">${bkBtn('shop')}${win?'<button class="gb" data-a="begin">게임 시작</button>':ok?'<button class="gb" data-a="spn">다음 문제</button>':''}</div>`);
+    <div class="gqc${ok?'':' no'}"><span class="an">정답 ${q.s}</span><p>${q.ex}</p></div></div>`,`<div class="gsl">${bkBtn('shop')}${win?'<button class="gb" data-a="dfs">게임 시작</button>':ok?'<button class="gb" data-a="spn">다음 문제</button>':''}</div>`);
 }
 const pkOne=a=>a[Math.random()*a.length|0];
 function spNext(){const z=SPQ;if(!z||!z.done||z.i>=z.Q.length-1)return;z.i++;spShow();}
@@ -3571,7 +3575,7 @@ function tutStep(dt){
 function tutFinish(){
   G.tut=null;G.mode='sel';G.selOpts=[];
   mnPage('튜토리얼',`<div class="panel" style="text-align:center"><h2>준비 끝!</h2>
-    <p class="lead">떠 있는 <b>? 상자</b>를 열면 아이템이 나와요.</p></div>`,'<button class="gb" data-a="begin">게임 시작</button>');
+    <p class="lead">떠 있는 <b>? 상자</b>를 열면 아이템이 나와요.</p></div>`,'<button class="gb" data-a="dfs">게임 시작</button>');
 }
 function tutText(){
   const T=G.tut;if(!T||TC)return '';const m=G.mode;
@@ -5828,6 +5832,7 @@ modal.addEventListener('click',ev=>{auInit();
     else if(a==='rkre'){$('rkl').innerHTML=rkList(RK.tab);rkLoad();}
     else if(a.startsWith('rank:'))rankScreen(+a.slice(5));
     else if(a==='cont')openCQ();
+    else if(a==='dfs')diffPage(modal.querySelector('.shp')?'shop':'title');else if(a.startsWith('dfg:')){DI=+a.slice(4);story(pickStart);}
     else if(a.startsWith('diff:')){DI=+a.slice(5);titleScreen();}
   }
 });
@@ -5843,6 +5848,7 @@ addEventListener('keydown',e=>{auInit();
   if(G.mode==='quiz'&&'123'.includes(k)&&k)answer(+k-1);
   if(G.mode==='iq'&&'123'.includes(k)&&k)answer(+k-1);
   else if(G.mode==='nq'&&'123'.includes(k)&&k)nukeAnswer(+k-1);
+  else if(modal.querySelector('.dfq')){const b=modal.querySelectorAll('.dfq button')[+k-1];if(b&&!e.repeat)b.click();}
   else if(SPQ&&!SPQ.done&&G.mode==='title'&&$('modal').querySelector('[data-a^="spa:"]'))spAns(+k-1);
   else if(G.mode==='sel'&&G.selOpts[+k-1])startGame(G.selOpts[+k-1]);
   else if(G.mode==='cele'&&(k==='enter'||k===' '))closeCele();
