@@ -133,6 +133,7 @@ h2{font-size:22px}
 .cm{margin:8px 0;padding:11px 12px;background:#fff;border:1px solid #d6cab0;border-radius:6px}.cm summary{display:flex;align-items:center;gap:11px;cursor:pointer;list-style:none}.cm summary::-webkit-details-marker{display:none}.cm img{flex:none;width:54px;height:62px;object-fit:cover;object-position:50% 20%;border:1px solid #a99c84;border-radius:3px}.cm summary b{display:block;font:700 18.5px/1.3 var(--f-display)}.cm summary small{color:#6d6252;font-size:13px}.ct{margin-top:8px!important;font-size:14.5px}
 .sg{margin-top:9px;padding:8px 10px;background:#eef4fc;border-left:4px solid #2c5aa0;border-radius:3px}.sg b{color:#1f447d}.sx{font-size:14.5px}.mo{margin-top:10px!important;font-size:13px;font-weight:700;color:#6d6252}.ms{margin:2px 0 0;padding:0;list-style:none;font-size:14.5px}.ms li{padding:2px 0}.nt{margin-top:8px!important;font-size:13px;line-height:1.55;color:#6d6252}
 .pp{margin-left:8px;padding:1px 10px;font-size:12.5px;line-height:22px;color:#1f447d;background:#fff;border:1px solid #2c5aa0;border-radius:13px;white-space:nowrap}.pp.on{color:#fff;background:#2c5aa0}
+.btn.lsb{display:block;width:100%;margin:10px 0 12px}
 .qr{display:table;margin-bottom:5px;padding:1px 9px;font-size:12.5px;line-height:21px;color:#b3261e;background:#fdeceb;border:1px solid #d22f2a;border-radius:12px}
 .sq .qs{display:block;font:700 18.5px/1.4 var(--f-display);color:#1f447d}.sq .qx{display:block;margin-top:5px;padding:8px 11px;border-left:4px solid #1f447d;font-size:14.5px;line-height:1.6;background:#e8edf3}.so{display:grid;gap:6px;margin-top:8px}.so button{padding:8px 10px;text-align:left;font-size:15px;line-height:1.4;color:#29241d;background:#fff;border:1px solid #a99c84;border-radius:5px}.so i{margin-right:8px;font-style:normal;color:#2c5aa0}.so button:disabled{opacity:1;cursor:default}.so .ok{border:2px solid #c4241f;font-weight:700;color:#c4241f}.so .no{color:#7b7060;text-decoration:line-through}.se{margin-top:8px!important;padding:7px 10px;background:#fff3b0;border-radius:3px;font-size:14.5px}.paper .sr{margin-top:12px;font:27px/1.3 'Nanum Pen Script',var(--f-display);color:#d22f2a}
 .rk2{max-width:720px;margin:14px auto 0}.rk2 .rkf{background:#14110fe8}
@@ -3312,7 +3313,7 @@ function helpScreen(){mnPage('게임 방법',`<div class="panel"><h2>대표곡�
     <p class="lead">클래식 음악의 발전을 막으려는 어둠의 음악단이 대가들을 암살하러 몰려와요. 단원들을 물리치며 음악사를 거슬러 오르내리는 서바이벌 게임이에요.</p>
     <ul class="rules">
       <li><b>이동</b> 휴대폰은 화면을 끌어서, 컴퓨터는 방향키나 WASD로 움직여요. 공격은 저절로 나가요.</li>
-      <li><b>레벨업</b> 카드 3장 중 음악가의 대표곡을 고르세요. 정답이면 강해져요. 처음 틀리면 힌트를 보고 한 번 더 고르고, 또 틀리면 강화 없이 경험치 절반이 음표로 흩어져요. 얼른 주우면 되찾아요. 1·2·3 키로도 고를 수 있어요.</li>
+      <li><b>레벨업</b> 카드 3장 중 음악가의 대표곡을 고르세요. 정답이면 강해져요. 처음 틀리면 힌트를 보고 한 번 더 고르고, 또 틀리면 강화 없이 경험치 절반이 음표로 흩어져요. 얼른 주우면 되찾아요. 1·2·3 키로도 고를 수 있어요. 낭만 시대에서 대표곡을 다 맞히면, 그다음부터는 곡을 듣고 제목을 맞혀요.</li>
       <li><b>진화</b> 대표곡을 다 모으면 다음 시대로 진화해요. 판마다 무작위로 나오는 음악가 둘 중 하나를 고르세요.</li>
       <li><b>공격 쌓기</b> 진화해도 이전 음악가의 공격은 그대로 남아, 새 공격이 더해져요.</li>
       <li><b>대표곡 연주</b> 곡 이름 단추가 금빛으로 차면 단추나 스페이스를 누르세요. 그 곡이 울려 퍼지며 강한 공격이 나가요.</li>
@@ -3707,19 +3708,26 @@ function pickSong(pool,un){
 function openQuiz(){
   const c=C[G.cid],pool=POOL[c.pool];
   let un=pool.map((_,i)=>i).filter(i=>!G.got.includes(i));
+  const ls=!un.length&&c.era===4&&!AU.mute;/* 낭만 음악가의 대표곡을 다 맞히면, 그 뒤로는 곡을 듣고 제목을 맞힌다. 소리를 꺼 두었으면 예전 문제를 낸다 */
   if(!un.length)un=pool.map((_,i)=>i);
   const ci=pickSong(pool,un);
   const others=shuffle(Object.keys(POOL).filter(k=>k!==c.pool)).slice(0,2);
   const opts=shuffle([{o:c.pool,i:ci,ok:true},...others.map(k=>({o:k,i:Math.random()*POOL[k].length|0,ok:false}))]);
   G.q={opts,t:12,mx:12,ci};G.mode='quiz';sfx('lvl');
   warmSong(pool[ci][0]);
-  quizPanel();
+  if(ls){/* 보기는 모두 같은 음악가의 곡이라 들어야만 고를 수 있다 */
+    const no=shuffle(pool.map((_,i)=>i).filter(i=>i!==ci)).slice(0,2);
+    Object.assign(G.q,{ls,t:20,mx:20,opts:shuffle([ci,...no].map(i=>({o:c.pool,i,ok:i===ci})))});
+  }
+  quizPanel();if(ls)lsPlay();
 }
+/* 듣기 문제의 곡을 처음부터 들려준다. 저절로 소리가 안 나는 휴대폰에서는 단추를 누르면 나온다 */
+function lsPlay(){const q=G.q;if(G.mode==='quiz'&&q&&q.ls)playSong(POOL[C[G.cid].pool][q.ci][0]);}
 function quizPanel(){
   const c=C[G.cid],need=needOf(G.cid),q=G.q;
   show(`<div class="panel">
     <p class="eyebrow">레벨 ${G.lvl} · ${ERA[c.era].n}${need?` · 대표곡 ${G.got.length}/${need}`:' · 최종 단계'}${q.re?' · 마지막 기회':''}</p>
-    <h2>${c.n}의 대표곡은 무엇일까요?</h2>${q.re?`<p class="hnl"><span>힌트</span>${HINT[c.pool][q.ci]}</p>`:''}
+    <h2>${q.ls?'이 곡의 제목은 무엇일까요?':c.n+'의 대표곡은 무엇일까요?'}</h2>${q.ls?'<button class="btn lsb" data-a="lsn">♪ 곡 듣기</button>':''}${q.re?`<p class="hnl"><span>힌트</span>${HINT[c.pool][q.ci]}</p>`:''}
     <div class="cards">${q.opts.map((o,i)=>`<button class="card${i===q.miss?' miss':''}" data-q="${i}"${i===q.miss?' disabled':''}><kbd>${i+1}</kbd><span class="t">${POOL[o.o][o.i][0]}</span></button>`).join('')}</div>
     <div class="timer"><i id="qbar"></i></div>
   </div>`);
@@ -3728,19 +3736,20 @@ function quizPanel(){
 const HINT_T=3;
 function openHint(i){
   const q=G.q,c=C[G.cid],o=i<0?null:q.opts[i],id=G.cid==='monteverdi2'?'monteverdi':G.cid;
+  if(q.ls)stopSong();
   q.re=true;q.miss=i;G.mode='hint';G.ht=HINT_T;sfx('tick');
   show(`<div class="panel hnp"><div class="hnf" style="--c:${c.col}"><img alt="" src="${PORTD[id]}"></div><div class="hnt"><p class="eyebrow">${c.n}의 힌트</p>
-    <p class="hnw">${o?tq(POOL[o.o][o.i][0])+'<br>이 곡은 '+owner(o.o)+'의 작품이에요.':'시간이 지났어요.'}</p><p class="hnh">${HINT[c.pool][q.ci]}</p></div>
+    <p class="hnw">${o?tq(POOL[o.o][o.i][0])+(q.ls?'<br>들려준 곡은 이 곡이 아니에요.':'<br>이 곡은 '+owner(o.o)+'의 작품이에요.'):'시간이 지났어요.'}</p><p class="hnh">${HINT[c.pool][q.ci]}</p></div>
     <div class="timer"><i id="hbar"></i></div><p class="note lkn">잠시 뒤 한 번 더 고를 수 있어요</p></div>`);
 }
-function reQuiz(){G.mode='quiz';G.q.t=G.q.mx;quizPanel();}
+function reQuiz(){G.mode='quiz';G.q.t=G.q.mx;quizPanel();lsPlay();}
 function answer(i){
   if(G.mode==='iq'){impAnswer(i);return;}
   if(G.mode!=='quiz')return;
   const q=G.q,c=C[G.cid],song=POOL[c.pool][q.ci],ok=i>=0&&q.opts[i].ok;
   if(q.re&&i>=0&&i===q.miss)return;
   if(!ok&&!q.re&&!G.tut){openHint(i);return;}
-  if(!G.tut)logQ(c.n+'의 대표곡은 무엇일까요?',i<0?null:POOL[q.opts[i].o][q.opts[i].i][0],song[0],ok,song[1],i<0||ok?'':owner(q.opts[i].o));
+  if(!G.tut)logQ(q.ls?'들려준 '+c.n+'의 곡은 무엇일까요?':c.n+'의 대표곡은 무엇일까요?',i<0?null:POOL[q.opts[i].o][q.opts[i].i][0],song[0],ok,song[1],i<0||ok?'':owner(q.opts[i].o));
   let evo=false;
   if(ok){
     G.power++;glowFx('lv',G.x,G.y,'#ffe27a');G.hp=Math.min(G.maxhp,G.hp+20);
@@ -3749,7 +3758,7 @@ function answer(i){
     const need=needOf(G.cid);if(need&&G.got.length>=need)evo=true;
   }
   G.spill=!ok&&!G.tut&&G.diff!==3?xpNeed(G.lvl-1)*.5:0;/* 이번 레벨업에 쓴 경험치의 절반: 창을 닫으면 음표로 흩어진다 */
-  G.pendEvo=evo;G.mode='result';G.rt=G.rtm=7.5;sfx(ok?'ok':'bad');
+  G.pendEvo=evo;G.mode='result';G.rt=G.rtm=7.5;if(q.ls&&!ok)stopSong();sfx(ok?'ok':'bad');
   let melDur=0;if(ok){melDur=playSong(song[0]);if(melDur>0)G.rt=G.rtm=Math.max(7.5,melDur+2);}
   if(G.diff===3)G.rt=G.rtm=4.2;
   if(G.tut){/* 짧은 결과 창: 틀려도 넘어간다 */
@@ -3760,7 +3769,7 @@ function answer(i){
   let wrong='';
   if(!ok){
     if(i<0)wrong=`<p class="other">시간이 지났어요.</p>`;
-    else{const o=q.opts[i];wrong=`<p class="other">고른 ${tq(POOL[o.o][o.i][0])}은(는) ${owner(o.o)}의 곡이에요.</p>`;}
+    else{const o=q.opts[i];wrong=`<p class="other">고른 ${tq(POOL[o.o][o.i][0])}은(는) ${q.ls?'들려준 곡이 아니에요':owner(o.o)+'의 곡이에요'}.</p>`;}
   }
   show(`<div class="panel">
     <p class="verdict sm ${ok?'ok':'bad'}">${ok?'정답!':'아쉬워요'}</p>
@@ -5803,6 +5812,7 @@ $('pz').addEventListener('click',()=>{auInit();pauseGame();});
 $('mu').textContent=AU.mute?'소리 끔':'소리 켬';
 modal.addEventListener('click',ev=>{auInit();
   const b=ev.target.closest('[data-q],[data-n],[data-e],[data-a],[data-r],[data-c]');if(!b)return;
+  if(b.dataset.a==='lsn'){lsPlay();return;}
   if(b.dataset.q!=null)answer(+b.dataset.q);
   else if(b.dataset.n!=null)nukeAnswer(+b.dataset.n);
   else if(b.dataset.c!=null)cqAnswer(+b.dataset.c);
