@@ -133,6 +133,7 @@ h2{font-size:22px}
 .cm{margin:8px 0;padding:11px 12px;background:#fff;border:1px solid #d6cab0;border-radius:6px}.cm summary{display:flex;align-items:center;gap:11px;cursor:pointer;list-style:none}.cm summary::-webkit-details-marker{display:none}.cm img{flex:none;width:54px;height:62px;object-fit:cover;object-position:50% 20%;border:1px solid #a99c84;border-radius:3px}.cm summary b{display:block;font:700 18.5px/1.3 var(--f-display)}.cm summary small{color:#6d6252;font-size:13px}.ct{margin-top:8px!important;font-size:14.5px}
 .sg{margin-top:9px;padding:8px 10px;background:#eef4fc;border-left:4px solid #2c5aa0;border-radius:3px}.sg b{color:#1f447d}.sx{font-size:14.5px}.mo{margin-top:10px!important;font-size:13px;font-weight:700;color:#6d6252}.ms{margin:2px 0 0;padding:0;list-style:none;font-size:14.5px}.ms li{padding:2px 0}.nt{margin-top:8px!important;font-size:13px;line-height:1.55;color:#6d6252}
 .pp{margin-left:8px;padding:1px 10px;font-size:12.5px;line-height:22px;color:#1f447d;background:#fff;border:1px solid #2c5aa0;border-radius:13px;white-space:nowrap}.pp.on{color:#fff;background:#2c5aa0}
+.qr{display:table;margin-bottom:5px;padding:1px 9px;font-size:12.5px;line-height:21px;color:#b3261e;background:#fdeceb;border:1px solid #d22f2a;border-radius:12px}
 .sq .qs{display:block;font:700 18.5px/1.4 var(--f-display);color:#1f447d}.sq .qx{display:block;margin-top:5px;padding:8px 11px;border-left:4px solid #1f447d;font-size:14.5px;line-height:1.6;background:#e8edf3}.so{display:grid;gap:6px;margin-top:8px}.so button{padding:8px 10px;text-align:left;font-size:15px;line-height:1.4;color:#29241d;background:#fff;border:1px solid #a99c84;border-radius:5px}.so i{margin-right:8px;font-style:normal;color:#2c5aa0}.so button:disabled{opacity:1;cursor:default}.so .ok{border:2px solid #c4241f;font-weight:700;color:#c4241f}.so .no{color:#7b7060;text-decoration:line-through}.se{margin-top:8px!important;padding:7px 10px;background:#fff3b0;border-radius:3px;font-size:14.5px}.paper .sr{margin-top:12px;font:27px/1.3 'Nanum Pen Script',var(--f-display);color:#d22f2a}
 .rk2{max-width:720px;margin:14px auto 0}.rk2 .rkf{background:#14110fe8}
 .rbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#0f211cf2;border-top:1px solid #ffffff2e}.rbar button{flex:1;max-width:230px;padding:10px 4px;font-weight:700;font-size:15px;white-space:nowrap;color:#f3efe0;background:#2b5145;border:1px solid #7fa596;border-radius:9px}.rbar .go{color:#2a1202;background:#ffd257;border-color:#fff0b4}.rbar [hidden]{display:none}
@@ -4043,35 +4044,38 @@ const shT=t=>/〈|시대$/.test(t)?nbT(t):'〈'+t+'〉';
 /* 스스로 확인하기: 이번 판에 만난 음악가로 문제를 만든다 */
 /* 해설 속 정답 이름을 ‘이 음악가’로 가린다. 글자 수나 받침(이/가, 은/는)으로 답이 드러나지 않게 조사도 맞춘다 */
 const hideNm=(t,p)=>t.replace(new RegExp(owner(p).split(' ')[0]+'(이(?= )|은(?= )|을(?= )|과(?= )|으로(?= ))?','g'),(m,j)=>'이 음악가'+({이:'가',은:'는',을:'를',과:'와',으로:'로'}[j]||''));
-function shTest(ids){
+/* miss: 이번 판에 끝내 틀린 곡 [음악가, 곡]. 이 곡들을 먼저 다시 묻고, 남는 자리를 만난 음악가로 채운다 */
+function shTest(ids,miss=[]){
   const pk=a=>a[Math.random()*a.length|0],L=shuffle(ids.slice()),out=[],pools=Object.keys(POOL);
   const other=(p,n)=>shuffle(pools.filter(k=>k!==p)).slice(0,n);
   /* 한 학습지에 같은 곡이 되도록 겹치지 않게 고르고, 해설 속 작곡가 이름은 답이 드러나지 않게 가린다 */
   const used=new Set(),ps=a=>{const f=a.filter(x=>!used.has(x[0])),x=pk(f.length?f:a);used.add(x[0]);return x;};
   const hide1=hideNm;
-  const mk1=id=>{if(id==='gregorio')return mk2(id);/* 곡 이름에 답이 들어 있어 시대를 묻는다 */const c=C[id],so=ps(POOL[c.pool]);return {q:`다음 곡과 관련 깊은 음악가는 누구일까요?<b class="qs">${shT(so[0])}</b><span class="qx">${hide1(so[1],c.pool)}</span>`,o:shuffle([{t:c.n,ok:1},...other(c.pool,2).map(k=>({t:owner(k)}))]),ex:`정답은 ${josa(owner(c.pool),'이에요','예요')}. ${c.tr}`};};
+  const mk1=(id,w)=>{if(id==='gregorio')return mk2(id);/* 곡 이름에 답이 들어 있어 시대를 묻는다 */const c=C[id],so=w||ps(POOL[c.pool]);return {q:`다음 곡과 관련 깊은 음악가는 누구일까요?<b class="qs">${shT(so[0])}</b><span class="qx">${hide1(so[1],c.pool)}</span>`,o:shuffle([{t:c.n,ok:1},...other(c.pool,2).map(k=>({t:owner(k)}))]),ex:`정답은 ${josa(owner(c.pool),'이에요','예요')}. ${c.tr}`};};
   const mk2=id=>{const c=C[id];if(c.pool==='monteverdi')return mk1(id);return {q:`${josa(c.n,'은','는')} 어느 시대의 음악가일까요?`,o:[c.era,...shuffle([0,1,2,3,4].filter(e=>e!==c.era)).slice(0,2)].sort((a,b)=>a-b).map(e=>({t:ERA[e].n+' 시대',ok:e===c.era})),ex:c.tr};};
-  const mk3=id=>{const c=C[id],ok=POOL[c.pool].filter(x=>!x[0].replace(/[^가-힣 ]/g,' ').split(/\s+/).some(w=>w.length>1&&x[1].includes(w)));if(!ok.length)return mk1(id);const so=ps(ok);return {q:`설명을 읽고 알맞은 곡을 고르세요.<span class="qx">${so[1]}</span>`,o:shuffle([{t:shT(so[0]),ok:1},...other(c.pool,2).map(k=>({t:shT(pk(POOL[k])[0])}))]),ex:c.n+'의 대표곡이에요.'};};
-  /* 만난 음악가 한 명에 한 문제, 많아도 네 문제 */
-  const F=[mk1,mk2,mk3],n=Math.min(4,L.length),k=n===1?Math.random()*2|0:0;for(let i=0;i<n;i++)out.push(F[(i+k)%3](L[i]));return out;
+  const mk3=(id,w)=>{const c=C[id],ok=(w?[w]:POOL[c.pool]).filter(x=>!x[0].replace(/[^가-힣 ]/g,' ').split(/\s+/).some(w=>w.length>1&&x[1].includes(w)));if(!ok.length)return mk1(id,w);const so=w||ps(ok);return {q:`설명을 읽고 알맞은 곡을 고르세요.<span class="qx">${so[1]}</span>`,o:shuffle([{t:shT(so[0]),ok:1},...other(c.pool,2).map(k=>({t:shT(pk(POOL[k])[0])}))]),ex:c.n+'의 대표곡이에요.'};};
+  /* 틀린 곡마다 한 문제, 그다음 만난 음악가 한 명에 한 문제, 많아도 네 문제 */
+  const M=shuffle(miss.slice()).slice(0,4);M.forEach(([,so])=>used.add(so[0]));M.forEach(([id,so],i)=>out.push(Object.assign((i%2?mk3:mk1)(id,so),{re:1})));
+  const R=L.filter(id=>!M.some(m=>m[0]===id)),F=[mk1,mk2,mk3],n=Math.min(4-M.length,R.length),k=n===1?Math.random()*2|0:0;for(let i=0;i<n;i++)out.push(F[(i+k)%3](R[i]));return shuffle(out);
 }
 function sheet(won){
   const g=G,Q=g.qlog,ok=Q.filter(x=>x.ok).length,bad=[];for(const x of Q)if(!x.ok&&!bad.some(y=>y.q===x.q&&y.ans===x.ans))bad.push(x);
   const rt=Q.length?ok/Q.length:0,cm=!Q.length?'수고했어요!':rt===1?'완벽해요!':rt>=.8?'참 잘했어요!':rt>=.5?'잘하고 있어요!':'다시 도전!';
   const seen=new Set(),ids=[];for(const id of g.lineage)if(!seen.has(C[id].pool)){seen.add(C[id].pool);ids.push(id);}
-  g.st=shTest(ids);g.stn=0;g.sto=0;
+  const at=s=>{for(const p in POOL){const i=POOL[p].findIndex(y=>y[0]===s);if(i>=0)return [p,i];}return null;};/* 곡 이름으로 묶음과 차례를 찾는다. 시대 문제는 곡이 아니라 null */
+  g.st=shTest(ids,bad.map(x=>at(x.ans)).filter(Boolean).map(([p,i])=>[ids.find(id=>C[id].pool===p),POOL[p][i]]).filter((m,i,A)=>m[0]&&A.findIndex(z=>z[1]===m[1])===i));/* 두 몬테베르디는 대표곡이 같아 겹치는 곡을 뺀다 */g.stn=0;g.sto=0;
   const big=ids.length>7,num=['①','②','③'];let le=-1;
   return `<div class="paper">
     <button class="gft" data-a="gost"><span><b>${giftSay()[0]}</b>${giftSay()[1]}</span><i>문제 풀기 ▼</i></button>
     <div class="ph"><p class="pk">클래식 작곡가 서바이벌 · 결과 보고서</p><h1>음악사 학습지</h1>
       <div class="pg"><b>${Q.length?`${ok}<i>/${Q.length}</i>`:'♪'}</b></div><p class="pc">${cm}</p></div>
     <table class="pt"><tr><th>${won?'살아남은 음악가':'마지막 음악가'}</th><td>${C[g.cid].n}</td><th>도달 시대</th><td>${ERA[C[g.cid].era].n}</td></tr><tr><th>버틴 시간</th><td>${fmt(g.t)}</td><th>물리친 단원</th><td>${g.kills}명</td></tr><tr><th>난이도</th><td>${DIFFS[g.diff].n}</td><th>모은 대표곡</th><td>${g.learned.length}곡</td></tr></table>
-    ${Q.length?`<h2><i>1</i>오답 노트</h2>${bad.length?`<p class="pi">틀린 문제를 다시 살펴보세요.</p><ol class="wr">${bad.map(x=>`<li><p class="wq">${x.q}</p><p class="wa">${x.mine?`<s>${shT(x.mine)}</s>${x.own?`<small>${x.own}의 곡</small>`:''}`:'<small>시간이 지나 답을 고르지 못했어요</small>'}</p><p class="wc">${shT(x.ans)}</p><p class="wx">${x.ex}</p></li>`).join('')}</ol>`:'<p class="pn">틀린 문제가 하나도 없어요. 100점!</p>'}`:''}
+    ${Q.length?`<h2><i>1</i>오답 노트</h2>${bad.length?`<p class="pi">틀린 곡을 듣고 다시 살펴보세요. 아래 ‘스스로 확인하기’에 또 나와요!</p><ol class="wr">${bad.map(x=>`<li><p class="wq">${x.q}</p><p class="wa">${x.mine?`<s>${shT(x.mine)}</s>${x.own?`<small>${x.own}의 곡</small>`:''}`:'<small>시간이 지나 답을 고르지 못했어요</small>'}</p><p class="wc">${shT(x.ans)}${(a=>a?`<button class="pp" data-a="ply:${a[0]}:${a[1]}" aria-label="곡 듣기">▶ 듣기</button>`:'')(at(x.ans))}</p><p class="wx">${x.ex}</p></li>`).join('')}</ol>`:'<p class="pn">틀린 문제가 하나도 없어요. 100점!</p>'}`:''}
     <h2><i>${Q.length?2:1}</i>내가 만난 음악가</h2><p class="pi">${big?'이름을 누르면 자세한 내용이 펼쳐져요.':'시대 순서대로 따라가며 읽어 보세요. ▶를 누르면 곡을 들을 수 있어요.'}</p>
     <div class="ln">${ids.map(id=>{const c=C[id],hd=c.era!==le?`<h3 class="e${c.era}">${ERA[c.era].n} 시대</h3>`:'';le=c.era;const po=POOL[c.pool],got=po.map((x,i)=>[x,i]).filter(([x])=>g.learned.some(l=>l[1]===x[0])),no=po.map((x,i)=>[x,i]).filter(([x])=>!g.learned.some(l=>l[1]===x[0])),pid=id==='monteverdi2'?'monteverdi':id,pl=i=>`<button class="pp" data-a="ply:${c.pool}:${i}" aria-label="곡 듣기">▶ 듣기</button>`;
       return `${hd}<details class="cm" ${big?'':'open'}><summary>${PORTD[pid]?`<img src="${PORTD[pid]}" alt="">`:''}<span><b>${c.n}</b><small>${c.yr}</small></span></summary><p class="ct">${c.tr}</p>${got.map(([x,i])=>`<div class="sg"><p><b>${shT(x[0])}</b>${pl(i)}</p><p class="sx">${x[1]}</p></div>`).join('')}${no.length?`<p class="mo">${got.length?'더 알아 둘 대표곡':'대표곡'}</p><ul class="ms">${no.map(([x,i])=>`<li>${shT(x[0])}${pl(i)}</li>`).join('')}</ul>`:''}${c.note?`<p class="nt">${'※ '+c.note}</p>`:''}</details>`;}).join('')}</div>
     <h2 id="sth"><i>${Q.length?3:2}</i>스스로 확인하기</h2><p class="pi">답을 누르면 바로 채점돼요. <b>${giftSay()[1]}${gftNow()<3?'. 더 높은 시대까지 가면 보상도 좋아져요!':''}</b></p>
-    <ol class="st">${g.st.map((x,n)=>`<li id="st${n}"><div class="sq">${x.q}</div><div class="so">${x.o.map((o,i)=>`<button data-a="st:${n}:${i}"><i>${num[i]}</i>${o.t}</button>`).join('')}</div><p class="se" hidden></p></li>`).join('')}</ol><p class="sr" id="sres" role="status"></p><div class="gfb" id="gfb" hidden></div>
+    <ol class="st">${g.st.map((x,n)=>`<li id="st${n}"><div class="sq">${x.re?'<span class="qr">틀린 곡 다시 풀기</span>':''}${x.q}</div><div class="so">${x.o.map((o,i)=>`<button data-a="st:${n}:${i}"><i>${num[i]}</i>${o.t}</button>`).join('')}</div><p class="se" hidden></p></li>`).join('')}</ol><p class="sr" id="sres" role="status"></p><div class="gfb" id="gfb" hidden></div>
   </div>`;
 }
 function shAnswer(n,i){
